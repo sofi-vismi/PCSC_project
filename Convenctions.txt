@@ -1,0 +1,27 @@
+I copied some of the coding conventions found in the book (section 6.6).
+This is more of a guideline than something i would stress over
+
+5. Locally declared variable names have underscores (e.g., total_sum).
+
+7. Pointer names begin with “p” (e.g., p_return_result or pLastResult).
+One exception to this rule is when the pointer is used for an array of values stored
+in dynamically allocated memory.
+
+8. Function names are in camel-case (i.e., where capital letters begin each word)
+and the firstword is a verb, to indicate what it is that they do (e.g. GetSize() or
+InitialisePreconditioner()). This applies to class methods as well
+as to regular functions.
+
+9. Names of arguments to functions (and class methods) are in also camel-case, but
+they begin in lower-case (e.g., firstDimension). The same format is also
+applied to member data of classes, but the following rule helps us to distinguish
+them.
+
+10. Class data which have access controls are also in camel-case with “m” (for “my”)
+to denote “private” or “protected” (e.g., mSize or mpQuadraticMesh where
+the latter is a private pointer). Since it is advisable for member data to be private,
+this naming convention allows us to distinguish, in the body of a class method,
+between the method arguments and the class variables.
+
+11. Class names are also in camel-case (as are function names), but they can be distinguished
+by the context (e.g., FiniteElementSolver or PopSinger).
