@@ -1,0 +1,30 @@
+here the link:
+https://dcsm.epfl.ch/code-skeleton/
+
+here the script:
+class Function
+    public double Evaluate();
+
+class Domain 
+    public const std::vector<Grid>& GetGrids() const;
+    protected std::vector<Grid> mDomain;
+    protected int mNumOfGrids;
+
+class Grid 
+    public const std::vector<double>& GetAxis(int i) const;
+    protected std::array<std::vector<double>, T> mGrid;
+
+class Solver
+    public double Solve();
+    protected pure virtual double SolveOverGrid();
+    protected Function mFun;
+    protected Domain mDomain;
+
+class Midpoint (Solver)
+    protected double SolveOverGrid();
+
+class Cavalieri (Solver)
+    protected double SolveOverGrid();
+
+class Trapezoid (Solver)
+    protected double SolveOverGrid();
