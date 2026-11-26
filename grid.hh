@@ -5,6 +5,8 @@
 
 /**
   * Documentation TODO
+  * cointains the dsitrubuition of the points over the axis that define the grid
+  * the internal point are the orthogonal projection of the ones on the axis
   */
 
 class Grid{
