@@ -7,6 +7,7 @@
   * Documentation TODO
   */
 
+template <std::size_t T>
 class Function{
 
   /* ------------------------------------------------------------------------ */
@@ -16,7 +17,7 @@ class Function{
 public:
 
   //! Documentation TODO
-  double Evaluate();
+  virtual double Evaluate(const std::array<double, T>& x) const = 0;
 
 };
 

@@ -8,6 +8,7 @@
   * Documentation TODO
   */
 
+template <std::size_t T>
 class Trapezoid: public Solver{
 
   /* ------------------------------------------------------------------------ */

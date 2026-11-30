@@ -1,15 +1,19 @@
 #ifndef __GRID__HH__
 #define __GRID__HH__
 
+#include <vector>
+#include <array>
+
 /* -------------------------------------------------------------------------- */
 
 /**
-  * Documentation TODO
-  * cointains the dsitrubuition of the points over the axis that define the grid
-  * the internal point are the orthogonal projection of the ones on the axis
-  */
+ * Documentation TODO
+ * Contains the distribution of the points over the axes that define the grid.
+ * The internal points are the orthogonal projections of the ones on the axes.
+ */
 
-class Grid{
+template <std::size_t T>
+class Grid {
 
   /* ------------------------------------------------------------------------ */
   /* Methods                                                                  */
@@ -18,7 +22,10 @@ class Grid{
 public:
 
   //! Documentation TODO
-  const std::vector<double>& GetAxis(int i);
+  const Point GetAxis(int i) const;
+  const std::array<int,3> GetDim() const;
+
+
 
 
   /* ------------------------------------------------------------------------ */
@@ -27,10 +34,11 @@ public:
 
 protected:
 
-  //!Documentation TODO
+  //! Documentation TODO
   std::array<std::vector<double>, T> mGrid;
+  std::array<int,3> dim;
 
 };
 
 /* -------------------------------------------------------------------------- */
-#endif //__GRID__HH__
+#endif // __GRID__HH__

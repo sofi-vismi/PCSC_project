@@ -6,7 +6,7 @@
 /**
   * Documentation TODO
   */
-
+template <std::size_t T>
 class Solver{
 
   /* ------------------------------------------------------------------------ */

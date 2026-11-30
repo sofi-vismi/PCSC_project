@@ -7,6 +7,7 @@
   * Documentation TODO
   */
 
+template <std::size_t T>
 class Domain{
 
   /* ------------------------------------------------------------------------ */
@@ -16,7 +17,7 @@ class Domain{
 public:
 
   //! Documentation TODO
-  const std::vector<Grid>& GetGrids();
+  const std::vector<Grid<T>>& GetGrids();
 
 
   /* ------------------------------------------------------------------------ */
@@ -26,7 +27,7 @@ public:
 protected:
 
   //!Documentation TODO
-  std::vector<Grid> mDomain;
+  std::vector<Grid<T>> mDomain;
   //!Documentation TODO
   int mNumOfGrids;
 

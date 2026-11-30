@@ -7,8 +7,8 @@
 /**
   * Documentation TODO
   */
-
-class Cavalieri: public Solver{
+template <std::size_t T>
+class Cavalieri: public Solver<T>{
 
   /* ------------------------------------------------------------------------ */
   /* Methods                                                                  */
