@@ -44,6 +44,8 @@ protected:
     sum += mFun.evaluate(p) * weigth;
   }
 
+  std::array<std::size_t, T> h = grid.GetPaces();
+
   for (std::size_t i = 0; i < T; ++i) {
       sum *= grid.h[i]/3.;
   }

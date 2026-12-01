@@ -15,7 +15,7 @@
  * 
  * The grid itself is a vector of points
  * 
- * To access a particular index the function Get index maps it over the vector
+ * To access a particular index the function GetIndex maps it over the vector
  */
 
 template <std::size_t T>
@@ -27,11 +27,15 @@ class Grid {
 
 public:
 
+  Grid();
+
   //! Documentation TODO haven't used it yet
   const Point<T>& GetPoint(const std::array<std::size_t, T>& indices) const{};
   
   //! Documentation TODO
   const std::array<std::size_t, T> GetDim() const {return N};
+
+  const std::array<std::size_t, T> GetPaces() const {return h};
 
   std::size_t GetIndex(const std::array<std::size_t, T>& indices) const{
 
@@ -63,7 +67,6 @@ public:
   /* ------------------------------------------------------------------------ */
 
 protected: 
-
 
   //! Number of points along each axis
   std::array<std::size_t, T> N;

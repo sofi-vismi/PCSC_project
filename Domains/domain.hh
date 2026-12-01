@@ -4,7 +4,7 @@
 /* -------------------------------------------------------------------------- */
 
 /**
-  * Documentation TODO  domain is supposed to be given a whatever thing and then divide them 
+  * Domain is supposed to be given a whatever thing and then divide them 
   * into "rectangles", and then for each rectangle to create a Grid. 
   * 
   * The grid constructor takes for each axis its minimal and maximal value and the 
@@ -21,6 +21,7 @@ class Domain{
 public:
 // we're missing constructor and destructors
 
+  Domain();
 
   /* ------------------------------------------------------------------------ */
   /* Members                                                                  */

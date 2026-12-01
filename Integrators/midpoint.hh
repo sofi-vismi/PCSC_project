@@ -21,6 +21,8 @@ protected:
   double SolveOverGrid(Grid& grid) override{
   
   double sum = 0;
+  std::array<std::size_t, T> h = grid.GetPaces();
+
 
   for (const auto& p : grid.mPoints) {
 
