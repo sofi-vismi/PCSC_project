@@ -7,7 +7,7 @@
   * Documentation TODO  domain is supposed to be given a whatever thing and then divide them 
   * into "rectangles", and then for each rectangle to create a Grid. 
   * 
-  * The grid constructor takes for each coordinate its minimal and maximal value and the 
+  * The grid constructor takes for each axis its minimal and maximal value and the 
   * number of points for each axis 
   */
 

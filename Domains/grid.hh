@@ -27,23 +27,43 @@ class Grid {
 
 public:
 
-  //! Documentation TODO
+  //! Documentation TODO haven't used it yet
   const Point<T>& GetPoint(const std::array<std::size_t, T>& indices) const{};
   
   //! Documentation TODO
-  const std::array<std::size_t, T> GetDim() const;
+  const std::array<std::size_t, T> GetDim() const {return N};
 
+  std::size_t GetIndex(const std::array<std::size_t, T>& indices) const{
 
+    std::size_t idx = 0;
+
+    for (std::size_t i = 0; i < T; ++i) {
+        idx = idx * dim[i] + indices[i];
+    }
+
+    return idx;
+
+  };  
+
+  //! Documentation TODO
+
+  std::array<std::size_t, T> GetIndices(std::size_t index) const{
+    
+    std::array<std::size_t, T> indices;
+
+    for (std::size_t i = T; i-- > 0;) {
+        indices[i] = idx % dim[i];
+        idx /= dim[i];
+    }
+
+    return indices;
+  };
   /* ------------------------------------------------------------------------ */
   /* Members                                                                  */
   /* ------------------------------------------------------------------------ */
 
 protected: 
 
-  //! Documentation TODO
-  std::size_t GetIndex(const std::array<std::size_t, T>& indices) const;
-
-  std::array<std::size_t, T> GetIndices(std::size_t index) const;
 
   //! Number of points along each axis
   std::array<std::size_t, T> N;
