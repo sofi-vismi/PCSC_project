@@ -16,7 +16,13 @@ class Solver{
 public:
 
   //! Documentation TODO
-  double Solve();
+  double Solve() {
+    double sum = 0; 
+
+    for (const auto& grid : mDomain.mDomain) {
+      sum += SolveOverGrid(grid);
+    }
+  }
 
 protected:
 
