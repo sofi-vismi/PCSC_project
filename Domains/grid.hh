@@ -10,8 +10,12 @@
 
 /**
  * Documentation TODO
- * Contains the distribution of points over the axes that define the grid.
- * Internal points are obtained from the Cartesian product of the axes.
+ * the takes for each coordinate its minimal and maximal value and the 
+ * number of points for each axis 
+ * 
+ * The grid itself is a vector of points
+ * 
+ * To access a particular index the function Get index maps it over the vector
  */
 
 template <std::size_t T>
@@ -39,7 +43,7 @@ protected:
   //! Documentation TODO
   std::size_t GetIndex(const std::array<std::size_t, T>& indices) const;
 
-  std::array<std::size_t, T> TGetIndices(std::size_t index) const;
+  std::array<std::size_t, T> GetIndices(std::size_t index) const;
 
   //! Number of points along each axis
   std::array<std::size_t, T> N;
