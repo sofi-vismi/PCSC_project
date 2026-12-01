@@ -26,8 +26,6 @@ public:
   //! Documentation TODO
   const Point<T>& GetPoint(const std::array<std::size_t, T>& indices) const;
 
-  //! Documentation TODO
-  std::size_t GetIndex(const std::array<std::size_t, T>& indices) const;
 
   //! Documentation TODO
   const std::array<std::size_t, T> GetDim() const;
@@ -37,13 +35,17 @@ public:
   /* Members                                                                  */
   /* ------------------------------------------------------------------------ */
 
-protected:
+protected: 
 
-  //! Distribution of points along each axis
-  std::array<std::vector<double>, T> mGrid;
+  //! Documentation TODO
+  std::size_t GetIndex(const std::array<std::size_t, T>& indices) const;
+
 
   //! Number of points along each axis
   std::array<std::size_t, T> N;
+
+  //! Paces along each axis
+  std::array<double, T> h;
 
   //! All points stored in a contiguous vector
   std::vector<Point<T>> mPoints;
