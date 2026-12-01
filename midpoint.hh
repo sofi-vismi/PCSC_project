@@ -18,7 +18,19 @@ class Midpoint: public Solver<T>{
 protected:
 
   //! Documentation TODO
-  double SolveOverGrid(Grid& mGrid) override;
+  double SolveOverGrid(Grid& mGrid) override{
+  
+  for (auto& p : mPoints) {
+
+    double weight = 1.0;
+
+    for (std::size_t i = 0; i < T; ++i) {
+        weight *= h(i, p[i]);
+    }
+
+    sum += weight * f(p);
+  }
+  }
 
 /* -------------------------------------------------------------------------- */
 #endif //__MIDPOINT__HH__
