@@ -17,7 +17,39 @@ class Cavalieri: public Solver<T>{
 protected:
 
   //! Documentation TODO
-  double SolveOverGrid();
+  double SolveOverGrid(Grid& grid) override{
+  
+  double sum = 0;
+  std::size_t k = 0;
+  std::array<std::size_t, T> dim = grid.GetDim();
+  std::array<std::size_t, T> indices;
+
+  for (const auto& p : grid.mPoints) {
+
+    Point<T> midpoint = p;
+    indices = grid.Getindices(k);
+    double weigth = 1;
+  
+    for (std::size_t i = 0; i < T; ++i) {
+
+        if (indices[i] != 0 && indices[i] != dim [i]-1){
+          if (indices[i]%2 != 0){
+            weigth *=4;
+          } else {
+              weigth *= 2;
+            }
+        }
+    }
+
+    sum += mFun.evaluate(p) * weigth;
+  }
+
+  for (std::size_t i = 0; i < T; ++i) {
+      sum *= grid.h[i]/3.;
+  }
+
+  return sum;
+  }
 
 };
 

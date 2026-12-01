@@ -15,21 +15,24 @@ class Solver{
 
 public:
 
-  //! Documentation TODO
+  //! constructor tkaes a domain and a function
+  Solver(const Function& fun, const Domain& domain)
+      : mFun(fun), mDomain(domain) {}
+
+  //! we solve over the whole domain by iterating over the grids
   double Solve() {
     double sum = 0; 
 
     for (const auto& grid : mDomain.mDomain) {
       sum += SolveOverGrid(grid);
     }
+    return sum;
   }
 
 protected:
 
-  //! Documentation TODO
-  virtual double SolveOverGrid()=0;
-
-
+  //! We solve over each grid
+  virtual double SolveOverGrid(const Grid<T>& grid) = 0;
   /* ------------------------------------------------------------------------ */
   /* Members                                                                  */
   /* ------------------------------------------------------------------------ */
@@ -40,6 +43,7 @@ protected:
   Function mFun;
   //!Documentation TODO
   Domain mDomain;
+  
 
 };
 
