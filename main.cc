@@ -1,39 +1,42 @@
-
-\include <argparse/argparser.hh>
-#include <cstdio>
-#include <cstdlib>
+#include <argparse/argparser.hh>
 #include <iostream>
-#include <map>
-#include <string> 
+#include <string>
+#include <stdexcept>
 
+// Struct to hold parsed configuration
+struct Config {
+    std::string domainStr;
+    std::string functionStr;
+    std::string method;
+    std::string inputFormat;
+    std::string outputFormat;
+};
 
-int main(int argc, char **argv){
+// Factor out argument parsing
+Config parseArguments(int argc, char** argv) {
+    argparse::ArgumentParser program("integrate");
 
-  argparse::ArgumentParser program("integrate");
+    program.add_argument("-d", "--domain")
+        .help("Input domain in the form of intervals or inequalities.")
+        .required();
 
-  program.add_argument("-d", "--domain")
-    .help("Input domain in the form of intervals or inequalities.")
-    .required();
-  
+    program.add_argument("-f", "--function")
+        .help("Input function as a formula, e.g. x^2+2x.")
+        .required();
 
-    // Add a positional argument
-  program.add_argument("-f", "--function")
-      .help("Input function as a formula, e. .g x^2+2x.")
-      .required();
+    program.add_argument("-m", "--method")
+        .help("Choose the numerical analysis method.")
+        .default_value(std::string("Midpoint"));
+    
+    program.add_argument("-i", "--input")
+        .help("The relative link to your input file.")
+        .default_value(std::string("CLI"));
+    
+    program.add_argument("-o", "--output")
+        .help("The way you'd like the output to be displayed/stored.")
+        .default_value(std::string("CLI"));
 
-  program.add_argument("-m", "--method")
-      .help("Choose the numerical analysis method that you'd like the integral to be computed with.")
-      .default_value("Midpoint");
-  
-  program.add_argument("-i", "--input")
-      .help("The relative link to your input file.")
-      .default_value("CLI")
-  
-  program.add_argument("-o", "--output")
-      .help("The way you'd like the output to be displayed/stored. Default : terminal.")
-      .default_value("CLI")
-
-  try {
+    try {
         program.parse_args(argc, argv);
     } catch (const std::exception& err) {
         std::cerr << err.what() << std::endl;
@@ -41,25 +44,35 @@ int main(int argc, char **argv){
         std::exit(1);
     }
 
-  // Retrieve arguments
-  std::string domainAsString = program.get<std::string>("--domain");
-  std::string functionAsString = program.get<std::string>("--function");
-  std::string methodAsString = program.get<std::string>("--method");
-  std::string inputFormat = program.get<std::string>("--input");
-  std::string outputFormat = program.get<std::string>("--output");
+    return {
+        program.get<std::string>("--domain"),
+        program.get<std::string>("--function"),
+        program.get<std::string>("--method"),
+        program.get<std::string>("--input"),
+        program.get<std::string>("--output")
+    };
+}
 
-  Domain domain = new Domain()
-  Function function = new Function()
-  Method method = ""
-  Solver solver = new Solver(&function, &domain)
-  OutputWriter outputWriter = new OutputWriter()
+// Factor out object initialization
+void initializeObjects(Config& config, Domain& domain, Function& function, Solver& solver, OutputWriter& outputWriter) {
+    domain.parseFromString(config.domainStr);
+    function.parseFromString(config.functionStr);
+    solver.Solve(); // Example: trigger solve
+    outputWriter.write(config.outputFormat);
+}
 
-  domain::parseFromString(domainAsString)
-  function::parseFromString(functionAsString)
-  method = methodAsString
+int main(int argc, char** argv) {
+    // 1. Parse arguments
+    Config config = parseArguments(argc, argv);
 
-  double result = solver.Solve()
-  outputWriter::write(outputFormat)
+    // 2. Initialize objects
+    Domain domain;
+    Function function;
+    Solver solver(&function, &domain);
+    OutputWriter outputWriter;
 
-  return 0;
+    // 3. Initialize objects with parsed config
+    initializeObjects(config, domain, function, solver, outputWriter);
+
+    return 0;
 }
