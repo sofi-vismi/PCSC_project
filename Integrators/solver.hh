@@ -17,22 +17,29 @@ public:
 
   //! constructor tkaes a domain and a function
   Solver(const Function& fun, const Domain& domain)
-      : mFun(fun), mDomain(domain) {}
+      {
+        Function mFun(fun);
+        Domain<T> mDomain(domain);
+        std::vector<double> mWeigth = NULL;
+       }
 
   //! we solve over the whole domain by iterating over the grids
   double Solve() {
     double sum = 0; 
 
     for (const auto& grid : mDomain.mDomain) {
+      mWeigth = this->SetWeigth(grid)
       sum += SolveOverGrid(grid);
     }
     return sum;
-  }
+  } const;
 
 protected:
 
   //! We solve over each grid
-  virtual double SolveOverGrid(const Grid<T>& grid) = 0;
+  virtual double SolveOverGrid(const Grid<T>& grid) const = 0;
+
+  virtual void SetWeigth(Grid<T>&) = 0;
   /* ------------------------------------------------------------------------ */
   /* Members                                                                  */
   /* ------------------------------------------------------------------------ */
@@ -42,7 +49,9 @@ protected:
   //!Documentation TODO
   Function mFun;
   //!Documentation TODO
-  Domain mDomain;
+  Domain<T> mDomain;
+
+  std::vector<double> mWeights;
   
 
 };

@@ -11,6 +11,9 @@
 template <std::size_t T>
 class Trapezoid: public Solver{
 
+  Trapezoid(const Function& fun, const Domain<T>& domain)
+    : Solver<T>(fun, domain) {}
+
   /* ------------------------------------------------------------------------ */
   /* Methods                                                                  */
   /* ------------------------------------------------------------------------ */
@@ -18,7 +21,7 @@ class Trapezoid: public Solver{
 protected:
 
   //! Documentation TODO
-  double SolveOverGrid(Grid& grid) override{
+  double SolveOverGrid(const Grid<T>& grid) const override{
    
   double sum = 0;
   std::size_t k = 0;
@@ -36,8 +39,6 @@ protected:
         if (indices[i] == 0)|| (indices[i] == dim [i]-1){
           weigth *= 0.5;
         }
-        
-
     }
 
     sum += mFun.evaluate(p) * weigth;

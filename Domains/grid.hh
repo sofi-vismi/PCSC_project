@@ -27,15 +27,25 @@ class Grid {
 
 public:
 
-  Grid();
+  //! it could be overloaded
+
+  Grid(
+    const Point<T>& lowerBound,
+    const Point<T>& upperBound,
+    const std::array<std::size_t, T>& dimensions
+  );
 
   //! Documentation TODO haven't used it yet
   const Point<T>& GetPoint(const std::array<std::size_t, T>& indices) const{};
   
+  const std::vector<Point<T>>& GetPoints() const {
+    return mPoints;
+  };
+  
   //! Documentation TODO
   const std::array<std::size_t, T> GetDim() const {return N};
 
-  const std::array<std::size_t, T> GetPaces() const {return h};
+  const std::array<double, T> GetPaces() const {return h};
 
   std::size_t GetIndex(const std::array<std::size_t, T>& indices) const{
 

@@ -5,7 +5,8 @@
 
 /**
   * Domain is supposed to be given a whatever thing and then divide them 
-  * into "rectangles", and then for each rectangle to create a Grid. 
+  * into "rectangles", and then for each rectangle to create a Grid. It is the one 
+  * who calls the grid constructor.
   * 
   * The grid constructor takes for each axis its minimal and maximal value and the 
   * number of points for each axis 
@@ -23,6 +24,10 @@ public:
 
   Domain();
 
+  std::size_t GetNumOfGrids() const {
+      return mDomain.size();
+  };
+  
   /* ------------------------------------------------------------------------ */
   /* Members                                                                  */
   /* ------------------------------------------------------------------------ */
@@ -31,8 +36,6 @@ protected:
 
   //!Documentation TODO
   std::vector<Grid<T>> mDomain;
-  //!Documentation TODO
-  int mNumOfGrids;
 
 };
 

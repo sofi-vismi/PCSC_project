@@ -10,6 +10,9 @@
 template <std::size_t T>
 class Cavalieri: public Solver<T>{
 
+  Cavalieri(const Function& fun, const Domain<T>& domain)
+    : Solver<T>(fun, domain) {}
+
   /* ------------------------------------------------------------------------ */
   /* Methods                                                                  */
   /* ------------------------------------------------------------------------ */
@@ -17,7 +20,7 @@ class Cavalieri: public Solver<T>{
 protected:
 
   //! Documentation TODO
-  double SolveOverGrid(Grid& grid) override{
+  double SolveOverGrid(const Grid<T>& grid) const override{
   
   double sum = 0;
   std::size_t k = 0;
@@ -26,7 +29,6 @@ protected:
 
   for (const auto& p : grid.mPoints) {
 
-    Point<T> midpoint = p;
     indices = grid.Getindices(k);
     double weigth = 1;
   

@@ -5,6 +5,7 @@
 
 /**
   * Documentation TODO
+  * Gets a point ( or a vector of points?) and then evaluates the function at the point
   */
 
 template <std::size_t T>

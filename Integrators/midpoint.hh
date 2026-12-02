@@ -10,6 +10,9 @@
 template <std::size_t T>
 class Midpoint: public Solver<T>{
 
+  Midpoint(const Function& fun, const Domain<T>& domain)
+    : Solver<T>(fun, domain) {}
+
   /* ------------------------------------------------------------------------ */
   /* Methods                                                                  */
   /* ------------------------------------------------------------------------ */
@@ -18,7 +21,22 @@ class Midpoint: public Solver<T>{
 protected:
 
   //! Documentation TODO
-  double SolveOverGrid(Grid& grid) override{
+  void SetWeigth() override {
+    
+    for (int k=0; k< this->)
+    std::array<std::size_t, T> indices = grid.Getindices(k);
+    double weigth = 1;
+  
+    for (std::size_t i = 0; i < T; ++i) {
+
+        if (indices[i] == 0)|| (indices[i] == dim [i]-1){
+          weigth *= 0.5;
+        }
+    }
+
+  }
+
+  double SolveOverGrid(const Grid<T>& grid) const override{
   
   double sum = 0;
   std::array<std::size_t, T> h = grid.GetPaces();
