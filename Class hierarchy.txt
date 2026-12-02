@@ -21,9 +21,8 @@ class Domain
 
 class Solver
     public double Solve();
-    protected pure double SolveOverElement();
-    std::vector<double> calculateWeights();
-    std::vector<Point> calculatePoints()  ;
+    protected double SolveOverElement();
+    std::vector<Point> calculatePoints();
     protected Function* mFun;
     protected Domain* mDomain;
     std::vector<QuadraturAxis> axis;
