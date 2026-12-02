@@ -10,7 +10,8 @@ struct point = std::array<double, T>
 struct method = std::string
 
 class Element
-    points std::vector<point>
+    std::vector<Element> SubdivideElement();
+    points std::vector<point>;
 
 class Domain 
     ParseFromString

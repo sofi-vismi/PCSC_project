@@ -2,56 +2,30 @@
 #define __TRAPEZOID__HH__
 
 /* -------------------------------------------------------------------------- */
-#include "solver.hh"
+#include "QuadAxis.hh"
 
 /**
   * Documentation TODO
   */
 
-template <std::size_t T>
-class Trapezoid: public Solver{
+class Trapezoid: public QuadAxis{
+  public : 
 
-  Trapezoid(const Function& fun, const Domain<T>& domain)
-    : Solver<T>(fun, domain) {}
+    // Constructor
+    Trapezoid() = default;
+    
+    // Assemble points
+    std::vector<double> GetPoints() const override{
 
-  /* ------------------------------------------------------------------------ */
-  /* Methods                                                                  */
-  /* ------------------------------------------------------------------------ */
-
-protected:
-
-  //! Documentation TODO
-  double SolveOverGrid(const Grid<T>& grid) const override{
-   
-  double sum = 0;
-  std::size_t k = 0;
-  std::array<std::size_t, T> dim = grid.GetDim();
-  std::array<std::size_t, T> indices;
-
-  for (const auto& p : grid.mPoints) {
-
-    Point<T> midpoint = p;
-    indices = grid.Getindices(k);
-    double weigth = 1;
-  
-    for (std::size_t i = 0; i < T; ++i) {
-
-        if (indices[i] == 0)|| (indices[i] == dim [i]-1){
-          weigth *= 0.5;
-        }
     }
 
-    sum += mFun.evaluate(p) * weigth;
-  }
+    // Assemble weigths
+    std::vector<double> GetPoints() const override{
 
-  std::array<std::size_t, T> h = grid.GetPaces();
-  
-  for (std::size_t i = 0; i < T; ++i) {
-      sum *= grid.h[i];
-  }
-  return sum;
-  }
+    }
 
+    //Deconstructor
+    ~Trapezoid() override = default;
 
 };
 

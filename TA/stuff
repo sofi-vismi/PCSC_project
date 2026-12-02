@@ -1,0 +1,46 @@
+class Domain
+- in  genearl it has a function tahyt tells me inside outside
+
+
+two tup eof Domains
+-> 
+
+solve(level):
+if outside
+    return 0
+
+if last level || inside Domain
+    return solveOverSingleElement
+
+subdivide element
+
+for each new element
+     sum += element.solve(level++)
+
+
+return sum
+
+solve over given element:
+points = map from unit to mDomain
+weigth = GetWeigths
+
+for point in points
+    I = weigth(i) * f(point)
+
+
+getWeigth 
+
+
+
+solve unwrapped(int level)
+SolveOnElement()
+
+mpa fromunit to my poiints
+get weigths
+
+points
+weigth
+
+
+
+

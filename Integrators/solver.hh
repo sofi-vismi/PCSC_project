@@ -15,14 +15,27 @@ class Solver {
 
 public:
 
-    // Constructor
-    
+    // Constructors
+    Solver() = default;
+
+    Solver(const Function& fun,
+           const Domain<T>& domain,
+           const std::array<std::unique_ptr<QuadAxis>, T>& axes)
+        : mFun(fun),
+          mDomain(domain),
+          mAxes(axes) {}
+
+
     // Is called to solve the problem, set parameters and calls teh recursive
     double Solve() const{
 
     }
 
+    // Deconstructor
+
+
 private:
+
     // Is the recursive function that solves the problem
     double SolveRecursive(std::size_t level){
 
@@ -50,7 +63,7 @@ private:
     Domain& mDomain;
 
     // the collection of axes over which we quadratura
-    std::array<QuadAxis, T> axes;
+    std::array<std::unique_ptr<QuadAxis>, T> mAxes;
 
     // I only calculate the unit quad once, then only convert
     std::vector<Point> mUnit;

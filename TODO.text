@@ -1,6 +1,6 @@
 Domains/:
 . Domain - constructor and deconstructor
-. Grid - Constructor and deconstructor
+. Element - Constructor and deconstructor
 . Point - constructor and deconstructor
 
 /Integrators/:
@@ -9,4 +9,34 @@ Domains/:
 function - All of it
 
 
-Questions
+cahnge T -> D
+grids finer and finer, can Get quad tree
+
+grid overlapping-> think about grid
+
+-> midpoint for divide et impera is h^2 convergence
+
+heigth fun the derivative
+
+
+tensor product rule!!!!! just think about one dimensions
+the weigth can be seen as (w_1 * w_2') * w_3'
+
+work on unit sized stuff an then map ( unit is -1, 1 for numerical reason)
+
+
+do a tree thing
+
+
+registry pattern
+
+simplest from squre with reparametrisation
+
+
+
+
+
+
+1d 
+
+
