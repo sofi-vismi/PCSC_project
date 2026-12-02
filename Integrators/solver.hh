@@ -5,55 +5,55 @@
 
 /**
   * Documentation TODO
+  * We are implementing a generale quatratura method
+  * It is left to the derivated classes to chose weigth and evaluations points, 
+  * thus varying the quadratura method
   */
+ 
 template <std::size_t T>
-class Solver{
-
-  /* ------------------------------------------------------------------------ */
-  /* Methods                                                                  */
-  /* ------------------------------------------------------------------------ */
+class Solver {
 
 public:
 
-  //! constructor tkaes a domain and a function
-  Solver(const Function& fun, const Domain& domain)
-      {
-        Function mFun(fun);
-        Domain<T> mDomain(domain);
-        std::vector<double> mWeigth = NULL;
-       }
+    // Constructor
+    
+    // Is called to solve the problem, set parameters and calls teh recursive
+    double Solve() const{
 
-  //! we solve over the whole domain by iterating over the grids
-  double Solve() {
-    double sum = 0; 
-
-    for (const auto& grid : mDomain.mDomain) {
-      mWeigth = this->SetWeigth(grid)
-      sum += SolveOverGrid(grid);
     }
-    return sum;
-  } const;
 
-protected:
+private:
+    // Is the recursive function that solves the problem
+    double SolveRecursive(std::size_t level){
 
-  //! We solve over each grid
-  virtual double SolveOverGrid(const Grid<T>& grid) const = 0;
+    }
 
-  virtual void SetWeigth(Grid<T>&) = 0;
-  /* ------------------------------------------------------------------------ */
-  /* Members                                                                  */
-  /* ------------------------------------------------------------------------ */
+    // Once we know one element is inside we solve over the element
+    double SolveOverElement(Element<T>& elem) const{
 
-protected:
+    }
 
-  //!Documentation TODO
-  Function mFun;
-  //!Documentation TODO
-  Domain<T> mDomain;
+    // To get from the axes the quad over the unit element
+    std::vector<Points> QuadOverUnit(){
 
-  std::vector<double> mWeights;
-  
+    }
 
+    // To map from unit element to my element
+    std::vector<Point> Unit2My(){
+
+    }
+
+    // the function to be evaluated
+    Function& mFun;
+
+    // The general Domain
+    Domain& mDomain;
+
+    // the collection of axes over which we quadratura
+    std::array<QuadAxis, T> axes;
+
+    // I only calculate the unit quad once, then only convert
+    std::vector<Point> mUnit;
 };
 
 /* -------------------------------------------------------------------------- */
