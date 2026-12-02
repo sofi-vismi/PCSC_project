@@ -4,27 +4,39 @@ https://dcsm.epfl.ch/code-skeleton/
 here the script:
 class Function
     public double Evaluate();
+    public ParseFromString
+
+struct point = std::array<double, T>
+struct method = std::string
+
+class Element
+    points std::vector<point>
 
 class Domain 
+    ParseFromString
     public const std::vector<Grid>& GetGrids() const;
     protected std::vector<Grid> mDomain;
     protected int mNumOfGrids;
-
-class Grid 
-    public const std::vector<double>& GetAxis(int i) const;
-    protected std::array<std::vector<double>, T> mGrid;
+    bool isItInside(eleement=)
 
 class Solver
     public double Solve();
-    protected pure virtual double SolveOverGrid();
-    protected Function mFun;
-    protected Domain mDomain;
+    protected pure double SolveOverElement();
+    std::vector<double> calculateWeights();
+    std::vector<Point> calculatePoints()  ;
+    protected Function* mFun;
+    protected Domain* mDomain;
+    std::vector<QuadraturAxis> axis;
 
-class Midpoint (Solver)
+class QuadraturAxis
+    getPoints
+    getWeights
+
+class Midpoint (QuadraturAxis)
+    protected double SolveOverGrid();
+ 
+class Cavalieri (QuadraturAxis)
     protected double SolveOverGrid();
 
-class Cavalieri (Solver)
-    protected double SolveOverGrid();
-
-class Trapezoid (Solver)
+class Trapezoid (QuadraturAxis)
     protected double SolveOverGrid();
