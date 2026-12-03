@@ -53,26 +53,18 @@ Config parseArguments(int argc, char** argv) {
     };
 }
 
-// Factor out object initialization
-void initializeObjects(Config& config, Domain& domain, Function& function, Solver& solver, OutputWriter& outputWriter) {
-    domain.parseFromString(config.domainStr);
-    function.parseFromString(config.functionStr);
-    solver.Solve(); // Example: trigger solve
-    outputWriter.write(config.outputFormat);
-}
-
 int main(int argc, char** argv) {
-    // 1. Parse arguments
-    Config config = parseArguments(argc, argv);
 
-    // 2. Initialize objects
+    Config config = parseArguments(argc, argv);
     Domain domain;
     Function function;
     Solver solver(&function, &domain);
-    OutputWriter outputWriter;
+    OutputWriter outputWriter(&function, &domain);
 
-    // 3. Initialize objects with parsed config
-    initializeObjects(config, domain, function, solver, outputWriter);
+    domain.parseFromString(config.domainStr);
+    function.parseFromString(config.functionStr);
+    solver.Solve(&function, &domain); 
+    outputWriter.write(config.outputFormat);
 
     return 0;
 }
