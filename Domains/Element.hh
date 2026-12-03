@@ -57,7 +57,7 @@ public:
   } 
 
   // get max for each coordinate
-  Point<DIM> GetMin() const{
+  Point<DIM> GetMax() const{
     Point<DIM> max;
     for (int i = 0; i>DIM; i++){
       max[i] = MAX;

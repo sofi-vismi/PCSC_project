@@ -30,7 +30,9 @@ public:
           mDomain(domain),
           mAxes(axes) {}
 
-    // Is called to solve the problem, set parameters and calls teh recursive
+    // Is called to solve the problem, set parameters and calls the recursive. 
+    // It calls for also QuadOverUnit which which calculates once and for all the 
+    // Quad points and weigth for the specific solver
     double Solve() const{
       std::size_t level = 0;
       double sum = 0;
@@ -42,11 +44,12 @@ public:
       return sum;
     }
 
-    // Set the Last level depth, default ste at 10
+    // Set the Last level depth, default state at 10
     void SetRecursiveDepth(std::size_t d){
-       LAST = d; return; }
+       LAST = d; return; 
+    }
     
-       // Deconstructor
+    // Deconstructor
     ~Solver() = default; 
 
 
