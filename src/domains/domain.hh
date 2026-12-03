@@ -7,12 +7,12 @@
 /* -------------------------------------------------------------------------- */
 
 /**
-  * Domain is supposed to be given a whatever thing and then divide them 
-  * into "rectangles", and then for each rectangle to create a Grid. It is the one 
-  * who calls the grid constructor.
+  * Domain is supposed two have to things:
+  * a function that given a point tells u wheter u're inside or outside
+  * a starting grid of points, that also set the refinmets (I guess?)
   * 
-  * The grid constructor takes for each axis its minimal and maximal value and the 
-  * number of points for each axis 
+  * Could be turned into a abstract class, as different implementation of 
+  * the evauation could be implemented
   */
 
 template <std::size_t DIM>
@@ -23,7 +23,6 @@ class Domain{
   /* ------------------------------------------------------------------------ */
 
 public:
-// we're missing constructor and destructors
 
   // Constructor
   Domain() = default;
@@ -39,7 +38,6 @@ public:
   }
 
   // Deconstructor
-  
   ~Domain() = dafault
   /* ------------------------------------------------------------------------ */
   /* Members                                                                  */

@@ -8,10 +8,8 @@
 #include "quadAxis.hh"
 
 /**
-  * Documentation TODO
   * We are implementing a generale quatratura method
-  * It is left to the derivated classes to chose weigth and evaluations points, 
-  * thus varying the quadratura method
+  * the method varies by changing the quadratur method over the axes
   */
  
 template <std::size_t DIM>
@@ -24,7 +22,7 @@ public:
 
     Solver(const Function& fun,
            const Domain<DIM>& domain,
-           const std::array<std::unique_ptr<QuadAxis>, DIM>& axes)
+           const std::array<std::reference_wrapper<const QuadAxis>, DIM>& axes)
         : mFun(fun),
           mDomain(domain),
           mAxes(axes) {}
@@ -182,7 +180,7 @@ private:
     Domain& mDomain;
 
     // the collection of axes over which we quadratura
-    std::array<std::reference_wrapper<const QuadAxis>, DIM>;
+    std::array<std::reference_wrapper<const QuadAxis>, DIM> mAxis;
 
     // I only calculate the unit quad once, then only convert
     std::vector<Point<DIM>> mUnit;

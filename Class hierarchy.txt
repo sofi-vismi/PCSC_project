@@ -24,6 +24,7 @@ class Element<DIM>
     public Point<DIM> GetMax() const;
     private std::vector<Point<DIM>> mPoints;
 
+
 class Point<DIM>
     public Point();
     public Point(const std::array<double, DIM>& coordinates);
@@ -43,7 +44,7 @@ class Solver<DIM>
     public Solver();
     public Solver(const Function& fun,
            const Domain<DIM>& domain,
-           const std::array<std::unique_ptr<QuadAxis>, DIM>& axes);
+           const std::array<std::reference_wrapper<const QuadAxis>, DIM>& axes);
     public ~Solver();
     public double Solve() const;
     public void SetRecursiveDepth(std::size_t d);
@@ -75,6 +76,7 @@ class Midpoint (QuadraturAxis)
     protected std::vector<double> AssemblePoints() override;
     protected std::vector<double> AssembleWeigths() override;
  
+
 class Cavalieri (QuadAxis)
     public Cavalieri();
     public ~Cavalieri() override;

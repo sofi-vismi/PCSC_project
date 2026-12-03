@@ -17,6 +17,11 @@ using Point = std::array<double, T>;
 #include <array>
 #include <cstddef>
 #include <stdexcept>
+/**
+ * The single point, we have coordinates adn an associated weigth
+ * DIM is dimension
+ */
+
 
 template <std::size_t DIM>
 class Point {

@@ -7,9 +7,9 @@
 
 /**
   * Documentation TODO
-  * We are implementing a generale quatratura method
+  * We are implementing a generale quatratura method over and axis
   * It is left to the derivated classes to chose weigth and evaluations points, 
-  * thus varying the quadratura method over the axis
+  * thus varying the quadratura method over the axes
   */
  
 class QuadAxis {

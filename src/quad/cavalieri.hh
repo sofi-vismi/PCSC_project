@@ -7,7 +7,7 @@
 
 
 /**
-  * Documentation TODO
+  * Assembles CAvalieri points and Weigths
   */
 
 class Cavalieri: public QuadAxis{

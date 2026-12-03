@@ -5,7 +5,7 @@
 #include <vector>
 #include "quadAxis.hh"
 /**
-  * Documentation TODO
+  * Assembles Midpoints Points and Weigths
   */
 
 

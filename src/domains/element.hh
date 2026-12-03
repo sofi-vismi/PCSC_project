@@ -12,13 +12,9 @@
 /* -------------------------------------------------------------------------- */
 
 /**
- * Documentation TODO
- * the takes for each coordinate its minimal and maximal value and the 
- * number of points for each axis 
- * 
- * The grid itself is a vector of points
- * 
- * To access a particular index the function GetIndex maps it over the vector
+  * Is the base element on which we actually integrate. 
+  * We do NOT implement composite quad method over the single element
+  * We DIVIDE INTO SUB ELEMENTs (which are themself elements), and then again, only simple quad.
  */
 
 template <std::size_t DIM>

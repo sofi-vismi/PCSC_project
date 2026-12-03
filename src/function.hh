@@ -6,8 +6,11 @@
 /* -------------------------------------------------------------------------- */
 
 /**
-  * Documentation TODO
+  * 
   * Gets a point ( or a vector of points?) and then evaluates the function at the point
+  * 
+  * Could be turned into an abstract class as different implementation of 
+  * the evauation could be implemented
   */
 
 template <std::size_t DIM>

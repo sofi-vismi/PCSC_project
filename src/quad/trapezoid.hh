@@ -5,7 +5,7 @@
 #include <vector>
 #include "quadAxis.hh"
 /**
-  * Documentation TODO
+  * Assembles TRapezoid  Points and Weigths
   */
 
 class Trapezoid: public QuadAxis{
