@@ -26,7 +26,7 @@ public:
   // Constructor
   Element() = default; // add whatever other constructor we need
 
-  // to get points
+  // to Access points
   std::vector<Point<T>> GetPoints() const { 
     return mPoints;
   }; 
@@ -40,7 +40,6 @@ public:
    std::vector<Poin<T>> Unit2My(std::vector<Point<T>> unit){
 
   }
-
 
   // Deconstructor
   ~Element() = default;

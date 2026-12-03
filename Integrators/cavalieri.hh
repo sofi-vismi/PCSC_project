@@ -13,22 +13,26 @@ class Cavalieri: public QuadAxis{
   public : 
 
     // Constructor
-    Cavalieri() = default;
+    Cavalieri()  {
+        AssemblePoints();
+        AssembleWeights();
+    }    
     
-    // Assemble points
-    std::vector<double> GetPoints() const override{
-
-    }
-
-    // Assemble weigths
-    std::vector<double> GetPoints() const override{
-
-    }
-
     // Deconstructor
     ~Cavalieri() override = default;
 
 
+protected:
+
+    // We assemble points
+    void AssemblePoints() override {
+        
+    }
+
+    // We assemble Weigths
+    void AssembleWeights() override {
+        
+    }
 
 };
 

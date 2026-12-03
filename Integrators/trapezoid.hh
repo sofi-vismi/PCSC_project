@@ -12,20 +12,27 @@ class Trapezoid: public QuadAxis{
   public : 
 
     // Constructor
-    Trapezoid() = default;
-    
-    // Assemble points
-    std::vector<double> GetPoints() const override{
-
-    }
-
-    // Assemble weigths
-    std::vector<double> GetPoints() const override{
-
+    Trapezoid() {
+        AssemblePoints();
+        AssembleWeights();
     }
 
     //Deconstructor
     ~Trapezoid() override = default;
+
+
+
+protected:
+
+    // We assemble points
+    void AssemblePoints() override {
+        
+    }
+
+    // We assemble Weigths
+    void AssembleWeights() override {
+        
+    }
 
 };
 

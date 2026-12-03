@@ -29,6 +29,7 @@ public:
     double Solve() const{
       std::size_t level = 0;
       double sum = 0;
+      mUnit = QuadOverUnit();
 
       for (auto& elem in mDomain.GetElements()){
         sum += SolveRecursive(level, elem);
@@ -84,7 +85,7 @@ private:
 
     // To get from the axes the quad over the unit element
     std::vector<Points> QuadOverUnit(){
-      
+
 
     }
 
@@ -95,7 +96,7 @@ private:
     Domain& mDomain;
 
     // the collection of axes over which we quadratura
-    std::array<std::unique_ptr<QuadAxis>, T> mAxes;
+    std::array<std::reference_wrapper<const QuadAxis>, T>;
 
     // I only calculate the unit quad once, then only convert
     std::vector<Point> mUnit;

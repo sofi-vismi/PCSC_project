@@ -13,22 +13,29 @@ class Midpoint: public QuadAxis{
   public : 
 
     // Constructor
-    Midpoint() = default; 
+     Midpoint() {
+        AssemblePoints();
+        AssembleWeights();
+    }    
     
-    // Assemble points
-    std::vector<double> GetPoints() const override{
-
-    }
-
-    // Assemble weigths
-    std::vector<double> GetPoints() const override{
-
-    }
-
     // Deconstructor
     ~Midpoint() override = default;
 
-  }
+
+protected:
+
+    // We assemble points
+    void AssemblePoints() override {
+        
+    }
+
+    // We assemble Weigths
+    void AssembleWeights() override {
+        
+    }
+
+
+  };
 
 /* -------------------------------------------------------------------------- */
 #endif //__MIDPOINT__HH__
