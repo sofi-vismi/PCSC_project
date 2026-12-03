@@ -89,12 +89,12 @@ private:
       std::array<std::size_t, T> sizes;
       std::array<std::size_t, T> divisors;
 
-      std::size_t SIZE = 1;
+      std::size_t totalPoints = 1;
 
       // Get the number of points along each axis
       for (std::size_t i = 0; i < T; ++i) {
           sizes[i] = mAxes[i].get().GetPoints().size();
-          SIZE *= sizes[i];
+          totalPoints *= sizes[i];
       }
 
       // Compute the divisors
@@ -106,10 +106,10 @@ private:
       }
 
       // Initialize points
-      std::vector<Point<T>> p(SIZE);
+      std::vector<Point<T>> p(totalPoints);
 
       // Build the Cartesian product
-      for (std::size_t k = 0; k < SIZE; ++k) {
+      for (std::size_t k = 0; k < totalPoints; ++k) {
 
           for (std::size_t i = 0; i < T; ++i) {
 

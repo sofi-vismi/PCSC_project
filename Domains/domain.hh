@@ -42,7 +42,7 @@ public:
 
 protected:
 
-  //!Documentation TODO
+  // collection of elements
   std::vector<Element<T>> mDomain;
 
 };
