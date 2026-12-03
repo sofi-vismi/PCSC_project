@@ -3,40 +3,87 @@ https://dcsm.epfl.ch/code-skeleton/
 
 here the script:
 class Function
-    public double Evaluate();
+    public double Evaluate(const std::array<double, DIM>& x) const;
     public ParseFromString
 
-struct point = std::array<double, T>
-struct method = std::string
+class Domain<DIM>
+    public Domain();  
+    public ~Domain();
+    ParseFromString;
+    public std::size_t GetNumOfElement() const;
+    public int HowManyInside(Element<DIM> elem) const;
+    protected  std::vector<Element<DIM>> mDomain;
 
-class Element
-    std::vector<Element> SubdivideElement();
-    points std::vector<point>;
 
-class Domain 
-    ParseFromString
-    public const std::vector<Grid>& GetGrids() const;
-    protected std::vector<Grid> mDomain;
-    protected int mNumOfGrids;
-    bool isItInside(eleement=)
+class Element<DIM>
+    public Element();
+    public ~Element();
+    public std::vector<Point<DIM>> GetPoints() const;
+    public std::vector<Element<DIM>> SubdivideElement() const;
+    public Point<DIM> GetMin() const;
+    public Point<DIM> GetMax() const;
+    private std::vector<Point<DIM>> mPoints;
 
-class Solver
-    public double Solve();
-    protected double SolveOverElement();
-    std::vector<Point> calculatePoints();
-    protected Function* mFun;
-    protected Domain* mDomain;
-    std::vector<QuadraturAxis> axis;
+class Point<DIM>
+    public Point();
+    public Point(const std::array<double, DIM>& coordinates);
+    public ~Point();
+    public double GetWeigth() const;
+    public void SetWeigth(double w);
+    public const std::array<double, DIM>& GetCoor() const;
+    public double& operator[](std::size_t i);
+    public const double& operator[](std::size_t i) const;
+    public Point<DIM> operator+(const Point<DIM>& other) const;
+    public Point<DIM> operator*(double a) const;
+    private std::array<double, DIM> mCoordinates{};
+    private double mWeigth = 1.0;
 
-class QuadraturAxis
-    getPoints
-    getWeights
+
+class Solver<DIM>
+    public Solver();
+    public Solver(const Function& fun,
+           const Domain<DIM>& domain,
+           const std::array<std::unique_ptr<QuadAxis>, DIM>& axes);
+    public ~Solver();
+    public double Solve() const;
+    public void SetRecursiveDepth(std::size_t d);
+    private double SolveRecursive(std::size_t level, Element<DIM> elem);
+    private double SolveOverElement(Element<DIM>& elem) const;
+    private std::vector<Point<DIM>> QuadOverUnit();
+    private std::vector<Poin<DIM>> Unit2My(Element<DIM> elem);
+    private Function& mFun;
+    private Domain& mDomain;
+    private std::array<std::reference_wrapper<const QuadAxis>, DIM>;
+    private std::vector<Point<DIM>> mUnit;
+    private std::size_t LAST = 10;
+
+
+class QuadAxis
+    public QuadAxis();
+    public virtual ~QuadAxis();
+    public const std::vector<double>& GetPoints() const ;
+    public const std::vector<double>& GetWeigth() const;
+    protected virtual std::vector<double> AssemblePoints();
+    protected virtual std::vector<double> AssemblePoints();
+    protected std::vector<double> mPoints;
+    std::vector<double> mWeigths;
+
 
 class Midpoint (QuadraturAxis)
-    protected double SolveOverGrid();
+    public Midpoint();
+    public ~Midpoint();
+    protected std::vector<double> AssemblePoints() override;
+    protected std::vector<double> AssembleWeigths() override;
  
-class Cavalieri (QuadraturAxis)
-    protected double SolveOverGrid();
+class Cavalieri (QuadAxis)
+    public Cavalieri();
+    public ~Cavalieri() override;
+    protected std::vector<double> AssemblePoints() override;
+    protected std::vector<double> AssembleWeigths() override;
+
 
 class Trapezoid (QuadraturAxis)
-    protected double SolveOverGrid();
+    public Trapezoid();
+    public ~Trapezoid() override;
+    protected std::vector<double> AssemblePoints() override;
+    protected std::vector<double> AssembleWeigths() override;

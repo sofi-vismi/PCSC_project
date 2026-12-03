@@ -73,13 +73,13 @@ public:
   // Deconstructor
   ~Element() = default;
 
-protected: 
+private: 
 
   // Returns numeber of points ( it's used to chack implementation)
   /* okay not ot implemented but to be done*/
 
   // the point that define the element (2^DIM)
-  std::vector<Point<DIM>> mPoints
+  std::vector<Point<DIM>> mPoints;
 
 };
 

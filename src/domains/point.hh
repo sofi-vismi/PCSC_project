@@ -30,7 +30,7 @@ public:
         : mCoordinates(coordinates) , mWeigth(0){}
 
     // Get associated Weitgh
-    double GetWeigth() {
+    double GetWeigth() const{
         return mWeigth;}
 
     // Set associated Weigth

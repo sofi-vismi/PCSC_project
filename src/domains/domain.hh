@@ -26,7 +26,7 @@ public:
 // we're missing constructor and destructors
 
   // Constructor
-  Domain();
+  Domain() = default;
 
   // Numero di Elementi
   std::size_t GetNumOfElement() const {
@@ -37,7 +37,10 @@ public:
   int HowManyInside(Element<DIM> elem) const{
 
   }
+
+  // Deconstructor
   
+  ~Domain() = dafault
   /* ------------------------------------------------------------------------ */
   /* Members                                                                  */
   /* ------------------------------------------------------------------------ */
