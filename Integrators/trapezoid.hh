@@ -13,8 +13,8 @@ class Trapezoid: public QuadAxis{
 
     // Constructor
     Trapezoid() {
-        AssemblePoints();
-        AssembleWeights();
+        mPoints = AssemblePoints();
+        mWeigths = AssembleWeights();
     }
 
     //Deconstructor
@@ -25,12 +25,23 @@ class Trapezoid: public QuadAxis{
 protected:
 
     // We assemble points
-    void AssemblePoints() override {
-        
+    std::vector<double> AssemblePoints() override {
+      std::vector<double> points;
+
+      points[0] = -1;
+      points[1] = 1;     
+
+      return points;    
     }
 
     // We assemble Weigths
-    void AssembleWeights() override {
+    std::vector<double> AssembleWeights() override {
+      std::vector<double> weigth;
+
+      weigth[0] = 1;     
+      weigth[1] = 1;  
+
+      return weigth; 
         
     }
 

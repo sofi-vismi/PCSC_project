@@ -28,10 +28,10 @@ class QuadAxis {
   protected:  
 
     // Assemble points
-    virtual void AssemblePoints() const = 0;
+    virtual std::vector<double> AssemblePoints() const = 0;
     
     // Assemble weigths
-    virtual void AssembleWeigths() const = 0;
+    virtual std::vector<double> AssembleWeigths() const = 0;
 
 
     std::vector<double> mPoints;

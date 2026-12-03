@@ -25,16 +25,23 @@ class Midpoint: public QuadAxis{
 protected:
 
     // We assemble points
-    void AssemblePoints() override {
-        
+    std::vector<double> AssemblePoints() override {
+      std::vector<double> points;
+
+      points[0] = 0;
+
+      return points;    
     }
 
     // We assemble Weigths
-    void AssembleWeights() override {
+    std::vector<double> AssembleWeights() override {
+      std::vector<double> weigth;
+
+      weigth[0] = 2;     
+
+      return weigth; 
         
     }
-
-
   };
 
 /* -------------------------------------------------------------------------- */

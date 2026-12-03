@@ -137,9 +137,17 @@ private:
       auto it_res = res.begin();
       auto it_unit = mUnit.begin();
 
+
+
       while (it_res != res.end() && it_unit != mUnit.end()) {
           *it_res = ((*it_unit) * (b - a) + (b + a))/2;
-          (*it_res).SetWeigth((*it_unit).GetWeigth());
+          
+          double scaling = 1;
+          
+          for( int i = 0; i<T; i++){
+            scaling *= ((b-a)/2)[i];
+          }
+          (*it_res).SetWeigth(scaling * (*it_unit).GetWeigth());
 
           ++it_res;
           ++it_unit;
