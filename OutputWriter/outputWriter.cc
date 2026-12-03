@@ -3,28 +3,32 @@
 #include <string>
 #include <function.hh>
 #include <domain.hh>
+#include <outputFormat.hh>
 
 class OutputWriter {
 public:
     OutputWriter(const Function& Function, const Domain& pDomain, const double result)
         : function(Function), domain(Domain), result(result) {}
 
-    void write(const std::string& outputType,
+    void write(const OutputFormat outputFormat,
                const std::string& outputFile = "") const {
 
-        if (outputType == "CLI") {
-            writeInCLI()
-        }
-        else if (outputType == "file") {
-
+        switch (outputFormat) {
+            case outputFormat::CLI: {
+                writeInCLI();
+                break;
+            }
+            case outputFormat::File: {
             if (outputFile == "") {
                 std::cerr << "No filename was provided." << std::endl;
-                return;
+            } else {
+                writeInFile(outputFile);
+            };
+            break;
+            } 
+            default: {
+                std::cerr << "Unknown output type: " << outputFormat << std::endl;
             }
-            writeInFile(outputFile)
-            
-        } else {
-            std::cerr << "Unknown output type: " << outputType << std::endl;
         }
     }
 
