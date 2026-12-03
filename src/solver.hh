@@ -96,7 +96,7 @@ private:
       double sum = 0;
 
       for (auto& ePoint in evalPoints){
-        sum += mFun.Evaluate(ePoint) * ePoint.GetWeigth();
+        sum += mFun.Evaluate(ePoint.GetCoor()) * ePoint.GetWeigth();
       }
 
       return sum;
@@ -130,16 +130,19 @@ private:
       // Build the Cartesian product
       for (std::size_t k = 0; k < totalPoints; ++k) {
 
-          for (std::size_t i = 0; i < DIM; ++i) {
+        double w = 1;
 
-              const auto& points = mAxes[i].get().GetPoints();
-              const auto& weights = mAxes[i].get().GetWeights();
+        for (std::size_t i = 0; i < DIM; ++i) {
 
-              std::size_t idx = (k / divisors[i]) % sizes[i];
+            const auto& points = mAxes[i].get().GetPoints();
+            const auto& weights = mAxes[i].get().GetWeights();
 
-              p[k][i] = points[idx];
-              p[k].mWeight *= weights[idx];
-          }
+            std::size_t idx = (k / divisors[i]) % sizes[i];
+
+            p[k][i] = points[idx];
+            w *= weights[idx];
+        }
+        p[k].SetWeigth(w);
       }
 
       return p;
@@ -155,7 +158,6 @@ private:
 
       auto it_res = res.begin();
       auto it_unit = mUnit.begin();
-
 
 
       while (it_res != res.end() && it_unit != mUnit.end()) {

@@ -39,6 +39,11 @@ public:
         return;
     }
 
+    // Get coordinates
+    const std::array<double, DIM>& GetCoor() const{
+        return mCoordinates;
+    }
+
     // Access operators
     double& operator[](std::size_t i) {
         return mCoordinates[i];
