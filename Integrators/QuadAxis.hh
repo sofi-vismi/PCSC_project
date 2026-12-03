@@ -17,10 +17,10 @@ class QuadAxis {
     QuadAxis() = default;
   
     // Access points
-    std::vector<double> GetPoints() const {return mPoints;};
+    std::vector<double>& GetPoints() const {return mPoints;};
     
     // Access weigths
-    std::vector<double> GetWeigth() const {return mWeigths;};
+    std::vector<double>& GetWeigth() const {return mWeigths;};
 
     // Deconstructor
     virtual ~QuadAxis() = 0;
@@ -28,10 +28,10 @@ class QuadAxis {
   protected:  
 
     // Assemble points
-    virtual std::vector<double> AssemblePoints() const = 0;
+    virtual void AssemblePoints() const = 0;
     
     // Assemble weigths
-    virtual std::vector<double> AssembleWeigths() const = 0;
+    virtual void AssembleWeigths() const = 0;
 
 
     std::vector<double> mPoints;

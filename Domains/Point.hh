@@ -71,7 +71,7 @@ public:
 private:
 
     std::array<double, T> mCoordinates{};
-    double mWeigth = 0.0;
+    double mWeigth = 1.0;
 
 };
 

@@ -84,10 +84,47 @@ private:
     }
 
     // To get from the axes the quad over the unit element
-    std::vector<Points> QuadOverUnit(){
+    std::vector<Point<T>> QuadOverUnit(){
 
+      std::array<std::size_t, T> sizes;
+      std::array<std::size_t, T> divisors;
 
-    }
+      std::size_t SIZE = 1;
+
+      // Get the number of points along each axis
+      for (std::size_t i = 0; i < T; ++i) {
+          sizes[i] = mAxes[i].get().GetPoints().size();
+          SIZE *= sizes[i];
+      }
+
+      // Compute the divisors
+      for (std::size_t i = 0; i < T; ++i) {
+          divisors[i] = 1;
+          for (std::size_t j = i + 1; j < T; ++j) {
+              divisors[i] *= sizes[j];
+          }
+      }
+
+      // Initialize points
+      std::vector<Point<T>> p(SIZE);
+
+      // Build the Cartesian product
+      for (std::size_t k = 0; k < SIZE; ++k) {
+
+          for (std::size_t i = 0; i < T; ++i) {
+
+              const auto& points = mAxes[i].get().GetPoints();
+              const auto& weights = mAxes[i].get().GetWeights();
+
+              std::size_t idx = (k / divisors[i]) % sizes[i];
+
+              p[k][i] = points[idx];
+              p[k].mWeight *= weights[idx];
+          }
+      }
+
+      return p;
+    };
 
     // the function to be evaluated
     Function& mFun;
@@ -99,7 +136,7 @@ private:
     std::array<std::reference_wrapper<const QuadAxis>, T>;
 
     // I only calculate the unit quad once, then only convert
-    std::vector<Point> mUnit;
+    std::vector<Point<T>> mUnit;
 
     // Last level i'm willing to reach
     std::size_t LAST = 10;
