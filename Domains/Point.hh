@@ -27,14 +27,15 @@ public:
     Point() = default;
 
     Point(const std::array<double, T>& coordinates)
-        : mCoordinates(coordinates) , weigth(0){}
+        : mCoordinates(coordinates) , mWeigth(0){}
 
     // Get associated Weitgh
-    double GetWeigth() {return weigth;}
+    double GetWeigth() {
+        return mWeigth;}
 
     // Set associated Weigth
     void SetWeigth(double w) { 
-        weigth = w; 
+        mWeigth = w; 
         return;
     }
 

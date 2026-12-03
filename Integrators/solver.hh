@@ -25,34 +25,66 @@ public:
           mDomain(domain),
           mAxes(axes) {}
 
-
     // Is called to solve the problem, set parameters and calls teh recursive
     double Solve() const{
+      std::size_t level = 0;
+      double sum = 0;
 
+      for (auto& elem in mDomain.GetElements()){
+        sum += SolveRecursive(level, elem);
+      }
+      return sum;
     }
 
-    // Deconstructor
+    // Set the Last level depth, default ste at 10
+    void SetRecursiveDepth(std::size_t d){
+       LAST = d; return; }
+    
+       // Deconstructor
+    ~Solver() = default; 
+
 
 
 private:
 
     // Is the recursive function that solves the problem
-    double SolveRecursive(std::size_t level){
+    double SolveRecursive(std::size_t level, Element<T> elem){
+      
+      // I check wheter the element it's completly inside or wheter 
+      // we have reached the last level
+      if (mDomain.IsItInside(elem) == True || level = LAST){
+        return SolveOverElem(elem);
+      }
+      
+      // otherwise we subdivide the element
+      std::vector<Element<T>> elem_subset = elem.SubdivideElement();
 
+      double sum = 0;
+      for (auto& elem_new in elem_subset){
+        sum += SolveRecursive(level++, elem_new);
+
+      }
+
+      return sum;
     }
 
     // Once we know one element is inside we solve over the element
     double SolveOverElement(Element<T>& elem) const{
 
+      std::vector<Point<T>> evalPoints = elem.Unit2My(mUnit);
+
+      double sum = 0;
+
+      for (auto& ePoint in evalPoints){
+        sum += mFun.Evaluate(ePoint) * ePoint.GetWeigth();
+      }
+
+      return sum;
     }
 
     // To get from the axes the quad over the unit element
     std::vector<Points> QuadOverUnit(){
-
-    }
-
-    // To map from unit element to my element
-    std::vector<Point> Unit2My(){
+      
 
     }
 
@@ -67,6 +99,9 @@ private:
 
     // I only calculate the unit quad once, then only convert
     std::vector<Point> mUnit;
+
+    // Last level i'm willing to reach
+    std::size_t LAST = 10;
 };
 
 /* -------------------------------------------------------------------------- */

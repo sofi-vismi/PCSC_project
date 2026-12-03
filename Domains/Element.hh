@@ -21,8 +21,6 @@
 template <std::size_t T>
 class Element {
 
-
-
 public:
 
   // Constructor
@@ -38,10 +36,19 @@ public:
 
   }
 
+  // To map from any refernce unit element to my element
+   std::vector<Poin<T>> Unit2My(std::vector<Point<T>> unit){
+
+  }
+
+
   // Deconstructor
   ~Element() = default;
 
 protected: 
+
+  // Returns numeber of points ( it's used to chack implementation)
+/* okay not ot implemented but to be done*/
 
   // the point that define the element (2^T)
   std::vector<Point<T>> mPoints

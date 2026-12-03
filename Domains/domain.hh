@@ -22,11 +22,19 @@ class Domain{
 public:
 // we're missing constructor and destructors
 
+  // Constructor
   Domain();
 
-  std::size_t GetNumOfGrids() const {
+  // Numero di Elementi
+  std::size_t GetNumOfElement() const {
       return mDomain.size();
   };
+
+  // Given an element it ask wheter it's completlely inside
+  // True if so, False otherwise
+  bool IsItInside(Element<T> elem) const{
+
+  }
   
   /* ------------------------------------------------------------------------ */
   /* Members                                                                  */
@@ -35,7 +43,7 @@ public:
 protected:
 
   //!Documentation TODO
-  std::vector<Grid<T>> mDomain;
+  std::vector<Element<T>> mDomain;
 
 };
 
