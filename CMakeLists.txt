@@ -1,13 +1,15 @@
 
 cmake_minimum_required (VERSION 3.10)
-project (GeneratedFromCodeGenerator)
+project (NumericalIntegration LANGUAGES CXX)
 
-add_executable(main
-main.cc
-function.cc
-domain.cc
-grid.cc
-solver.cc
-midpoint.cc
-cavalieri.cc
-trapezoid.cc)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+add_subdirectory(src)
+
+add_executable(NumericalIntegration main.cpp)
+
+target_link_libraries(NumericalIntegartion
+    PRIVATE 
+        src
+)
