@@ -2,8 +2,8 @@
 #define __MIDPOINT__HH__
 
 /* -------------------------------------------------------------------------- */
+#include <vector>
 #include "QuadAxis.hh"
-
 /**
   * Documentation TODO
   */
@@ -15,7 +15,7 @@ class Midpoint: public QuadAxis{
     // Constructor
      Midpoint() {
         AssemblePoints();
-        AssembleWeights();
+        AssembleWeigths();
     }    
     
     // Deconstructor
@@ -34,7 +34,7 @@ protected:
     }
 
     // We assemble Weigths
-    std::vector<double> AssembleWeights() override {
+    std::vector<double> AssembleWeigths() override {
       std::vector<double> weigth;
 
       weigth[0] = 2;     

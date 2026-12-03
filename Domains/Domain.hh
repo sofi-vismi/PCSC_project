@@ -1,6 +1,9 @@
 #ifndef __DOMAIN__HH__
 #define __DOMAIN__HH__
 
+#include <vector>
+#include "Element.hh"
+
 /* -------------------------------------------------------------------------- */
 
 /**

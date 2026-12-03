@@ -1,25 +1,27 @@
-#ifndef __TRAPEZOID__HH__
-#define __TRAPEZOID__HH__
+#ifndef __CAVALIERI__HH__
+#define __CAVALIERI__HH__
 
 /* -------------------------------------------------------------------------- */
+#include <vector>
 #include "QuadAxis.hh"
+
 
 /**
   * Documentation TODO
   */
 
-class Trapezoid: public QuadAxis{
+class Cavalieri: public QuadAxis{
+
   public : 
 
     // Constructor
-    Trapezoid() {
-        mPoints = AssemblePoints();
-        mWeigths = AssembleWeights();
-    }
-
-    //Deconstructor
-    ~Trapezoid() override = default;
-
+    Cavalieri()  {
+        AssemblePoints();
+        AssembleWeigths();
+    }    
+    
+    // Deconstructor
+    ~Cavalieri() override = default;
 
 
 protected:
@@ -29,23 +31,24 @@ protected:
       std::vector<double> points;
 
       points[0] = -1;
-      points[1] = 1;     
+      points[1] = 0;  
+      points[2] = 1;   
 
       return points;    
     }
 
     // We assemble Weigths
-    std::vector<double> AssembleWeights() override {
+    std::vector<double> AssembleWeigths() override {
       std::vector<double> weigth;
 
-      weigth[0] = 1;     
-      weigth[1] = 1;  
+      weigth[0] = 1.0/3;     
+      weigth[1] = 4.0/2; 
+      weigth[2] = 1.0/3;
 
       return weigth; 
         
     }
-
 };
 
 /* -------------------------------------------------------------------------- */
-#endif //__TRAPEZOID__HH__
+#endif //__CAVALIERI__HH__
