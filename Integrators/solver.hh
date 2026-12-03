@@ -72,7 +72,7 @@ private:
     // Once we know one element is inside we solve over the element
     double SolveOverElement(Element<T>& elem) const{
 
-      std::vector<Point<T>> evalPoints = elem.Unit2My(mUnit);
+      std::vector<Point<T>> evalPoints = Unit2My(elem);
 
       double sum = 0;
 
@@ -126,6 +126,26 @@ private:
       return p;
     };
 
+    // To map from any refernce unit element to my element 
+    // IM ASSUMING THE ELEMTNS ARE PARALLELEPIPEDI, REGULAR ONES
+    std::vector<Poin<T>> Unit2My(Element<T> elem){
+
+      Point<T> b = elem.GetMax();
+      Point<T> a = elem.GetMin();
+      std::vector<Poin<T>> res(mUnit.size()); 
+
+      auto it_res = res.begin();
+      auto it_unit = mUnit.begin();
+
+      while (it_res != res.end() && it_unit != mUnit.end()) {
+          *it_res = ((*it_unit) * (b - a) + (b + a))/2;
+          (*it_res).SetWeigth((*it_unit).GetWeigth());
+
+          ++it_res;
+          ++it_unit;
+      }
+      return res;
+    }
     // the function to be evaluated
     Function& mFun;
 
@@ -140,6 +160,7 @@ private:
 
     // Last level i'm willing to reach
     std::size_t LAST = 10;
+
 };
 
 /* -------------------------------------------------------------------------- */

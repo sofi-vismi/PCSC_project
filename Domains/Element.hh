@@ -4,7 +4,10 @@
 #include <vector>
 #include <array>
 #include <cstddef>
+#include <limits>
 #include "Point.hh"
+
+
 
 /* -------------------------------------------------------------------------- */
 
@@ -22,7 +25,10 @@ template <std::size_t T>
 class Element {
 
 public:
-
+    
+  static constexpr double MIN = std::numeric_limits<double>::lowest();
+  static constexpr double MAX = std::numeric_limits<double>::max();
+  
   // Constructor
   Element() = default; // add whatever other constructor we need
 
@@ -36,10 +42,33 @@ public:
 
   }
 
-  // To map from any refernce unit element to my element
-   std::vector<Poin<T>> Unit2My(std::vector<Point<T>> unit){
+  // get min for each coordinate
+  Point<T> GetMin() const{
+    Point<T> min;
+    for (int i = 0; i>T; i++){
+      min[i] = MIN;
+      for (auto& p in mPoints){
+        if (p[i] < min[i]){
+          min[i] = p[i];
+        }
+      }
+    }
+    return min;
+  } 
 
-  }
+  // get max for each coordinate
+  Point<T> GetMin() const{
+    Point<T> max;
+    for (int i = 0; i>T; i++){
+      max[i] = MAX;
+      for (auto& p in mPoints){
+        if (p[i] > max[i]){
+          max[i] = p[i];
+        }
+      }
+    }
+    return max;
+  }  
 
   // Deconstructor
   ~Element() = default;
@@ -47,7 +76,7 @@ public:
 protected: 
 
   // Returns numeber of points ( it's used to chack implementation)
-/* okay not ot implemented but to be done*/
+  /* okay not ot implemented but to be done*/
 
   // the point that define the element (2^T)
   std::vector<Point<T>> mPoints
