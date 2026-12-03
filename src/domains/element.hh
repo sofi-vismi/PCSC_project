@@ -45,7 +45,7 @@ public:
   // get min for each coordinate
   Point<DIM> GetMin() const{
     Point<DIM> min;
-    for (int i = 0; i>DIM; i++){
+    for (int i = 0; i < DIM; i++){
       min[i] = MIN;
       for (auto& p in mPoints){
         if (p[i] < min[i]){
@@ -59,7 +59,7 @@ public:
   // get max for each coordinate
   Point<DIM> GetMax() const{
     Point<DIM> max;
-    for (int i = 0; i>DIM; i++){
+    for (int i = 0; i < DIM; i++){
       max[i] = MAX;
       for (auto& p in mPoints){
         if (p[i] > max[i]){

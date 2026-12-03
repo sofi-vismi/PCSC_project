@@ -33,9 +33,8 @@ public:
       return mDomain.size();
   };
 
-  // Given an element it ask wheter it's completlely inside
-  // True if so, False otherwise
-  bool IsItInside(Element<DIM> elem) const{
+  // Given an element it ask how many vertices inside
+  int HowManyInside(Element<DIM> elem) const{
 
   }
   

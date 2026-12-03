@@ -2,6 +2,7 @@
 #define __SOLVER__HH__
 
 /* -------------------------------------------------------------------------- */
+#include <cmath>
 #include "domain.hh"
 #include "function.hh"
 #include "quadAxis.hh"
@@ -56,11 +57,24 @@ private:
 
     // Is the recursive function that solves the problem
     double SolveRecursive(std::size_t level, Element<DIM> elem){
-      
-      // I check wheter the element it's completly inside or wheter 
-      // we have reached the last level
-      if (mDomain.IsItInside(elem) == True || level = LAST){
+       
+      int flag = mDomain.HowManyInside(elem);
+
+      // I check wheter the element it's completly outside 
+      if (flag == 0)){
+        return 0;
+      }
+
+      // wether it's completly inside
+      if (flag == std::pow(2, DIM)){
         return SolveOverElem(elem);
+      }
+
+      // wheter i'm at the last level
+      if (level = LAST ){
+        if (flag >= std::pow(2, DIM)/2)
+          return SolveOverElem(elem);
+        return 0;
       }
       
       // otherwise we subdivide the element
@@ -68,8 +82,7 @@ private:
 
       double sum = 0;
       for (auto& elem_new in elem_subset){
-        sum += SolveRecursive(level++, elem_new);
-
+        sum += SolveRecursive(++level, elem_new);
       }
 
       return sum;

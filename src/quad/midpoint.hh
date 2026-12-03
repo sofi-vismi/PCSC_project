@@ -14,8 +14,8 @@ class Midpoint: public QuadAxis{
 
     // Constructor
      Midpoint() {
-        AssemblePoints();
-        AssembleWeigths();
+        mPoints = AssemblePoints();
+        mWeigths = AssembleWeigths();
     }    
     
     // Deconstructor

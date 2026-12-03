@@ -42,7 +42,7 @@ protected:
       std::vector<double> weigth;
 
       weigth[0] = 1.0/3;     
-      weigth[1] = 4.0/2; 
+      weigth[1] = 4.0/3; 
       weigth[2] = 1.0/3;
 
       return weigth; 
