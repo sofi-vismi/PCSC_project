@@ -2,11 +2,9 @@
 #define __SOLVER__HH__
 
 /* -------------------------------------------------------------------------- */
-#include "Domain.hh"
-#include "Function.hh"
-#include "Trapezoid.hh"
-#include "Cavalieri.hh"
-#include "Midpoint.hh"
+#include "domain.hh"
+#include "function.hh"
+#include "quadAxis.hh"
 
 /**
   * Documentation TODO

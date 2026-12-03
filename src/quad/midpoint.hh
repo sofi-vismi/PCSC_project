@@ -3,7 +3,7 @@
 
 /* -------------------------------------------------------------------------- */
 #include <vector>
-#include "QuadAxis.hh"
+#include "quadAxis.hh"
 /**
   * Documentation TODO
   */

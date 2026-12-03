@@ -2,7 +2,7 @@
 #define __DOMAIN__HH__
 
 #include <vector>
-#include "Element.hh"
+#include "element.hh"
 
 /* -------------------------------------------------------------------------- */
 
