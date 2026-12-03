@@ -15,7 +15,7 @@
   * thus varying the quadratura method
   */
  
-template <std::size_t T>
+template <std::size_t DIM>
 class Solver {
 
 public:
@@ -24,8 +24,8 @@ public:
     Solver() = default;
 
     Solver(const Function& fun,
-           const Domain<T>& domain,
-           const std::array<std::unique_ptr<QuadAxis>, T>& axes)
+           const Domain<DIM>& domain,
+           const std::array<std::unique_ptr<QuadAxis>, DIM>& axes)
         : mFun(fun),
           mDomain(domain),
           mAxes(axes) {}
@@ -54,7 +54,7 @@ public:
 private:
 
     // Is the recursive function that solves the problem
-    double SolveRecursive(std::size_t level, Element<T> elem){
+    double SolveRecursive(std::size_t level, Element<DIM> elem){
       
       // I check wheter the element it's completly inside or wheter 
       // we have reached the last level
@@ -63,7 +63,7 @@ private:
       }
       
       // otherwise we subdivide the element
-      std::vector<Element<T>> elem_subset = elem.SubdivideElement();
+      std::vector<Element<DIM>> elem_subset = elem.SubdivideElement();
 
       double sum = 0;
       for (auto& elem_new in elem_subset){
@@ -75,9 +75,9 @@ private:
     }
 
     // Once we know one element is inside we solve over the element
-    double SolveOverElement(Element<T>& elem) const{
+    double SolveOverElement(Element<DIM>& elem) const{
 
-      std::vector<Point<T>> evalPoints = Unit2My(elem);
+      std::vector<Point<DIM>> evalPoints = Unit2My(elem);
 
       double sum = 0;
 
@@ -89,34 +89,34 @@ private:
     }
 
     // To get from the axes the quad over the unit element
-    std::vector<Point<T>> QuadOverUnit(){
+    std::vector<Point<DIM>> QuadOverUnit(){
 
-      std::array<std::size_t, T> sizes;
-      std::array<std::size_t, T> divisors;
+      std::array<std::size_t, DIM> sizes;
+      std::array<std::size_t, DIM> divisors;
 
       std::size_t totalPoints = 1;
 
       // Get the number of points along each axis
-      for (std::size_t i = 0; i < T; ++i) {
+      for (std::size_t i = 0; i < DIM; ++i) {
           sizes[i] = mAxes[i].get().GetPoints().size();
           totalPoints *= sizes[i];
       }
 
       // Compute the divisors
-      for (std::size_t i = 0; i < T; ++i) {
+      for (std::size_t i = 0; i < DIM; ++i) {
           divisors[i] = 1;
-          for (std::size_t j = i + 1; j < T; ++j) {
+          for (std::size_t j = i + 1; j < DIM; ++j) {
               divisors[i] *= sizes[j];
           }
       }
 
       // Initialize points
-      std::vector<Point<T>> p(totalPoints);
+      std::vector<Point<DIM>> p(totalPoints);
 
       // Build the Cartesian product
       for (std::size_t k = 0; k < totalPoints; ++k) {
 
-          for (std::size_t i = 0; i < T; ++i) {
+          for (std::size_t i = 0; i < DIM; ++i) {
 
               const auto& points = mAxes[i].get().GetPoints();
               const auto& weights = mAxes[i].get().GetWeights();
@@ -133,11 +133,11 @@ private:
 
     // To map from any refernce unit element to my element 
     // IM ASSUMING THE ELEMTNS ARE PARALLELEPIPEDI, REGULAR ONES
-    std::vector<Poin<T>> Unit2My(Element<T> elem){
+    std::vector<Poin<DIM>> Unit2My(Element<DIM> elem){
 
-      Point<T> b = elem.GetMax();
-      Point<T> a = elem.GetMin();
-      std::vector<Poin<T>> res(mUnit.size()); 
+      Point<DIM> b = elem.GetMax();
+      Point<DIM> a = elem.GetMin();
+      std::vector<Poin<DIM>> res(mUnit.size()); 
 
       auto it_res = res.begin();
       auto it_unit = mUnit.begin();
@@ -149,7 +149,7 @@ private:
           
           double scaling = 1;
           
-          for( int i = 0; i<T; i++){
+          for( int i = 0; i<DIM; i++){
             scaling *= ((b-a)/2)[i];
           }
           (*it_res).SetWeigth(scaling * (*it_unit).GetWeigth());
@@ -166,10 +166,10 @@ private:
     Domain& mDomain;
 
     // the collection of axes over which we quadratura
-    std::array<std::reference_wrapper<const QuadAxis>, T>;
+    std::array<std::reference_wrapper<const QuadAxis>, DIM>;
 
     // I only calculate the unit quad once, then only convert
-    std::vector<Point<T>> mUnit;
+    std::vector<Point<DIM>> mUnit;
 
     // Last level i'm willing to reach
     std::size_t LAST = 10;

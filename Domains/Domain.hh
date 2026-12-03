@@ -15,7 +15,7 @@
   * number of points for each axis 
   */
 
-template <std::size_t T>
+template <std::size_t DIM>
 class Domain{
 
   /* ------------------------------------------------------------------------ */
@@ -35,7 +35,7 @@ public:
 
   // Given an element it ask wheter it's completlely inside
   // True if so, False otherwise
-  bool IsItInside(Element<T> elem) const{
+  bool IsItInside(Element<DIM> elem) const{
 
   }
   
@@ -46,7 +46,7 @@ public:
 protected:
 
   // collection of elements
-  std::vector<Element<T>> mDomain;
+  std::vector<Element<DIM>> mDomain;
 
 };
 

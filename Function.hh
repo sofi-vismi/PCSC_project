@@ -8,7 +8,7 @@
   * Gets a point ( or a vector of points?) and then evaluates the function at the point
   */
 
-template <std::size_t T>
+template <std::size_t DIM>
 class Function{
 
   /* ------------------------------------------------------------------------ */
@@ -18,7 +18,7 @@ class Function{
 public:
 
   //! Documentation TODO
-  virtual double Evaluate(const std::array<double, T>& x) const = 0;
+  virtual double Evaluate(const std::array<double, DIM>& x) const = 0;
 
 };
 

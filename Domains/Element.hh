@@ -21,7 +21,7 @@
  * To access a particular index the function GetIndex maps it over the vector
  */
 
-template <std::size_t T>
+template <std::size_t DIM>
 class Element {
 
 public:
@@ -33,19 +33,19 @@ public:
   Element() = default; // add whatever other constructor we need
 
   // to Access points
-  std::vector<Point<T>> GetPoints() const { 
+  std::vector<Point<DIM>> GetPoints() const { 
     return mPoints;
   }; 
 
-  // to subdivide the element into 2^T sub elements
-  std::vector<Element<T>> SubdivideElement() const{
+  // to subdivide the element into 2^DIM sub elements
+  std::vector<Element<DIM>> SubdivideElement() const{
 
   }
 
   // get min for each coordinate
-  Point<T> GetMin() const{
-    Point<T> min;
-    for (int i = 0; i>T; i++){
+  Point<DIM> GetMin() const{
+    Point<DIM> min;
+    for (int i = 0; i>DIM; i++){
       min[i] = MIN;
       for (auto& p in mPoints){
         if (p[i] < min[i]){
@@ -57,9 +57,9 @@ public:
   } 
 
   // get max for each coordinate
-  Point<T> GetMin() const{
-    Point<T> max;
-    for (int i = 0; i>T; i++){
+  Point<DIM> GetMin() const{
+    Point<DIM> max;
+    for (int i = 0; i>DIM; i++){
       max[i] = MAX;
       for (auto& p in mPoints){
         if (p[i] > max[i]){
@@ -78,10 +78,10 @@ protected:
   // Returns numeber of points ( it's used to chack implementation)
   /* okay not ot implemented but to be done*/
 
-  // the point that define the element (2^T)
-  std::vector<Point<T>> mPoints
+  // the point that define the element (2^DIM)
+  std::vector<Point<DIM>> mPoints
 
 };
 
 /* -------------------------------------------------------------------------- */
-#endif // __GRID__HH__
+#endif // __ELEMENT__HH__

@@ -18,7 +18,7 @@ using Point = std::array<double, T>;
 #include <cstddef>
 #include <stdexcept>
 
-template <std::size_t T>
+template <std::size_t DIM>
 class Point {
 
 public:
@@ -26,7 +26,7 @@ public:
     // Constructors
     Point() = default;
 
-    Point(const std::array<double, T>& coordinates)
+    Point(const std::array<double, DIM>& coordinates)
         : mCoordinates(coordinates) , mWeigth(0){}
 
     // Get associated Weitgh
@@ -49,20 +49,20 @@ public:
     }
 
     // Addition
-    Point<T> operator+(const Point<T>& other) const {
-        Point<T> result;
+    Point<DIM> operator+(const Point<DIM>& other) const {
+        Point<DIM> result;
 
-        for (std::size_t i = 0; i < T; ++i)
+        for (std::size_t i = 0; i < DIM; ++i)
             result[i] = mCoordinates[i] + other[i];
 
         return result;
     }
 
     // Mltiplication by scalar
-    Point<T> operator*(double a) const {
-        Point<T> result;
+    Point<DIM> operator*(double a) const {
+        Point<DIM> result;
 
-        for (std::size_t i = 0; i < T; ++i)
+        for (std::size_t i = 0; i < DIM; ++i)
             result[i] = mCoordinates[i] * a;
 
         return result;
@@ -70,7 +70,7 @@ public:
 
 private:
 
-    std::array<double, T> mCoordinates{};
+    std::array<double, DIM> mCoordinates{};
     double mWeigth = 1.0;
 
 };
