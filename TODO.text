@@ -63,3 +63,7 @@ cli command line script is the only cpp, all the others hpp
 
 monomorphisation 
 -> LOOK INTO IT 
+
+
+--> CHECK DIVEDE ELEMENT
+--> Domain isItInside implementation

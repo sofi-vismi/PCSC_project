@@ -1,58 +1,70 @@
+
 #ifndef __DOMAIN__HH__
 #define __DOMAIN__HH__
 
 #include <vector>
+#include <cstddef>
+
 #include "element.hpp"
 
-/* -------------------------------------------------------------------------- */
-
 /**
-  * Domain is supposed two have to things:
-  * a function that given a point tells u wheter u're inside or outside
-  * a starting grid of points, that also set the refinmets (I guess?)
-  * 
-  * Could be turned into a abstract class, as different implementation of 
-  * the evauation could be implemented
-  */
-
+ * @brief Represents a computational domain in a DIM-dimensional space.
+ *
+ * A domain is defined as a collection of geometric elements.
+ *
+ * The class provides access to the elements and basic information
+ * about the domain. It can also be extended with methods to determine
+ * whether a point belongs to the domain.
+ *
+ * @tparam DIM Dimension of the space.
+ */
 template <std::size_t DIM>
-class Domain{
-
-  /* ------------------------------------------------------------------------ */
-  /* Methods                                                                  */
-  /* ------------------------------------------------------------------------ */
-
+class Domain {
 public:
 
-  // Constructor
-  Domain() = default;
+    /**
+     * @brief Default constructor.
+     */
+    Domain() = default;
 
-  // Numero di Elementi
-  std::size_t GetNumOfElement() const {
-      return mDomain.size();
-  };
+    /**
+     * @brief Returns the number of elements in the domain.
+     *
+     * @return Number of elements.
+     */
+    std::size_t getNumOfElement() const {
+        return mDomain.size();
+    }
 
-  const std::vector<Element<DIM>>& getDomain() const{
-      return mDomain;
-  }
+    /**
+     * @brief Returns the collection of elements defining the domain.
+     *
+     * @return Constant reference to the vector of elements.
+     */
+    const std::vector<Element<DIM>>& getDomain() const {
+        return mDomain;
+    }
 
-  // Given an element it ask how many vertices inside
-  bool isItInside(Point<DIM> p) const{
+    /**
+     * @brief Checks whether a point belongs to the domain.
+     *
+     * @param point Point to be checked.
+     * @return True if the point belongs to the domain, false otherwise.
+     */
+    bool isInside(const Point<DIM>& point) const {
+        // TODO: Implement point-in-domain test.
+        return false;
+    }
 
-  }
-
-  // Deconstructor
-  ~Domain() = default
-  /* ------------------------------------------------------------------------ */
-  /* Members                                                                  */
-  /* ------------------------------------------------------------------------ */
+    /**
+     * @brief Default destructor.
+     */
+    ~Domain() = default;
 
 protected:
 
-  // collection of elements
-  std::vector<Element<DIM>> mDomain;
-
+    /// Collection of elements defining the domain.
+    std::vector<Element<DIM>> mDomain;
 };
 
-/* -------------------------------------------------------------------------- */
-#endif //__DOMAIN__HH__
+#endif // __DOMAIN__HH__

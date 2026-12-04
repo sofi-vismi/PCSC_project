@@ -1,65 +1,65 @@
+
 #ifndef __SOLVER__HH__
 #define __SOLVER__HH__
 
-/* -------------------------------------------------------------------------- */
-#include <cmath>
-#include "domain.hh"
-#include "function.hh"
-#include "quadAxis.hh"
+#include <array>
+#include <functional>
+#include <cstddef>
+
+#include "function.hpp"
+#include "quadAxis.hpp"
+#include "problem.hpp"
 
 /**
-  * We are implementing a generale quatratura method
-  * the method varies by changing the quadratur method over the axes
-  */
- 
+ * @brief Implements a general multidimensional quadrature solver.
+ *
+ * The quadrature method can be changed by selecting different
+ * one-dimensional quadrature rules along each axis.
+ *
+ * @tparam DIM Dimension of the problem.
+ */
 template <std::size_t DIM>
 class Solver {
-
 public:
 
-    // Constructors
-    Solver() = default;
+    /**
+     * @brief Constructs a solver.
+     *
+     * @param fun Function to be integrated.
+     * @param domain Computational domain.
+     * @param axes Quadrature rules associated with each axis.
+     */
+    Solver(
+        const Function<DIM>& fun,
+        const Domain<DIM>& domain,
+        const std::array<std::reference_wrapper<const QuadAxis>, DIM>& axes
+    )
 
-    Solver(const Function& fun,
-           const Domain<DIM>& domain,
-           const std::array<std::reference_wrapper<const QuadAxis>, DIM>& axes)
-        : mFun(fun),
-          mDomain(domain),
-          mProblem(domain, axes) {}
+    /**
+     * @brief Computes the integral using the assembled quadrature points.
+     *
+     * @return Approximation of the integral.
+     */
+    double solve() const {
 
-    // 
-    double Solve() const{
+        double sum = 0.0;
 
-      double sum = 0;
-      EvalPoint<DIM> p;
+        for (const auto& point : mProblem.getEvalPoints()) {
 
-      for (auto& ePoint in mProblem.GetEvalPoints()){
-        p = domain.map(ePoint);
-        sum += mFun.evaluate(p.getPoint()) * p.getWeigth();
-      }
+            sum += mFun.Evaluate(point.getCoordinates())
+                   * point.getWeight();
+        }
 
-      return sum;
+        return sum;
     }
 
-
-    // Deconstructor
-    ~Solver() = default; 
-
-
-
 private:
-  // the function to be evaluated
-    Function& mFun;
 
-    // The general Domain
-    Domain& mDomain;
+    /// Function to be integrated.
+    const Function<DIM>& mFun; 
 
-    // The problem im solving, with its own geometry and Quad method
+    /// Problem containing the geometry and quadrature points.
     Problem<DIM> mProblem;
-
-
-
 };
 
-/* -------------------------------------------------------------------------- */
-#endif //__SOLVER__HH__
+#endif // __SOLVER__HH__

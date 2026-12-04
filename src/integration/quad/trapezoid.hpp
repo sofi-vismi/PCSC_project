@@ -1,51 +1,54 @@
+
 #ifndef __TRAPEZOID__HH__
 #define __TRAPEZOID__HH__
 
-/* -------------------------------------------------------------------------- */
 #include <vector>
 #include "quadAxis.hpp"
+
 /**
-  * Assembles Trapezoid  Points and Weigths
-  */
+ * @brief Implements the trapezoidal quadrature rule.
+ *
+ * The trapezoidal rule on the reference interval [-1, 1]
+ * uses the two endpoints as evaluation points,
+ * with a weight of 1 assigned to each point.
+ */
+class Trapezoid : public QuadAxis {
+public:
 
-class Trapezoid: public QuadAxis{
-  public : 
-
-    // Constructor
+    /**
+     * @brief Constructor.
+     *
+     * Initializes the quadrature points and their corresponding weights.
+     */
     Trapezoid() {
-        mPoints = AssemblePoints();
-        mWeigths = AssembleWeigths();
+        mPoints = assemblePoints();
+        mWeights = assembleWeights();
     }
 
-    //Deconstructor
+    /**
+     * @brief Default destructor.
+     */
     ~Trapezoid() override = default;
-
-
 
 protected:
 
-    // We assemble points
-    std::vector<double> AssemblePoints() override {
-      std::vector<double> points;
-
-      points[0] = -1;
-      points[1] = 1;     
-
-      return points;    
+    /**
+     * @brief Computes the trapezoidal quadrature points.
+     *
+     * @return Vector containing the two endpoints of the reference interval.
+     */
+    std::vector<double> assemblePoints() override {
+        return {-1.0, 1.0};
     }
 
-    // We assemble Weigths
-    std::vector<double> AssembleWeigths()  override {
-      std::vector<double> weigth;
-
-      weigth[0] = 1;     
-      weigth[1] = 1;  
-
-      return weigth; 
-        
+    /**
+     * @brief Computes the trapezoidal quadrature weights.
+     *
+     * @return Vector containing the corresponding weights.
+     */
+    std::vector<double> assembleWeights() override {
+        return {1.0, 1.0};
     }
-
 };
 
-/* -------------------------------------------------------------------------- */
-#endif //__TRAPEZOID__HH__
+#endif // __TRAPEZOID__HH__

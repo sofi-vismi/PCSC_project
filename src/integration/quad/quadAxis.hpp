@@ -1,46 +1,74 @@
+
 #ifndef __QUAD__HH__
 #define __QUAD__HH__
 
-/* -------------------------------------------------------------------------- */
-
-#include<vector>
+#include <vector>
 
 /**
-  * Documentation TODO
-  * We are implementing a generale quatratura method over and axis
-  * It is left to the derivated classes to chose weigth and evaluations points, 
-  * thus varying the quadratura method over the axes
-  */
- 
+ * @brief Abstract base class for one-dimensional quadrature rules.
+ *
+ * QuadAxis defines the interface for quadrature methods along a single axis.
+ *
+ * Derived classes are responsible for defining the quadrature points
+ * and their corresponding weights, allowing different quadrature
+ * rules to be implemented through inheritance.
+ */
 class QuadAxis {
-  public : 
+public:
 
-    // Constructor 
+    /**
+     * @brief Default constructor.
+     */
     QuadAxis() = default;
-  
-    // Access points
-    const std::vector<double>& GetPoints() const {return mPoints;};
-    
-    // Access weigths
-    const std::vector<double>& GetWeigth() const {return mWeigths;};
 
-    // Deconstructor
-    virtual ~QuadAxis() = 0;
+    /**
+     * @brief Returns the quadrature points.
+     *
+     * @return Constant reference to the vector of points.
+     */
+    const std::vector<double>& getPoints() const {
+        return mPoints;
+    }
 
-  protected:  
+    /**
+     * @brief Returns the quadrature weights.
+     *
+     * @return Constant reference to the vector of weights.
+     */
+    const std::vector<double>& getWeights() const {
+        return mWeights;
+    }
 
-    // Assemble points
-    virtual std::vector<double> AssemblePoints() = 0;
-    
-    // Assemble weigths
-    virtual std::vector<double> AssembleWeigths() = 0;
+    /**
+     * @brief Virtual destructor.
+     */
+    virtual ~QuadAxis() = default;
 
+protected:
 
+    /**
+     * @brief Computes the quadrature points.
+     *
+     * Must be implemented by derived classes.
+     *
+     * @return Vector containing the quadrature points.
+     */
+    virtual std::vector<double> assemblePoints() = 0;
+
+    /**
+     * @brief Computes the quadrature weights.
+     *
+     * Must be implemented by derived classes.
+     *
+     * @return Vector containing the quadrature weights.
+     */
+    virtual std::vector<double> assembleWeights() = 0;
+
+    /// Quadrature evaluation points.
     std::vector<double> mPoints;
 
-    std::vector<double> mWeigths;
-
+    /// Corresponding quadrature weights.
+    std::vector<double> mWeights;
 };
 
-/* -------------------------------------------------------------------------- */
-#endif //__QUAD__HH__
+#endif // __QUAD__HH__

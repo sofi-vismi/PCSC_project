@@ -1,86 +1,143 @@
+
 #ifndef __GEOMETRY__HH__
 #define __GEOMETRY__HH__
 
 #include <vector>
+#include <cstddef>
+#include <stdexcept>
+
+#include "domain.hpp"
 #include "element.hpp"
 
-/* -------------------------------------------------------------------------- */
-
 /**
-  * Geometry -> given our starting domain it recursive define
-  * the elements, thus the geoemtry, over which we work
-  */
-
+ * @brief Builds a computational geometry by recursively subdividing a domain.
+ *
+ * Geometry starts from the elements defining the initial domain.
+ * Each element is classified according to the number of its vertices
+ * lying inside the domain.
+ *
+ * - If all vertices are outside, the element is discarded.
+ * - If all vertices are inside, the element is accepted.
+ * - If only some vertices are inside, the element is subdivided.
+ *
+ * When the maximum recursion depth is reached, partially contained
+ * elements are accepted if at least half of their vertices are inside.
+ *
+ * @tparam DIM Dimension of the space.
+ */
 template <std::size_t DIM>
-class Geometry{
+class Geometry {
+public:
 
-  public:
+    /**
+     * @brief Constructs the geometry from an initial domain.
+     *
+     * @param domain Initial computational domain.
+     */
     Geometry(const Domain<DIM>& domain)
-        : mDomain(domain) {}
-
-    // Return the obatined geometry
-    std::vector<Element<DIM>>& getGeometry() const {
-      return mGeom;
-    } 
-
-    // Assemble Geoemetry
-    void AssembleGeom() {
-      std::size_t level = 0;
-      for (auto& elem in mDomain.getDomain())
-        GeomRecursive(level, elem)
-
-    }
-    
-    // Set the Last level depth, default state at 10
-    void SetRecursiveDepth(std::size_t d){
-       LAST = d; return; 
+        : mDomain(domain) {
+        assembleGeom();
     }
 
-    private :
-
-    // Is the recursive function that solves the problem
-    void GeomRecursive(std::size_t level, Element<DIM> elem){
-       
-      int flag = 0;
-      for (auto& p in elem.getPoints())
-        flag + = mDomain.isItInside(p);
-
-      // I check wheter the element it's completly outside 
-      if (flag == 0)){
-        return;
-      }
-
-      // wether it's completly inside
-      if (flag == std::pow(2, DIM)){
-        return mGeom.push_back(elem);
-      }
-
-      // wheter i'm at the last level
-      if (level = LAST ){
-        if (flag >= std::pow(2, DIM)/2)
-          return mGeom.push_back(elem);
-        return;
-      }
-      
-      // otherwise we subdivide the element
-      std::vector<Element<DIM>> elem_subset = elem.SubdivideElement();
-
-      double sum = 0;
-      for (auto& elem_new in elem_subset){
-        geomRecursive(++level, elem_new);
-      }
-
-      return;
+    /**
+     * @brief Returns the elements defining the computed geometry.
+     *
+     * @return Constant reference to the geometry elements.
+     */
+    const std::vector<Element<DIM>>& getGeometry() const {
+        return mGeom;
     }
-    
-    // Domain
+
+    /**
+     * @brief Builds the geometry through recursive subdivision.
+     *
+     * Clears the previous geometry and starts the recursive
+     * construction from the elements of the initial domain.
+     */
+    void assembleGeom() {
+
+        mGeom.clear();
+
+        for (const auto& elem : mDomain.getDomain()) {
+            geomRecursive(0, elem);
+        }
+    }
+
+    /**
+     * @brief Sets the maximum recursion depth.
+     *
+     * The geometry is automatically rebuilt using the new depth.
+     *
+     * @param depth Maximum recursion depth.
+     */
+    void setRecursiveDepth(std::size_t depth) {
+        mLastLevel = depth;
+        assembleGeom();
+    }
+
+private:
+
+    /**
+     * @brief Recursively classifies and subdivides an element.
+     *
+     * The classification is based on the number of vertices
+     * belonging to the initial domain.
+     *
+     * @param level Current recursion level.
+     * @param elem Element currently being examined.
+     */
+    void geomRecursive(std::size_t level, const Element<DIM>& elem) {
+
+        std::size_t flag = 0;
+
+        // Count the vertices lying inside the domain.
+        for (const auto& point : elem.getPoints()) {
+            if (mDomain.isInside(point)) {
+                ++flag;
+            }
+        }
+
+        const std::size_t numVertices = std::size_t{1} << DIM;
+
+        // Discard elements completely outside the domain.
+        if (flag == 0) {
+            return;
+        }
+
+        // Accept elements completely inside the domain.
+        if (flag == numVertices) {
+            mGeom.push_back(elem);
+            return;
+        }
+
+        // Handle partially contained elements at maximum depth.
+        if (level >= mLastLevel) {
+
+            if (flag >= numVertices / 2) {
+                mGeom.push_back(elem);
+            }
+
+            return;
+        }
+
+        // Subdivide the element into smaller elements.
+        const std::vector<Element<DIM>> subElements =
+            elem.subdivideElement();
+
+        // Recursively examine each sub-element.
+        for (const auto& subElem : subElements) {
+            geomRecursive(level + 1, subElem);
+        }
+    }
+
+    /// Initial domain used to construct the geometry.
     Domain<DIM> mDomain;
-    
-    // Last level i'm willing to reach
-    std::size_t LAST = 10;
 
-    // the geometry descrbied as a collection of elements
+    /// Maximum recursion depth.
+    std::size_t mLastLevel = 10;
+
+    /// Collection of accepted elements defining the geometry.
     std::vector<Element<DIM>> mGeom{};
-  };
+};
 
-  #endif // __GEOMETRY__HH__
+#endif // __GEOMETRY__HH__

@@ -1,54 +1,58 @@
+
 #ifndef __CAVALIERI__HH__
 #define __CAVALIERI__HH__
 
-/* -------------------------------------------------------------------------- */
 #include <vector>
 #include "quadAxis.hpp"
 
-
 /**
-  * Assembles CAvalieri points and Weigths
-  */
+ * @brief Implements Cavalieri-Simpson quadrature rule.
+ *
+ * The rule is defined on the reference interval [-1, 1]
+ * and uses three evaluation points:
+ * - Left endpoint: -1
+ * - Midpoint: 0
+ * - Right endpoint: 1
+ *
+ * The corresponding weights are 1/3, 4/3 and 1/3.
+ */
+class Cavalieri : public QuadAxis {
+public:
 
-class Cavalieri: public QuadAxis{
+    /**
+     * @brief Constructor.
+     *
+     * Initializes the quadrature points and their corresponding weights.
+     */
+    Cavalieri() {
+        mPoints = assemblePoints();
+        mWeights = assembleWeights();
+    }
 
-  public : 
-
-    // Constructor
-    Cavalieri()  {
-        AssemblePoints();
-        AssembleWeigths();
-    }    
-    
-    // Deconstructor
+    /**
+     * @brief Default destructor.
+     */
     ~Cavalieri() override = default;
-
 
 protected:
 
-    // We assemble points
-    std::vector<double> AssemblePoints() override {
-      std::vector<double> points;
-
-      points[0] = -1;
-      points[1] = 0;  
-      points[2] = 1;   
-
-      return points;    
+    /**
+     * @brief Computes the quadrature points.
+     *
+     * @return Vector containing the three evaluation points.
+     */
+    std::vector<double> assemblePoints() override {
+        return {-1.0, 0.0, 1.0};
     }
 
-    // We assemble Weigths
-    std::vector<double> AssembleWeigths() override {
-      std::vector<double> weigth;
-
-      weigth[0] = 1.0/3;     
-      weigth[1] = 4.0/3; 
-      weigth[2] = 1.0/3;
-
-      return weigth; 
-        
+    /**
+     * @brief Computes the quadrature weights.
+     *
+     * @return Vector containing the corresponding weights.
+     */
+    std::vector<double> assembleWeights() override {
+        return {1.0 / 3.0, 4.0 / 3.0, 1.0 / 3.0};
     }
 };
 
-/* -------------------------------------------------------------------------- */
-#endif //__CAVALIERI__HH__
+#endif // __CAVALIERI__HH__

@@ -1,81 +1,156 @@
+
 #ifndef __QUADMETHOD__HH__
 #define __QUADMETHOD__HH__
 
 #include <vector>
-#include "element.hpp"
+#include <array>
+#include <functional>
+#include <cstddef>
+#include <limits>
+#include <stdexcept>
 
-/* -------------------------------------------------------------------------- */
+#include "element.hpp"
+#include "evalPoint.hpp"
+#include "quadAxis.hpp"
 
 /**
-  * QuadMethod -> given the quad method over the axes assembles the 
-  * unit per our Quadrature method
-  */
-
+ * @brief Builds a multidimensional quadrature rule from one-dimensional rules.
+ *
+ * QuadMethod combines the quadrature rules defined along each axis
+ * to construct the Cartesian product of evaluation points on the
+ * reference hypercube [-1, 1]^DIM.
+ *
+ * The weight associated with each multidimensional point is obtained
+ * as the product of the corresponding one-dimensional weights.
+ *
+ * @tparam DIM Dimension of the space.
+ */
 template <std::size_t DIM>
-class QuadMethod{
+class QuadMethod {
+public:
 
-  public:
+    /**
+     * @brief Constructs a multidimensional quadrature rule.
+     *
+     * @param axes Array of references to the quadrature rules
+     *             associated with each dimension.
+     */
+    QuadMethod(
+        const std::array<std::reference_wrapper<const QuadAxis>, DIM>& axes
+    )
+        : mAxes(axes),
+          mUnit(assembleUnit()) {}
 
+    /**
+     * @brief Returns the multidimensional quadrature points.
+     *
+     * @return Constant reference to the vector of evaluation points
+     *         and their associated weights.
+     */
+    const std::vector<EvalPoint<DIM>>& getUnit() const {
+        return mUnit;
+    }
 
-private: 
-  // To get from the axes the quad over the unit element
-  std::vector<EvalPoint<DIM>> AssembleUnit(){
+    /**
+     * @brief Default destructor.
+     */
+    ~QuadMethod() = default;
 
-      std::array<std::size_t, DIM> sizes;
-      std::array<std::size_t, DIM> divisors;
+private:
 
-      std::size_t totalPoints = 1;
+    /**
+     * @brief Builds the Cartesian product of the one-dimensional rules.
+     *
+     * Each multidimensional point is obtained by combining one
+     * evaluation point from each axis.
+     *
+     * Its weight is computed as the product of the corresponding
+     * one-dimensional weights.
+     *
+     * @return Vector containing all multidimensional evaluation points.
+     */
+    std::vector<EvalPoint<DIM>> assembleUnit() const {
 
-      // Get the number of points along each axis
-      for (std::size_t i = 0; i < DIM; ++i) {
-          sizes[i] = mAxes[i].get().GetPoints().size();
-          totalPoints *= sizes[i];
-      }
+        std::array<std::size_t, DIM> sizes{};
+        std::array<std::size_t, DIM> divisors{};
 
-      // Compute the divisors
-      for (std::size_t i = 0; i < DIM; ++i) {
-          divisors[i] = 1;
-          for (std::size_t j = i + 1; j < DIM; ++j) {
-              divisors[i] *= sizes[j];
-          }
-      }
+        std::size_t totalPoints = 1;
 
-      // Initialize points
-      std::vector<Point<DIM>> p(totalPoints);
-
-      // Build the Cartesian product
-      for (std::size_t k = 0; k < totalPoints; ++k) {
-
-        double w = 1;
-
+        // Get the number of points along each axis.
         for (std::size_t i = 0; i < DIM; ++i) {
 
-            const auto& points = mAxes[i].get().GetPoints();
-            const auto& weights = mAxes[i].get().GetWeights();
+            const auto& axis = mAxes[i].get();
 
-            std::size_t idx = (k / divisors[i]) % sizes[i];
+            const auto& points = axis.getPoints();
+            const auto& weights = axis.getWeights();
 
-            p[k][i] = points[idx];
-            w *= weights[idx];
+            if (points.empty() || points.size() != weights.size()) {
+                throw std::logic_error(
+                    "Invalid quadrature rule: points and weights "
+                    "must have the same non-zero size."
+                );
+            }
+
+            sizes[i] = points.size();
+
+            // Check for size_t overflow.
+            if (totalPoints >
+                std::numeric_limits<std::size_t>::max() / sizes[i]) {
+                throw std::overflow_error(
+                    "Too many multidimensional quadrature points."
+                );
+            }
+
+            totalPoints *= sizes[i];
         }
-        p[k].SetWeigth(w);
-      }
 
-      return p;
-    };
+        // Compute the divisors used to identify each Cartesian index.
+        for (std::size_t i = 0; i < DIM; ++i) {
 
-  // Get unit
-  std::vector<EvalPoint<DIM>>& getUnit() const {
-    return mUnit;
-  }
-    
-   
+            divisors[i] = 1;
 
-    // the collection of axes over which we quadratura
+            for (std::size_t j = i + 1; j < DIM; ++j) {
+                divisors[i] *= sizes[j];
+            }
+        }
+
+        // Initialize the multidimensional evaluation points.
+        std::vector<EvalPoint<DIM>> unit(totalPoints);
+
+        // Build the Cartesian product.
+        for (std::size_t k = 0; k < totalPoints; ++k) {
+
+            double weight = 1.0;
+
+            for (std::size_t i = 0; i < DIM; ++i) {
+
+                const auto& axis = mAxes[i].get();
+
+                const auto& points = axis.getPoints();
+                const auto& weights = axis.getWeights();
+
+                // Identify the corresponding one-dimensional index.
+                std::size_t idx = (k / divisors[i]) % sizes[i];
+
+                // Set the coordinate along the current axis.
+                unit[k][i] = points[idx];
+
+                // Multiply the corresponding one-dimensional weight.
+                weight *= weights[idx];
+            }
+
+            // Assign the multidimensional weight.
+            unit[k].setWeight(weight);
+        }
+
+        return unit;
+    }
+
+    /// References to the one-dimensional quadrature rules.
     std::array<std::reference_wrapper<const QuadAxis>, DIM> mAxes;
 
-    // I only calculate the unit quad once, then only convert
+    /// Multidimensional quadrature rule on the reference hypercube.
     std::vector<EvalPoint<DIM>> mUnit;
-  };
+};
 
-  #endif //__QUADMETHOD__HH__
+#endif // __QUADMETHOD__HH__
