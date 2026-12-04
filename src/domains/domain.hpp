@@ -32,8 +32,12 @@ public:
       return mDomain.size();
   };
 
+  const std::vector<Element<DIM>>& getDomain() const{
+      return mDomain;
+  }
+
   // Given an element it ask how many vertices inside
-  int HowManyInside(Element<DIM> elem) const{
+  bool isItInside(Point<DIM> p) const{
 
   }
 

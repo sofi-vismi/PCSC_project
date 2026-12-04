@@ -21,7 +21,7 @@ class Element<DIM>
     public Element();
     public ~Element();
     public std::array<Point<DIM>, 2_DIM> GetPoints() const;
-    public std::array<Element<DIM>, 2_DIM> SubdivideElement() const;
+    public std::array<Element<DIM>, 2_DIM> SubdivideElement() const; DA FARE
     private std::array<Point<DIM>, 2_DIM> mPoints;
 
 
@@ -37,13 +37,13 @@ class Point<DIM>
     private std::array<double, DIM> mCoordinates{};
 
 
-class EvalPoint<DIM>
+class EvalPoint<DIM> 
     public double GetWeigth() const;
     public void SetWeigth(double w);
     private double mWeigth = 1.0;
 
 
-class Solver<DIM>
+class Solver<DIM> RIGURARDA CONSTRUTTORER
     public Solver();
     public Solver(const Function<DIM>& fun,
            const Domain<DIM>& domain,
@@ -55,7 +55,7 @@ class Solver<DIM>
     private Domain<DIM>& mDomain;
 
 
-class Problem<DIM>:
+class Problem<DIM>: COSTRUTTORI
     public Point<DIM> GetMin(Element<DIM>) const;
     public Point<DIM> GetMax(Element<DIM>) const;
     public std::vector<EvalPoint<DIM>> GetEvalPoints() const;
@@ -65,14 +65,14 @@ class Problem<DIM>:
     private std::vector<EvalPoint<DIM>> mEvalPoints;
 
 
-class Geometry<DIM>:
+class Geometry<DIM>: COSTRUTTORI
     private std::size_t LAST = 10;
     public void SetRecursiveDepth(std::size_t d);
     private double SolveRecursive(std::size_t level, Element<DIM> elem);
     startingElements
 
 
-class QuadMethod<DIM>:
+class QuadMethod<DIM>: COSTRUTTORI
     private std::array<std::reference_wrapper<const QuadAxis>, DIM> mAxes;
     private std::vector<Point<DIM>> mUnit;
     private std::vector<Point<DIM>> QuadOverUnit();

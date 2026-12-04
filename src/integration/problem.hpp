@@ -14,12 +14,19 @@ template <std::size_t DIM>
 class Problem{
 
   public:  
+      Problem (const Domain<DIM>& domain,
+           const std::array<std::reference_wrapper<const QuadAxis>, DIM>& axes)
+        : mGeom(domain),
+          mQuadM(axes) {}
+
   
   // For each eleemnt of my geometry i obtain its evaluation points
   // and put all of it in a vector
   std::vector<EvalPoint<DIM>> GetEvalPoints() const{
     return mEvalPoints;
   }
+
+  
 
 
 

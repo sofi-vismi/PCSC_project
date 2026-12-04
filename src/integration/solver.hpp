@@ -25,7 +25,7 @@ public:
            const std::array<std::reference_wrapper<const QuadAxis>, DIM>& axes)
         : mFun(fun),
           mDomain(domain),
-          mAxes(axes) {}
+          mProblem(domain, axes) {}
 
     // 
     double Solve() const{
