@@ -6,6 +6,7 @@
 #include <cstddef>
 
 #include "element.hpp"
+#include "function.hpp"
 
 /**
  * @brief Represents a computational domain in a DIM-dimensional space.
@@ -57,56 +58,12 @@ public:
     }
 
     /**
-     * @brief Maps a point from a space to another
-     *
-     * @param point Point to be transformed.
-     * @return A point in the mapped space.
-     */
-    Point<DIM> mapPoint(const std::array<double, DIM>& x) const{
-        Point<DIM> res;
-        for(std::size_t i = 0; i < DIM; i++)
-            res[i] = (mMapping[i]).evaluate(x);
-
-        return res;
-    }
-
-    /**
-     * @brief Evaluates the Determinant of the jacobian in a given Point.
-     *
-     * @param point Point where to evaluate.
-     * @return The absolute value of determinant of the jacobian at the point.
-     */
-    double jacobianDeterminant(const std::array<double, DIM>& x) const{
-        return std::abs(mJacobianDeterminant.evaluate(x);
-    }
-
-    /**
      * @brief Parses the domain definition from a string.
      *
      * @param domainExpression String describing the computational domain.
      */
     void parseFromString(const std::string& domainExpression){
         
-    };
-
-    /**
-     * @brief Parses the mapping definition from a string.
-     *
-     * @param mappingExpression String describing the mapping from the original
-     *                          domain to the transformed domain.
-     */
-    void parseMappingFromString(const std::string& mappingExpression){
-
-    };
-
-    /**
-     * @brief Parses the Jacobian determinant from a string.
-     *
-     * @param jacobianExpression String describing the absolute value of the
-     *                           Jacobian determinant of the mapping.
-     */
-    void parseJacobianFromString(const std::string& jacobianExpression){
-
     };
 
     /**
@@ -119,11 +76,6 @@ protected:
     /// Collection of elements defining the domain.
     std::vector<Element<DIM>> mDomain;
 
-    /// An array of functions to map a point into a set space.
-    std::array<Function<DIM>, DIM> mMapping;
-
-    /// A function to evaluate the determinat of the jacobian.
-    Function<DIM> mJacobianDeterminant;
 };
 
 #endif // __DOMAIN__HH__

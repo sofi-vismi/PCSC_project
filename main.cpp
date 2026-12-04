@@ -11,8 +11,8 @@
 #include <utility>
 
 #include "function.hpp"
-#include "parsedFunction.hpp"
 #include "domain.hpp"
+#include "mapping.hpp"
 #include "solver.hpp"
 #include "quadAxis.hpp"
 #include "midpoint.hpp"
@@ -119,15 +119,16 @@ int main(int argc, char** argv) {
 
     // 2. Create mathematical objects.
     Function<DIM> function;
-
     Domain<DIM> domain;
+    Mapping<DIM> mapping;
+
 
     // 3. Parse input.
     function.ParseFromString(config.functionStr);
 
     domain.ParseFromString(config.domainStr);
-    domain.parseMappingFromString(config.mappingStr);
-    domain.parseJacobianFromString(config.jacobianStr);
+    mapping.parseMappingFromString(config.mappingStr);
+    mapping.parseJacobianFromString(config.jacobianStr);
 
     // 4. Create quadrature axes.
     std::array<std::unique_ptr<QuadAxis>, DIM> axisObjects;
@@ -143,7 +144,7 @@ int main(int argc, char** argv) {
     );
 
     // 6. Create solver.
-    Solver<DIM> solver(function, domain, axes);
+    Solver<DIM> solver(function, domain, axes, mapping);
 
     // 7. Perform integration.
     const double result = solver.solve();

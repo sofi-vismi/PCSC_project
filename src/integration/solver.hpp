@@ -32,11 +32,12 @@ public:
     Solver(
         const Function<DIM>& fun,
         const Domain<DIM>& domain,
-        const std::array<std::reference_wrapper<const QuadAxis>, DIM>& axes
+        const std::array<std::reference_wrapper<const QuadAxis>, DIM>& axes,
+        const Mapping<DIM>& mapping
     )
     : mFun(fun),
       mProblem(domain, axes), 
-      mDomain(domain){}
+      mMap(mapping){}
 
     /**
      * @brief Computes the integral using the assembled quadrature points.
@@ -49,9 +50,9 @@ public:
 
         for (const auto& point : mProblem.getEvalPoints()) {
 
-            sum += mFun.Evaluate(mDomain.mapPoint(point.getCoordinates()))
+            sum += mFun.Evaluate(mMap.mapPoint(point.getCoordinates()))
                    * point.getWeight()
-                   * mDomain.jacobianDet(point.getCoordinates());
+                   * mMap.jacobianDet(point.getCoordinates());
         }
 
         return sum;
@@ -66,7 +67,7 @@ private:
     Problem<DIM> mProblem;
 
     /// Domain for the map and its jacobian
-    const Domain<DIM>& mDomain;
+    const Mapping<DIM>& mMap;
 };
 
 #endif // __SOLVER__HH__
