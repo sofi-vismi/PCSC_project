@@ -11,32 +11,35 @@ class Domain<DIM>
     public ~Domain();
     ParseFromString;
     public std::size_t GetNumOfElement() const;
-    public int HowManyInside(Element<DIM> elem) const;
+    public bool isItInside(Point<DIM> p) const;
     protected  std::vector<Element<DIM>> mDomain;
+    --> map
+    --> jacobian of the map
 
 
 class Element<DIM>
     public Element();
     public ~Element();
-    public std::vector<Point<DIM>> GetPoints() const;
-    public std::vector<Element<DIM>> SubdivideElement() const;
-    public Point<DIM> GetMin() const;
-    public Point<DIM> GetMax() const;
-    private std::vector<Point<DIM>> mPoints;
+    public std::array<Point<DIM>, 2_DIM> GetPoints() const;
+    public std::array<Element<DIM>, 2_DIM> SubdivideElement() const;
+    private std::array<Point<DIM>, 2_DIM> mPoints;
 
 
 class Point<DIM>
     public Point();
     public Point(const std::array<double, DIM>& coordinates);
     public ~Point();
-    public double GetWeigth() const;
-    public void SetWeigth(double w);
     public const std::array<double, DIM>& GetCoor() const;
     public double& operator[](std::size_t i);
     public const double& operator[](std::size_t i) const;
     public Point<DIM> operator+(const Point<DIM>& other) const;
     public Point<DIM> operator*(double a) const;
     private std::array<double, DIM> mCoordinates{};
+
+
+class EvalPoint<DIM>
+    public double GetWeigth() const;
+    public void SetWeigth(double w);
     private double mWeigth = 1.0;
 
 
@@ -47,16 +50,30 @@ class Solver<DIM>
            const std::array<std::reference_wrapper<const QuadAxis>, DIM>& axes);
     public ~Solver();
     public double Solve() const;
-    public void SetRecursiveDepth(std::size_t d);
-    private double SolveRecursive(std::size_t level, Element<DIM> elem);
-    private double SolveOverElement(Element<DIM>& elem) const;
-    private std::vector<Point<DIM>> QuadOverUnit();
-    private std::vector<Poin<DIM>> Unit2My(Element<DIM> elem);
+
     private Function<DIM>& mFun;
     private Domain<DIM>& mDomain;
+
+
+class Problem<DIM>:
+    public Point<DIM> GetMin() const;
+    public Point<DIM> GetMax() const;
+    private std::vector<Poin<DIM>> Unit2My(Element<DIM> elem);
+    QuadMethod
+    Geometry
+
+
+class Geometry<DIM>:
+    private std::size_t LAST = 10;
+    public void SetRecursiveDepth(std::size_t d);
+    private double SolveRecursive(std::size_t level, Element<DIM> elem);
+    startingElements
+
+
+class QuadMethod<DIM>:
     private std::array<std::reference_wrapper<const QuadAxis>, DIM> mAxes;
     private std::vector<Point<DIM>> mUnit;
-    private std::size_t LAST = 10;
+    private std::vector<Point<DIM>> QuadOverUnit();
 
 
 class QuadAxis

@@ -18,38 +18,26 @@ using Point = std::array<double, T>;
 #include <cstddef>
 #include <stdexcept>
 /**
- * The single point, we have coordinates adn an associated weigth
+ * The single point, we have coordinates
  * DIM is dimension
  */
 
 
 template <std::size_t DIM>
 class Point {
-
 public:
 
-    // Constructors
     Point() = default;
 
     Point(const std::array<double, DIM>& coordinates)
-        : mCoordinates(coordinates) , mWeigth(0){}
+        : mCoordinates(coordinates) {}
 
-    // Get associated Weitgh
-    double GetWeigth() const{
-        return mWeigth;}
+    ~Point() = default;
 
-    // Set associated Weigth
-    void SetWeigth(double w) { 
-        mWeigth = w; 
-        return;
-    }
-
-    // Get coordinates
-    const std::array<double, DIM>& GetCoor() const{
+    const std::array<double, DIM>& GetCoor() const {
         return mCoordinates;
     }
 
-    // Access operators
     double& operator[](std::size_t i) {
         return mCoordinates[i];
     }
@@ -58,31 +46,26 @@ public:
         return mCoordinates[i];
     }
 
-    // Addition
     Point<DIM> operator+(const Point<DIM>& other) const {
-        Point<DIM> result;
+        std::array<double, DIM> result{};
 
         for (std::size_t i = 0; i < DIM; ++i)
             result[i] = mCoordinates[i] + other[i];
 
-        return result;
+        return Point<DIM>(result);
     }
 
-    // Mltiplication by scalar
     Point<DIM> operator*(double a) const {
-        Point<DIM> result;
+        std::array<double, DIM> result{};
 
         for (std::size_t i = 0; i < DIM; ++i)
-            result[i] = mCoordinates[i] * a;
+            result[i] = a * mCoordinates[i];
 
-        return result;
+        return Point<DIM>(result);
     }
 
 private:
-
     std::array<double, DIM> mCoordinates{};
-    double mWeigth = 1.0;
-
 };
 
-#endif*/
+#endif // __POINT__HH_
