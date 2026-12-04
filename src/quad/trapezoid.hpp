@@ -3,9 +3,9 @@
 
 /* -------------------------------------------------------------------------- */
 #include <vector>
-#include "quadAxis.hh"
+#include "quadAxis.hpp"
 /**
-  * Assembles TRapezoid  Points and Weigths
+  * Assembles Trapezoid  Points and Weigths
   */
 
 class Trapezoid: public QuadAxis{

@@ -53,18 +53,71 @@ Config parseArguments(int argc, char** argv) {
     };
 }
 
+std::unique_ptr<QuadAxis> CreateAxis(const std::string& method) {
+
+    if (method == "Midpoint")
+        return std::make_unique<Midpoint>();
+
+    if (method == "Cavalieri")
+        return std::make_unique<Cavalieri>();
+
+    if (method == "Trapezoid")
+        return std::make_unique<Trapezoid>();
+
+    throw std::invalid_argument("Unknown quadrature method");
+}
+
+// --------------------------------------------------
+// Build array of references to quadrature axes
+// --------------------------------------------------
+
+template <std::size_t DIM, std::size_t... I>
+auto MakeAxisReferences(const std::array<std::unique_ptr<QuadAxis>, DIM>& axes, std::index_sequence<I...>) {
+    return std::array<std::reference_wrapper<const QuadAxis>, DIM>{
+        std::cref(*axes[I])...
+    };
+}
+
+
+// --------------------------------------------------
+// Main
+// --------------------------------------------------
+
 int main(int argc, char** argv) {
 
+    // 1. Read configuration
     Config config = parseArguments(argc, argv);
-    Domain domain;
-    Function function;
-    Solver solver(&function, &domain);
-    OutputWriter outputWriter(&function, &domain);
 
-    domain.parseFromString(config.domainStr);
-    function.parseFromString(config.functionStr);
-    solver.Solve(&function, &domain); 
-    outputWriter.write(config.outputFormat);
+    constexpr std::size_t DIM = 2;
+
+    // 2. Create mathematical objects
+    Function<DIM> function;
+    Domain<DIM> domain;
+
+    // 3. Parse input
+    function.ParseFromString(config.functionStr);
+    domain.ParseFromString(config.domainStr);
+
+    // 4. Create quadrature axes
+    std::array<std::unique_ptr<QuadAxis>, DIM> axisObjects;
+
+    for (auto& axis : axisObjects)
+        axis = CreateAxis(config.method);
+
+    // 5. Create array of references
+    auto axes = MakeAxisReferences(
+        axisObjects,
+        std::make_index_sequence<DIM>{}
+    );
+
+    // 6. Create solver
+    Solver<DIM> solver(function, domain, axes);
+
+    // 7. Perform integration
+    double result = solver.Solve();
+
+    // 8. Write output
+    std::cout << "Integral = " << result << std::endl;
 
     return 0;
 }

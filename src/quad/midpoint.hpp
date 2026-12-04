@@ -1,27 +1,25 @@
-#ifndef __CAVALIERI__HH__
-#define __CAVALIERI__HH__
+#ifndef __MIDPOINT__HH__
+#define __MIDPOINT__HH__
 
 /* -------------------------------------------------------------------------- */
 #include <vector>
-#include "quadAxis.hh"
-
-
+#include "quadAxis.hpp"
 /**
-  * Assembles CAvalieri points and Weigths
+  * Assembles Midpoints Points and Weigths
   */
 
-class Cavalieri: public QuadAxis{
 
+class Midpoint: public QuadAxis{
   public : 
 
     // Constructor
-    Cavalieri()  {
-        AssemblePoints();
-        AssembleWeigths();
+     Midpoint() {
+        mPoints = AssemblePoints();
+        mWeigths = AssembleWeigths();
     }    
     
     // Deconstructor
-    ~Cavalieri() override = default;
+    ~Midpoint() override = default;
 
 
 protected:
@@ -30,9 +28,7 @@ protected:
     std::vector<double> AssemblePoints() override {
       std::vector<double> points;
 
-      points[0] = -1;
-      points[1] = 0;  
-      points[2] = 1;   
+      points[0] = 0;
 
       return points;    
     }
@@ -41,14 +37,12 @@ protected:
     std::vector<double> AssembleWeigths() override {
       std::vector<double> weigth;
 
-      weigth[0] = 1.0/3;     
-      weigth[1] = 4.0/3; 
-      weigth[2] = 1.0/3;
+      weigth[0] = 2;     
 
       return weigth; 
         
     }
-};
+  };
 
 /* -------------------------------------------------------------------------- */
-#endif //__CAVALIERI__HH__
+#endif //__MIDPOINT__HH__

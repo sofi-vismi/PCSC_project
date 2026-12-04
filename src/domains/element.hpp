@@ -5,7 +5,7 @@
 #include <array>
 #include <cstddef>
 #include <limits>
-#include "point.hh"
+#include "point.hpp"
 
 
 

@@ -36,7 +36,29 @@ simplest from squre with reparametrisation
 
 
 
-
 1d 
 
 subdivide element
+
+
+functions with no capitalised
+
+camelCase or snake_case <- use this (Camel)
+
+
+too much responsability
+maybe something to assmeble and somthing to just Solve
+
+Solve should not really care abut he quad 
+
+oce i get quad point 
+
+solver POITNS, then i can see what to do with it
+SLIT THE responsability
+
+UNDERFORMED -> iDENTITY map
+
+cli command line script is the only cpp, all the others hpp
+
+monomorphisation 
+-> LOOK INTO IT 

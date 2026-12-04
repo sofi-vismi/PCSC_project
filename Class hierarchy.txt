@@ -2,7 +2,7 @@ here the link:
 https://dcsm.epfl.ch/code-skeleton/
 
 here the script:
-class Function
+class Function<DIM>
     public double Evaluate(const std::array<double, DIM>& x) const;
     public ParseFromString
 
@@ -42,7 +42,7 @@ class Point<DIM>
 
 class Solver<DIM>
     public Solver();
-    public Solver(const Function& fun,
+    public Solver(const Function<DIM>& fun,
            const Domain<DIM>& domain,
            const std::array<std::reference_wrapper<const QuadAxis>, DIM>& axes);
     public ~Solver();
@@ -52,9 +52,9 @@ class Solver<DIM>
     private double SolveOverElement(Element<DIM>& elem) const;
     private std::vector<Point<DIM>> QuadOverUnit();
     private std::vector<Poin<DIM>> Unit2My(Element<DIM> elem);
-    private Function& mFun;
-    private Domain& mDomain;
-    private std::array<std::reference_wrapper<const QuadAxis>, DIM>;
+    private Function<DIM>& mFun;
+    private Domain<DIM>& mDomain;
+    private std::array<std::reference_wrapper<const QuadAxis>, DIM> mAxes;
     private std::vector<Point<DIM>> mUnit;
     private std::size_t LAST = 10;
 
@@ -65,7 +65,7 @@ class QuadAxis
     public const std::vector<double>& GetPoints() const ;
     public const std::vector<double>& GetWeigth() const;
     protected virtual std::vector<double> AssemblePoints();
-    protected virtual std::vector<double> AssemblePoints();
+    protected virtual std::vector<double> AssembleWeights();
     protected std::vector<double> mPoints;
     std::vector<double> mWeigths;
 
