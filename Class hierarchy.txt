@@ -1,110 +1,141 @@
 here the link:
-https://dcsm.epfl.ch/code-skeleton/
+https://mermaid.live/edit?utm_source=chatgpt.com#pako:eNq9V21v4jgQ_iuWVyulbVKFl7Ys0q3EAt1FKtAFeifd5W7lkilYimPkOCxtr_3tpyQ4xIlh2-5p-QDE88zb4xl78ojn3Afcxp7wwnlAoqhHyUIQljwjhJBPBcwl5SGafUrW1Pr79-i3fZ8C5nN_POzPJoMu6l51ptP-9KX6CpfGhK45DeVzbzB8Ro9KknwcIgS5f_Z5fBuAncpZl3Ph05BIiIrQk9SGdWRYm-80dPECZMGadYTmPIykBuErEERy8dffFj0ySk4sLpcgDikfW9GcBKSMeaoS0V-TYC8ZGQ2I_QF0sdQ95XolAnbrBRJs9D21UCEjM2zkIcqlJV1TEgEwMKewhrnk4jlLEbH0V9_GrXI5j-3qKlWoBJ7ZMQa-ADmk4V4R2ZjTjW99uqY-5OH8cOt6nBEaGpJ-t01a0YJYBtUcZktWJbNRzMZ3e4JQGKVrkNJoEEbUh4w4E-KaiAguBWdTKWi4sGCzEhBFlIeHtvgzcAZS3Jv2uEiEIVUnog_wTSI2JJserOTSVCA7rhJPWsDKteWnpiuM5XJTtiSKgN0GkIBKZEcgJzCPRUTXkMZl-cm3BnIWwFmOsgJYQ2AjCICZyXrhKfr1ptObdGY3k_7PHaNfY-J3NjQy1192fBi7rgLJel3vTGXdemX7bW2ZxO_UfigLx0ZpbkETn6ypkDEJ0HM1MkPJDqmfNoFOzola1rOqBIb4GoSgPhwOsAIzBDITZAUPnPqlSPL1XxdKl6xJQEHQUij5-q8LJdnDIcgl9_fPAQLuQEA4h2_fBVmtQNgoO2U6G30YyI-R_DpF7CakslLPmUeLbAyjQaJgKlpH5WcCvKX9L29G3dlgPPq55r-Mw3SQM9B36JA_rswLMZFgbbZ57ek45exgx6Ve_TfGZSytanyHS-uFG3A9GX-66g9RZ9RD0_HV7_3JG8dYwW8DYKYCLpc3Sxc0iH6nVi4-U03n_0ujcBbH9oa0kbG8d7oHi7wI0wBxSGV9eG-lt98Pp6MpD9YgTMxk26hXCbuM9ZlBY5Ztn7SMMgfWXRzaaH_eUYL6P3p2MPrSnwxmnVG3_9paKc34jvPvx8ILkEKp3_zaSnHqplPS3V1iFO_O94pYQUxNmoK1pTcw1B0Pr8fTQXKwvZah4gTp4ZqH0bHjIA-7p6fHHtbeL3JSi-8cRZ36P73B0MMlhpWa3nOJRsG3GfSCgJRiuelNqlox7FN0nI_Iw1ki-ZDXRvl9qO9osVcSZ1r8e1Eln0bcixJQmsWWT1SKlkyYJEm9DtvbMz7Pc2ce23ghqI_bdySIwMYMBCPJM35MxB6WS2Dg4TbysAA_3jhzHnDhYS98wjZekfBPzhluSxGDjQWPF8vc1oqEuP2IN7jdcC9Oa62a67ZqrfpZs-ae2_get5v10w9Nt946--C657WW23iy8UNqzj1tNc9bZxduveU2Go2LRvPpPzt6ZIs
 
 here the script:
-class Function<DIM>
-    public double Evaluate(const std::array<double, DIM>& x) const;
-    public ParseFromString
+class Point<DIM>
+    public Point();
+    public Point(const std::array<double, DIM>& coordinates);
+    public const std::array<double, DIM>& getCoordinates() const;
+    public double& operator[](std::size_t i);
+    public const double& operator[](std::size_t i) const;
+    public Point<DIM> operator+(const Point<DIM>& other) const;
+    public Point<DIM> operator*(double scalar) const;
 
-class Domain<DIM>
-    public Domain();  
-    public ~Domain();
-    ParseFromString;
-    public std::size_t GetNumOfElement() const;
-    public bool isItInside(Point<DIM> p) const;
-    protected  std::vector<Element<DIM>> mDomain;
-    --> map
-    --> jacobian of the map
+    private std::array<double, DIM> mCoordinates;
+
+
+class EvalPoint<DIM> : public Point<DIM>
+    public EvalPoint();
+    public EvalPoint(const std::array<double, DIM>& coordinates, double weight);
+    public double getWeight() const;
+    public void setWeight(double weight);
+
+    private double mWeight;
 
 
 class Element<DIM>
     public Element();
-    public ~Element();
-    public std::array<Point<DIM>, 2_DIM> GetPoints() const;
-    public std::array<Element<DIM>, 2_DIM> SubdivideElement() const; DA FARE
-    private std::array<Point<DIM>, 2_DIM> mPoints;
+    public Element(const std::vector<Point<DIM>>& points);
+    public const std::vector<Point<DIM>>& getPoints() const;
+    public Point<DIM> getMin() const;
+    public Point<DIM> getMax() const;
+    public std::vector<Element<DIM>> subdivideElement() const;
+
+    public static constexpr double MIN;
+    public static constexpr double MAX;
+
+    private std::vector<Point<DIM>> mPoints;
 
 
-class Point<DIM>
-    public Point();
-    public Point(const std::array<double, DIM>& coordinates);
-    public ~Point();
-    public const std::array<double, DIM>& GetCoor() const;
-    public double& operator[](std::size_t i);
-    public const double& operator[](std::size_t i) const;
-    public Point<DIM> operator+(const Point<DIM>& other) const;
-    public Point<DIM> operator*(double a) const;
-    private std::array<double, DIM> mCoordinates{};
+class Domain<DIM>
+    public Domain();
+    public std::size_t getNumOfElement() const;
+    public const std::vector<Element<DIM>>& getDomain() const;
+    public bool isInside(const Point<DIM>& point) const;
+    public void ParseFromString(const std::string& expression);
+
+    protected std::vector<Element<DIM>> mDomain;
 
 
-class EvalPoint<DIM> 
-    public double GetWeigth() const;
-    public void SetWeigth(double w);
-    private double mWeigth = 1.0;
+class Geometry<DIM>
+    public Geometry(const Domain<DIM>& domain);
+    public const std::vector<Element<DIM>>& getGeometry() const;
+    public void assembleGeom();
+    public void setRecursiveDepth(std::size_t depth);
 
-
-class Solver<DIM> RIGURARDA CONSTRUTTORER
-    public Solver();
-    public Solver(const Function<DIM>& fun,
-           const Domain<DIM>& domain,
-           const std::array<std::reference_wrapper<const QuadAxis>, DIM>& axes);
-    public ~Solver();
-    public double Solve() const;
-
-    private Function<DIM>& mFun;
-    private Domain<DIM>& mDomain;
-
-
-class Problem<DIM>: COSTRUTTORI
-    public Point<DIM> GetMin(Element<DIM>) const;
-    public Point<DIM> GetMax(Element<DIM>) const;
-    public std::vector<EvalPoint<DIM>> GetEvalPoints() const;
-    private std::vector<Poin<DIM>> Unit2My(Element<DIM> elem);
-    private QuadMethod<DIM> mQuadM;
-    private Geometry<DIM> mGeom;
-    private std::vector<EvalPoint<DIM>> mEvalPoints;
-
-
-class Geometry<DIM>: COSTRUTTORI
-    private std::size_t LAST = 10;
-    public void SetRecursiveDepth(std::size_t d);
-    private double SolveRecursive(std::size_t level, Element<DIM> elem);
-    startingElements
-
-
-class QuadMethod<DIM>: COSTRUTTORI
-    private std::array<std::reference_wrapper<const QuadAxis>, DIM> mAxes;
-    private std::vector<Point<DIM>> mUnit;
-    private std::vector<Point<DIM>> QuadOverUnit();
+    private void geomRecursive(std::size_t level, const Element<DIM>& elem);
+    private Domain<DIM> mDomain;
+    private std::size_t mMaxDepth;
+    private std::vector<Element<DIM>> mGeom;
 
 
 class QuadAxis
     public QuadAxis();
     public virtual ~QuadAxis();
-    public const std::vector<double>& GetPoints() const ;
-    public const std::vector<double>& GetWeigth() const;
-    protected virtual std::vector<double> AssemblePoints();
-    protected virtual std::vector<double> AssembleWeights();
+    public const std::vector<double>& getPoints() const;
+    public const std::vector<double>& getWeights() const;
+
+    protected virtual std::vector<double> assemblePoints() = 0;
+    protected virtual std::vector<double> assembleWeights() = 0;
     protected std::vector<double> mPoints;
-    std::vector<double> mWeigths;
+    protected std::vector<double> mWeights;
 
 
-class Midpoint (QuadraturAxis)
+class Midpoint : public QuadAxis
     public Midpoint();
-    public ~Midpoint();
-    protected std::vector<double> AssemblePoints() override;
-    protected std::vector<double> AssembleWeigths() override;
- 
 
-class Cavalieri (QuadAxis)
-    public Cavalieri();
-    public ~Cavalieri() override;
-    protected std::vector<double> AssemblePoints() override;
-    protected std::vector<double> AssembleWeigths() override;
+    protected std::vector<double> assemblePoints() override;
+    protected std::vector<double> assembleWeights() override;
 
 
-class Trapezoid (QuadraturAxis)
+class Trapezoid : public QuadAxis
     public Trapezoid();
-    public ~Trapezoid() override;
-    protected std::vector<double> AssemblePoints() override;
-    protected std::vector<double> AssembleWeigths() override;
+
+    protected std::vector<double> assemblePoints() override;
+    protected std::vector<double> assembleWeights() override;
+
+
+class Cavalieri : public QuadAxis
+    public Cavalieri();
+
+    protected std::vector<double> assemblePoints() override;
+    protected std::vector<double> assembleWeights() override;
+
+
+class QuadMethod<DIM>
+    public QuadMethod(
+        const std::array<std::reference_wrapper<const QuadAxis>, DIM>& axes
+    );
+    public const std::vector<EvalPoint<DIM>>& getUnit() const;
+
+    private std::vector<EvalPoint<DIM>> assembleUnit() const;
+    private std::array<std::reference_wrapper<const QuadAxis>, DIM> mAxes;
+    private std::vector<EvalPoint<DIM>> mUnit;
+
+
+class Problem<DIM>
+    public Problem(
+        const Domain<DIM>& domain,
+        const std::array<std::reference_wrapper<const QuadAxis>, DIM>& axes
+    );
+    public const std::vector<EvalPoint<DIM>>& getEvalPoints() const;
+
+    private void assembleEvalPoints();
+    private std::vector<EvalPoint<DIM>> unit2My(const Element<DIM>& elem) const;
+
+    private QuadMethod<DIM> mQuadM;
+    private Geometry<DIM> mGeom;
+    private std::vector<EvalPoint<DIM>> mEvalPoints;
+
+
+class Function<DIM>
+    public virtual void ParseFromString(const std::string& expression) = 0;
+    public virtual double Evaluate(const std::array<double, DIM>& x) const = 0;
+    public virtual virtual ~Function();
+
+
+class ParsedFunction<DIM> : public Function<DIM>
+    public void ParseFromString(const std::string& expression) override;
+    public double Evaluate(const std::array<double, DIM>& x) const override;
+
+
+class Solver<DIM>
+    public Solver(
+        const Function<DIM>& fun,
+        const Domain<DIM>& domain,
+        const std::array<std::reference_wrapper<const QuadAxis>, DIM>& axes
+    );
+    public double solve() const;
+
+    private const Function<DIM>& mFun;
+    private Problem<DIM> mProblem;
