@@ -79,43 +79,34 @@ private:
      * @param elem Physical element.
      * @return Evaluation points mapped to the physical element.
      */
-    std::vector<EvalPoint<DIM>> unit2My(
-        const Element<DIM>& elem
-    ) const {
+    std::vector<EvalPoint<DIM>> unit2My( const Element<DIM>& elem) const {
 
         const Point<DIM> a = elem.getMin();
         const Point<DIM> b = elem.getMax();
 
         const auto& unitPoints = mQuadM.getUnit();
 
-        std::vector<EvalPoint<DIM>> result;
-        result.reserve(unitPoints.size());
+        std::vector<EvalPoint<DIM>> res(mUnit.size()); 
 
-        // Compute the Jacobian determinant.
-        double scaling = 1.0;
+        auto it_res = res.begin();
+        auto it_mUnit = mUnit.begin();
 
-        for (std::size_t i = 0; i < DIM; ++i) {
-            scaling *= (b[i] - a[i]) / 2.0;
-        }
 
-        // Map the reference quadrature points to the physical element.
-        for (const auto& unitPoint : unitPoints) {
+        while (it_res != res.end() && it_mUnit != mUnit.end()) {
+            *it_res = ((*it_mUnit) * (b - a) + (b + a))/2;
 
-            std::array<double, DIM> coordinates{};
+            double scaling = 1;
 
-            for (std::size_t i = 0; i < DIM; ++i) {
-                coordinates[i] =
-                    (b[i] - a[i]) * unitPoint[i] / 2.0
-                    + (b[i] + a[i]) / 2.0;
+            for( int i = 0; i<DIM; i++){
+              scaling *= ((b-a)/2)[i];
             }
+            (*it_res).setWeigth(scaling * (*it_mUnit).getWeigth());
 
-            const double weight = scaling * unitPoint.getWeight();
-
-            result.emplace_back(coordinates, weight);
+            ++it_res;
+            ++it_mUnit;
         }
-
-        return result;
-    }
+        return res;
+      }
 
     /// Multidimensional quadrature method.
     QuadMethod<DIM> mQuadM;

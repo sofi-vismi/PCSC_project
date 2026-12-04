@@ -106,13 +106,12 @@ int main(int argc, char** argv) {
     constexpr std::size_t DIM = 2;
 
     // 2. Create mathematical objects.
-    std::unique_ptr<Function<DIM>> function =
-        std::make_unique<ParsedFunction<DIM>>();
+    Function<DIM> function;
 
     Domain<DIM> domain;
 
     // 3. Parse input.
-    function->ParseFromString(config.functionStr);
+    function.ParseFromString(config.functionStr);
     domain.ParseFromString(config.domainStr);
 
     // 4. Create quadrature axes.

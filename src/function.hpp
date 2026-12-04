@@ -6,35 +6,26 @@
 #include <string>
 
 /**
- * @brief Abstract base class representing a mathematical function.
- *
- * Derived classes implement the parsing and evaluation of
- * different types of mathematical functions.
- *
- * @tparam DIM Dimension of the space.
+ * @brief Represents a mathematical function in DIM dimensions.
  */
 template <std::size_t DIM>
 class Function {
 public:
 
+    Function() = default;
+
     /**
-     * @brief Parses a function from a string representation.
-     *
-     * @param expression String representing the function.
+     * @brief Parses a function from a string.
      */
-    virtual void ParseFromString(const std::string& expression) = 0;
+    void parseFromString(const std::string& expression);
 
     /**
      * @brief Evaluates the function at a given point.
-     *
-     * @param x Coordinates of the evaluation point.
-     * @return Value of the function.
      */
-    virtual double Evaluate(
-        const std::array<double, DIM>& x
-    ) const = 0;
+    double evaluate(const std::array<double, DIM>& x) const;
 
-    virtual ~Function() = default;
+private:
+    // TODO: Store the parsed mathematical expression.
 };
 
 #endif // __FUNCTION__HH__
