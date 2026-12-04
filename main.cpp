@@ -22,6 +22,8 @@
 // Struct to hold parsed configuration.
 struct Config {
     std::string domainStr;
+    std::string mappingStr;
+    std::string jacobianStr;
     std::string functionStr;
     std::string method;
     std::string inputFormat;
@@ -36,6 +38,14 @@ Config parseArguments(int argc, char** argv) {
     program.add_argument("-d", "--domain")
         .help("Input domain in the form of intervals or inequalities.")
         .required();
+
+    program.add_argument("-t", "--mapping")
+        .help("Input the mapping components, separated by commas, e.g. x, y, z.")
+        .default_value(std::string("x, y, z"));
+
+    program.add_argument("-j", "--jacobian")
+        .help("Input the determinant of the Jacobian of the mapping, e.g. 1 or 6*x*y.")
+        .default_value(std::string("1"));
 
     program.add_argument("-f", "--function")
         .help("Input function as a formula, e.g. x^2+2x.")
@@ -64,6 +74,8 @@ Config parseArguments(int argc, char** argv) {
 
     return {
         program.get<std::string>("--domain"),
+        program.get<std::string>("--mapping"),
+        program.get<std::string>("--jacobian"),
         program.get<std::string>("--function"),
         program.get<std::string>("--method"),
         program.get<std::string>("--input"),
@@ -112,7 +124,10 @@ int main(int argc, char** argv) {
 
     // 3. Parse input.
     function.ParseFromString(config.functionStr);
+
     domain.ParseFromString(config.domainStr);
+    domain.parseMappingFromString(config.mappingStr);
+    domain.parseJacobianFromString(config.jacobianStr);
 
     // 4. Create quadrature axes.
     std::array<std::unique_ptr<QuadAxis>, DIM> axisObjects;
@@ -128,7 +143,7 @@ int main(int argc, char** argv) {
     );
 
     // 6. Create solver.
-    Solver<DIM> solver(*function, domain, axes);
+    Solver<DIM> solver(function, domain, axes);
 
     // 7. Perform integration.
     const double result = solver.solve();
