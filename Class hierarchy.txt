@@ -56,11 +56,13 @@ class Solver<DIM>
 
 
 class Problem<DIM>:
-    public Point<DIM> GetMin() const;
-    public Point<DIM> GetMax() const;
+    public Point<DIM> GetMin(Element<DIM>) const;
+    public Point<DIM> GetMax(Element<DIM>) const;
+    public std::vector<EvalPoint<DIM>> GetEvalPoints() const;
     private std::vector<Poin<DIM>> Unit2My(Element<DIM> elem);
-    QuadMethod
-    Geometry
+    private QuadMethod<DIM> mQuadM;
+    private Geometry<DIM> mGeom;
+    private std::vector<EvalPoint<DIM>> mEvalPoints;
 
 
 class Geometry<DIM>:

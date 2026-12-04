@@ -64,6 +64,10 @@ public:
         return Point<DIM>(result);
     }
 
+    Point<DIM>& getPoint() const{
+        return mCoordinates;
+    }
+
 private:
     std::array<double, DIM> mCoordinates{};
 };

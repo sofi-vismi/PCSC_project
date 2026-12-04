@@ -16,7 +16,10 @@ class Geometry{
 
   public:
 
-
+    // Return the obatined geometry
+    std::vector<Element<DIM>>& getGeometry() const {
+      return mGeom;
+    } 
     
     // Set the Last level depth, default state at 10
     void SetRecursiveDepth(std::size_t d){
@@ -57,9 +60,11 @@ class Geometry{
     }
     
     
-
     // Last level i'm willing to reach
     std::size_t LAST = 10;
+
+    // the geometry descrbied as a collection of elements
+    std::vector<Element<DIM>> mGeom;
   };
 
   #endif // __GEOMETRY__HH__

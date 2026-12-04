@@ -38,7 +38,8 @@ public:
 
   }
 
-  // get min for each coordinate
+  
+   // get min for each coordinate
   Point<DIM> GetMin() const{
     Point<DIM> min;
     for (int i = 0; i < DIM; i++){
@@ -65,6 +66,9 @@ public:
     }
     return max;
   }  
+   
+
+
 
   // Deconstructor
   ~Element() = default;

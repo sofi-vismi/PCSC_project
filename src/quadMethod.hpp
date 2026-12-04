@@ -16,8 +16,10 @@ class QuadMethod{
 
   public:
 
+
+private: 
   // To get from the axes the quad over the unit element
-  std::vector<Point<DIM>> QuadOverUnit(){
+  std::vector<EvalPoint<DIM>> AssembleUnit(){
 
       std::array<std::size_t, DIM> sizes;
       std::array<std::size_t, DIM> divisors;
@@ -62,12 +64,18 @@ class QuadMethod{
       return p;
     };
 
+  // Get unit
+  std::vector<EvalPoint<DIM>>& getUnit() const {
+    return mUnit;
+  }
     
+   
+
     // the collection of axes over which we quadratura
-    std::array<std::reference_wrapper<const QuadAxis>, DIM> mAxis;à
+    std::array<std::reference_wrapper<const QuadAxis>, DIM> mAxes;
 
     // I only calculate the unit quad once, then only convert
-    std::vector<Point<DIM>> mUnit;
+    std::vector<EvalPoint<DIM>> mUnit;
   };
 
   #endif //__QUADMETHOD__HH__

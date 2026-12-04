@@ -27,17 +27,17 @@ public:
           mDomain(domain),
           mAxes(axes) {}
 
-    // Is called to solve the problem, set parameters and calls the recursive. 
-    // It calls for also QuadOverUnit which which calculates once and for all the 
-    // Quad points and weigth for the specific solver
+    // 
     double Solve() const{
-      std::size_t level = 0;
-      double sum = 0;
-      mUnit = QuadOverUnit();
 
-      for (auto& elem in mDomain.GetElements()){
-        sum += SolveRecursive(level, elem);
+      double sum = 0;
+      EvalPoint<DIM> p;
+
+      for (auto& ePoint in mProblem.GetEvalPoints()){
+        p = domain.map(ePoint);
+        sum += mFun.evaluate(p.getPoint()) * p.getWeigth();
       }
+
       return sum;
     }
 
@@ -53,6 +53,9 @@ private:
 
     // The general Domain
     Domain& mDomain;
+
+    // The problem im solving, with its own geometry and Quad method
+    Problem<DIM> mProblem;
 
 
 

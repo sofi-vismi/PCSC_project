@@ -43,3 +43,7 @@ class QuadMethod -> servono gli assi di quadratura restituisce la unit
 
       return sum;
     }
+
+
+
+    CHIEDERE TA ABOUT NAMESPACE
