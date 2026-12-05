@@ -5,6 +5,7 @@
 #include <vector>
 #include <array>
 #include <cstddef>
+#include <cassert>
 
 #include "element.hpp"
 #include "evalPoint.hpp"
@@ -39,6 +40,10 @@ public:
           mGeom(geom),
           mMap(mapping) {
         assembleEvalPoints();
+
+        // Check if we have no valid elements
+        if (mEvalPoints.size() == 0)
+            throw std::runtime_error;
     }
 
     /**
@@ -97,6 +102,9 @@ private:
         for (std::size_t i = 0; i < DIM; ++i) {
             scaling *= halfSize[i];
         }
+
+        // Check for zero volume elements
+        assert(scaling > 0.0);
 
         const auto& unitPoints = mQuadM.getUnit();
 

@@ -5,6 +5,8 @@
 #include <array>
 #include <functional>
 #include <cstddef>
+#include <cmath>
+#include <cassert>
 
 #include "function.hpp"
 #include "quadAxis.hpp"
@@ -26,8 +28,10 @@ public:
      * @brief Constructs a solver.
      *
      * @param fun Function to be integrated.
-     * @param domain Computational domain.
-     * @param axes Quadrature rules associated with each axis.
+     * @param problem Problem over which we integrate
+     * 
+     * @pre fun and problem must outlive this Solver since stored
+     * by reference, not copied.
      */
     Solver(
         const Function<DIM>& fun,
@@ -49,6 +53,10 @@ public:
 
             sum += mFun.evaluate(point.point.getCoordinates()) * point.weight;
         }
+
+        // Check integral convergengence
+        if (!std::isfinite(sum))
+            throw std::runtime_error;
 
         return sum;
     }

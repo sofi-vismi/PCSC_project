@@ -5,6 +5,7 @@
 #include <vector>
 #include <cstddef>
 #include <stdexcept>
+#include <cassert>
 
 #include "domain.hpp"
 #include "element.hpp"
@@ -71,7 +72,12 @@ public:
      * @param depth Maximum recursion depth.
      */
     void setRecursiveDepth(std::size_t depth) {
+        // Check whether the depth is resonable
+        if (depth > 25)
+            throw std::invalid_argument;
         mLastLevel = depth;
+
+        // Assemble the geometry
         assembleGeom();
     }
 
@@ -134,7 +140,7 @@ private:
     Domain<DIM> mDomain;
 
     /// Maximum recursion depth.
-    std::size_t mLastLevel = 10;
+    std::size_t mLastLevel = 5;
 
     /// Collection of accepted elements defining the geometry.
     std::vector<Element<DIM>> mGeom{};

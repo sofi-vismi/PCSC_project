@@ -7,6 +7,7 @@
 #include <cstddef>
 #include <limits>
 #include <stdexcept>
+#include <cassert>
 
 #include "point.hpp"
 
@@ -38,9 +39,17 @@ public:
      * @brief Constructs an element from its vertices.
      *
      * @param points Vector containing the vertices of the element.
+     * 
+     * @pre The vertices form an axis-aligned box.
+     * 
+     * @throws std::invalid_argument If points.size() != 2^DIM.
      */
     Element(const std::vector<Point<DIM>>& points)
-        : mPoints(points) {}
+        : mPoints(points) {
+
+            if (points.size() != (1 << DIM))
+                throw std::invalid_argument;
+        }
 
     /**
      * @brief Returns the vertices defining the element.

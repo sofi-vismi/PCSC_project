@@ -4,6 +4,7 @@
 
 #include <array>
 #include <cstddef>
+#include <cassert>
 
 /**
  * @brief Represents a point in a DIM-dimensional space.
@@ -56,6 +57,7 @@ public:
      * @return Reference to the selected coordinate.
      */
     double& operator[](std::size_t i) {
+        assert(i < DIM);
         return mCoordinates[i];
     }
 
@@ -66,7 +68,76 @@ public:
      * @return Constant reference to the selected coordinate.
      */
     const double& operator[](std::size_t i) const {
+        assert(i < DIM);
         return mCoordinates[i];
+    }
+
+    /**
+     * @brief Adds two points component-wise.
+     *
+     * @param lhs First point.
+     * @param rhs Second point.
+     * @return A new point containing lhs + rhs.
+     */
+    Point<DIM> operator+(const Point<DIM>& lhs, const Point<DIM>& rhs) {
+        Point<DIM> result;
+        for (std::size_t i = 0; i < DIM; ++i) {
+            result[i] = lhs[i] + rhs[i];
+        }
+        return result;
+    }
+
+    /**
+     * @brief Subtracts two points component-wise.
+     *
+     * @param lhs First point.
+     * @param rhs Second point.
+     * @return A new point containing lhs - rhs.
+     */
+    Point<DIM> operator-(const Point<DIM>& lhs, const Point<DIM>& rhs) {
+        Point<DIM> result;
+        for (std::size_t i = 0; i < DIM; ++i) {
+            result[i] = lhs[i] - rhs[i];
+        }
+        return result;
+    }
+
+    /**
+     * @brief Multiplies a point by a scalar.
+     *
+     * @param point Point to be scaled.
+     * @param scalar Scalar multiplier.
+     * @return A new point with every coordinate multiplied by scalar.
+     */
+    Point<DIM> operator*(const Point<DIM>& point, double scalar) {
+        Point<DIM> result;
+        for (std::size_t i = 0; i < DIM; ++i) {
+            result[i] = scalar * point[i];
+        }
+        return result;
+    }
+
+    /**
+     * @brief Multiplies a scalar by a point (same as point * scalar).
+     *
+     * @param scalar Scalar multiplier.
+     * @param point Point to be scaled.
+     * @return A new point with every coordinate multiplied by scalar.
+     */
+    Point<DIM> operator*(double scalar, const Point<DIM>& point) {
+        return point * scalar;
+    }
+
+    /**
+     * @brief Divides a point by a scalar.
+     *
+     * @param point Point to be divided.
+     * @param scalar Scalar divisor (must be non-zero).
+     * @return A new point with every coordinate divided by scalar.
+     */
+    Point<DIM> operator/(const Point<DIM>& point, double scalar) {
+        assert(scalar != 0.0);
+        return point * (1.0 / scalar);
     }
 
 private:
@@ -75,76 +146,6 @@ private:
     std::array<double, DIM> mCoordinates{};
 };
 
-/**
- * @brief Adds two points component-wise.
- *
- * @param lhs First point.
- * @param rhs Second point.
- * @return A new point containing lhs + rhs.
- */
-template <std::size_t DIM>
-Point<DIM> operator+(const Point<DIM>& lhs, const Point<DIM>& rhs) {
-    Point<DIM> result;
-    for (std::size_t i = 0; i < DIM; ++i) {
-        result[i] = lhs[i] + rhs[i];
-    }
-    return result;
-}
 
-/**
- * @brief Subtracts two points component-wise.
- *
- * @param lhs First point.
- * @param rhs Second point.
- * @return A new point containing lhs - rhs.
- */
-template <std::size_t DIM>
-Point<DIM> operator-(const Point<DIM>& lhs, const Point<DIM>& rhs) {
-    Point<DIM> result;
-    for (std::size_t i = 0; i < DIM; ++i) {
-        result[i] = lhs[i] - rhs[i];
-    }
-    return result;
-}
-
-/**
- * @brief Multiplies a point by a scalar.
- *
- * @param point Point to be scaled.
- * @param scalar Scalar multiplier.
- * @return A new point with every coordinate multiplied by scalar.
- */
-template <std::size_t DIM>
-Point<DIM> operator*(const Point<DIM>& point, double scalar) {
-    Point<DIM> result;
-    for (std::size_t i = 0; i < DIM; ++i) {
-        result[i] = scalar * point[i];
-    }
-    return result;
-}
-
-/**
- * @brief Multiplies a scalar by a point (same as point * scalar).
- *
- * @param scalar Scalar multiplier.
- * @param point Point to be scaled.
- * @return A new point with every coordinate multiplied by scalar.
- */
-template <std::size_t DIM>
-Point<DIM> operator*(double scalar, const Point<DIM>& point) {
-    return point * scalar;
-}
-
-/**
- * @brief Divides a point by a scalar.
- *
- * @param point Point to be divided.
- * @param scalar Scalar divisor (must be non-zero).
- * @return A new point with every coordinate divided by scalar.
- */
-template <std::size_t DIM>
-Point<DIM> operator/(const Point<DIM>& point, double scalar) {
-    return point * (1.0 / scalar);
-}
 
 #endif // __POINT__HH__
