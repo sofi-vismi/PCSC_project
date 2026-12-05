@@ -112,14 +112,12 @@ private:
       }
 
     /**
-     * @brief Maps quadrature points from the reference element
-     * to a physical element.
+     * @brief Maps my eval point from my given domain to they're space 
      *
-     * The element is assumed to be an axis-aligned hyperrectangle.
      * The quadrature weights are scaled by the corresponding Jacobian.
      *
-     * @param elem Physical element.
-     * @return Evaluation points mapped to the physical element.
+     * @param elem evaluation points.
+     * @return Evaluation points mapped to mapped domain.
      */
     void mapMyPoints(std::vector<EvalPoint<DIM>>& points){
         for (auto p : points){
