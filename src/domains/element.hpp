@@ -118,26 +118,26 @@ public:
             throw std::logic_error("Cannot subdivide an empty element.");
         }
         
-        std::size_t lenght std::size_t{1} << DIM;
+        const std::size_t length = std::size_t{1} << DIM;
 
-        if (mPoints.size ()!= lenght) {
+        if (mPoints.size ()!= length) {
             throw std::logic_error("Not well formed elements.");
         }
 
-        std::vector<std::vector<Point<DIM>>> res(lenght);
+        std::vector<std::vector<Point<DIM>>> res(length);
         Point<DIM> midpoint;
 
-        for (std::size_t k = 0; k < lenght; k++){
+        for (std::size_t k = 0; k < length; k++){
             res[k].push_back(mPoints[k]);
-            for (std::size_t i = k +1; i < lenght; i++ ){
+            for (std::size_t i = k +1; i < length; i++ ){
                 midpoint = (mPoints[k] + mPoints[i]) * 0.5;
                 res[k].push_back(midpoint);
                 res[i].push_back(midpoint);
             }
         }
 
-        std::vector<Element<DIM>> subElems(lenght);
-        for (std::size_t k = 0; k < lenght; k++){
+        std::vector<Element<DIM>> subElems(length);
+        for (std::size_t k = 0; k < length; k++){
             subElems[k] = res[k];
         }
 

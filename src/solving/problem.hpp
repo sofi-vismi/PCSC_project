@@ -5,11 +5,13 @@
 #include <vector>
 #include <array>
 #include <cstddef>
+#include <algorithm>
 
 #include "element.hpp"
 #include "evalPoint.hpp"
 #include "quadMethod.hpp"
 #include "geometry.hpp"
+#include "mapping.hpp"
 
 /**
  * @brief Represents a quadrature problem on a given geometry.
@@ -30,9 +32,9 @@ public:
      * @param axes One-dimensional quadrature rules.
      */
     Problem(
-        const Geometry<DIM> geom,
-        const QuadMethod<DIM> quadM,
-        const Mapping<DIM> mapping
+        const Geometry<DIM>& geom,
+        const QuadMethod<DIM>& quadM,
+        const Mapping<DIM>& mapping
     )
         : mQuadM(quadM),
           mGeom(geom),
@@ -62,7 +64,7 @@ private:
         for (const auto& elem : mGeom.getGeometry()) {
 
             std::vector<EvalPoint<DIM>> points = unit2My(elem);
-            mapMyPoints(points&);
+            mapMyPoints(points);
 
             mEvalPoints.insert(
                 mEvalPoints.end(),
@@ -134,7 +136,7 @@ private:
     Geometry<DIM> mGeom;
 
     /// Mapping over different space
-    MApping<DIM> mMap;
+    Mapping<DIM> mMap;
 
     /// Evaluation points assembled over the entire geometry.
     std::vector<EvalPoint<DIM>> mEvalPoints;

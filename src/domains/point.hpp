@@ -4,6 +4,8 @@
 
 #include <array>
 #include <cstddef>
+#include <algorithm>
+#include <functional>
 
 /**
  * @brief Represents a point in a DIM-dimensional space.

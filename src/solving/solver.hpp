@@ -31,13 +31,10 @@ public:
      */
     Solver(
         const Function<DIM>& fun,
-        const Porblem& problem,
-        const std::array<std::reference_wrapper<const QuadAxis>, DIM>& axes,
-        const Mapping<DIM>& mapping
+        const Problem& problem
     )
     : mFun(fun),
-      mProblem(problem), 
-      mMap(mapping){}
+      mProblem(problem){}
 
     /**
      * @brief Computes the integral using the assembled quadrature points.
@@ -63,10 +60,9 @@ private:
     const Function<DIM>& mFun; 
 
     /// Problem containing the geometry and quadrature points.
-    Problem<DIM> mProblem;
+    Problem<DIM>& mProblem;
 
-    /// Domain for the map and its jacobian
-    const Mapping<DIM>& mMap;
+
 };
 
 #endif // __SOLVER__HH__

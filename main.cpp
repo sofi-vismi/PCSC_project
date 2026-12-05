@@ -1,5 +1,5 @@
 
-#include <argparse/argparser.hpp>
+#include <argparse/argparse.hpp>
 
 #include <iostream>
 #include <string>
@@ -124,9 +124,9 @@ int main(int argc, char** argv) {
 
 
     // 3. Parse input.
-    function.ParseFromString(config.functionStr);
+    function.parseFromString(config.functionStr);
 
-    domain.ParseFromString(config.domainStr);
+    domain.parseFromString(config.domainStr);
     mapping.parseMappingFromString(config.mappingStr);
     mapping.parseJacobianFromString(config.jacobianStr);
 
@@ -143,19 +143,20 @@ int main(int argc, char** argv) {
         std::make_index_sequence<DIM>{}
     );
 
-    // 6. Create problem
+    // 6. Create Geometry and QuadMethod.
     Geometry<DIM> geometry(domain);
     QuadMethod quadMethod(axes);
+    
+    // 7. Create Problem.
+    Problem<DIM> problem(geometry, quadMethod, mapping);
 
-
-    Problem<DIM> problem(gemetry, quadMethod, mapping)
-
+    // 8. Create Solver.
     Solver<DIM> solver(function, problem);
 
-    // 7. Perform integration.
+    // 9. Perform integration.
     const double result = solver.solve();
 
-    // 8. Write output.
+    // 10. Write output.
     std::cout << "Integral = " << result << std::endl;
 
     return 0;
