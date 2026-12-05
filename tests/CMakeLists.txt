@@ -3,6 +3,7 @@ FetchContent_Declare(googletest
   GIT_TAG v1.15.2)
 FetchContent_MakeAvailable(googletest)
 include(GoogleTest)
-add_executable(unit_tests test_quad.cpp test_element.cpp)
+add_executable(unit_tests test_point.cpp test_element.cpp 
+                          test_quad.cpp test_quad_method.cpp)
 target_link_libraries(unit_tests PRIVATE integration GTest::gtest_main)
 gtest_discover_tests(unit_tests)
