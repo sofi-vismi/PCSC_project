@@ -31,12 +31,12 @@ public:
      */
     Solver(
         const Function<DIM>& fun,
-        const Domain<DIM>& domain,
+        const Porblem& problem,
         const std::array<std::reference_wrapper<const QuadAxis>, DIM>& axes,
         const Mapping<DIM>& mapping
     )
     : mFun(fun),
-      mProblem(domain, axes), 
+      mProblem(problem), 
       mMap(mapping){}
 
     /**
@@ -50,9 +50,8 @@ public:
 
         for (const auto& point : mProblem.getEvalPoints()) {
 
-            sum += mFun.Evaluate(mMap.mapPoint(point.getCoordinates()))
+            sum += mFun.Evaluate(point)
                    * point.getWeight()
-                   * mMap.jacobianDet(point.getCoordinates());
         }
 
         return sum;

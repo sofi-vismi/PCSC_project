@@ -57,7 +57,7 @@ oce i get quad point
 solver POITNS, then i can see what to do with it
 SLIT THE responsability
 
-UNDERFORMED -> iDENTITY map
+UNDEFORMED -> iDENTITY map
 
 cli command line script is the only cpp, all the others hpp
 
@@ -65,5 +65,8 @@ monomorphisation
 -> LOOK INTO IT 
 
 
---> CHECK DIVEDE ELEMENT
 --> Domain isItInside implementation
+
+--> improve access to points and evalPoints
+--> refinement over empty elements (but first ask Ta about general refinment)
+

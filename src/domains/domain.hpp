@@ -4,9 +4,9 @@
 
 #include <vector>
 #include <cstddef>
+#include <string>
 
 #include "element.hpp"
-#include "function.hpp"
 
 /**
  * @brief Represents a computational domain in a DIM-dimensional space.

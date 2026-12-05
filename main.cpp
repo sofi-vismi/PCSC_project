@@ -1,5 +1,5 @@
 
-#include <argparse/argparser.hh>
+#include <argparse/argparser.hpp>
 
 #include <iostream>
 #include <string>
@@ -40,8 +40,8 @@ Config parseArguments(int argc, char** argv) {
         .required();
 
     program.add_argument("-t", "--mapping")
-        .help("Input the mapping components, separated by commas, e.g. x, y, z.")
-        .default_value(std::string("x, y, z"));
+        .help("Input the mapping components, separated by commas, e.g. x, y.")
+        .default_value(std::string("x, y"));
 
     program.add_argument("-j", "--jacobian")
         .help("Input the determinant of the Jacobian of the mapping, e.g. 1 or 6*x*y.")
@@ -143,8 +143,14 @@ int main(int argc, char** argv) {
         std::make_index_sequence<DIM>{}
     );
 
-    // 6. Create solver.
-    Solver<DIM> solver(function, domain, axes, mapping);
+    // 6. Create problem
+    Geometry<DIM> geometry(domain);
+    QuadMethod quadMethod(axes);
+
+
+    Problem<DIM> problem(gemetry, quadMethod, mapping)
+
+    Solver<DIM> solver(function, problem);
 
     // 7. Perform integration.
     const double result = solver.solve();

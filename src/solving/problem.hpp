@@ -30,11 +30,13 @@ public:
      * @param axes One-dimensional quadrature rules.
      */
     Problem(
-        const Domain<DIM>& domain,
-        const std::array<std::reference_wrapper<const QuadAxis>, DIM>& axes
+        const Geometry<DIM> geom,
+        const QuadMethod<DIM> quadM,
+        const Mapping<DIM> mapping
     )
-        : mQuadM(axes),
-          mGeom(domain) {
+        : mQuadM(quadM),
+          mGeom(geom),
+          mMap(mapping) {
         assembleEvalPoints();
     }
 
@@ -60,6 +62,7 @@ private:
         for (const auto& elem : mGeom.getGeometry()) {
 
             std::vector<EvalPoint<DIM>> points = unit2My(elem);
+            mapMyPoints(points&);
 
             mEvalPoints.insert(
                 mEvalPoints.end(),
@@ -89,7 +92,7 @@ private:
         std::vector<EvalPoint<DIM>> res(mUnit.size()); 
 
         auto it_res = res.begin();
-        auto it_mUnit = mUnit.begin();
+        auto it_mUnit = unitPoints.begin();
 
 
         while (it_res != res.end() && it_mUnit != mUnit.end()) {
@@ -97,10 +100,10 @@ private:
 
             double scaling = 1;
 
-            for( int i = 0; i<DIM; i++){
+            for( sts::size_t i = 0; i<DIM; i++){
               scaling *= ((b-a)/2)[i];
             }
-            (*it_res).setWeigth(scaling * (*it_mUnit).getWeigth());
+            (*it_res).setWeight(scaling * (*it_mUnit).getWeight());
 
             ++it_res;
             ++it_mUnit;
@@ -108,11 +111,32 @@ private:
         return res;
       }
 
+    /**
+     * @brief Maps quadrature points from the reference element
+     * to a physical element.
+     *
+     * The element is assumed to be an axis-aligned hyperrectangle.
+     * The quadrature weights are scaled by the corresponding Jacobian.
+     *
+     * @param elem Physical element.
+     * @return Evaluation points mapped to the physical element.
+     */
+    void mapMyPoints(std::vector<EvalPoint<DIM>>& points){
+        for (auto p : points){
+            mMap.mapPoint(p)
+                * mMap.jacobianDeterminant(point.getCoordinates());
+
+        }
+    }
+
     /// Multidimensional quadrature method.
     QuadMethod<DIM> mQuadM;
 
     /// Computational geometry.
     Geometry<DIM> mGeom;
+
+    /// Mapping over different space
+    MApping<DIM> mMap;
 
     /// Evaluation points assembled over the entire geometry.
     std::vector<EvalPoint<DIM>> mEvalPoints;

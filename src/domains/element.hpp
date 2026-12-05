@@ -117,56 +117,31 @@ public:
         if (mPoints.empty()) {
             throw std::logic_error("Cannot subdivide an empty element.");
         }
+        
+        std::size_t lenght std::size_t{1} << DIM;
 
-        static_assert(
-            DIM < std::numeric_limits<std::size_t>::digits,
-            "Dimension is too large for subdivision."
-        );
+        if (mPoints.size ()!= lenght) {
+            throw std::logic_error("Not well formed elements.");
+        }
 
-        Point<DIM> min = getMin();
-        Point<DIM> max = getMax();
-
-        std::size_t numCorners = std::size_t{1} << DIM;
-
-        // Compute the midpoint along each dimension.
+        std::vector<std::vector<Point<DIM>>> res(lenght);
         Point<DIM> midpoint;
 
-        for (std::size_t i = 0; i < DIM; ++i) {
-            midpoint[i] = (min[i] + max[i]) / 2.0;
-        }
-
-        std::vector<Element<DIM>> subElements;
-        subElements.reserve(numCorners);
-
-        // Generate all 2^DIM sub-elements.
-        for (std::size_t sub = 0; sub < numCorners; ++sub) {
-
-            std::vector<Point<DIM>> subPoints;
-            subPoints.reserve(numCorners);
-
-            // Generate the 2^DIM vertices of each sub-element.
-            for (std::size_t corner = 0; corner < numCorners; ++corner) {
-
-                std::array<double, DIM> coordinates{};
-
-                for (std::size_t i = 0; i < DIM; ++i) {
-
-                    bool upper = (sub & (std::size_t{1} << i)) != 0;
-                    bool upperCorner = (corner & (std::size_t{1} << i)) != 0;
-
-                    double lowerBound = upper ? midpoint[i] : min[i];
-                    double upperBound = upper ? max[i] : midpoint[i];
-
-                    coordinates[i] = upperCorner ? upperBound : lowerBound;
-                }
-
-                subPoints.emplace_back(coordinates);
+        for (std::size_t k = 0; k < lenght; k++){
+            res[k].push_back(mPoints[k]);
+            for (std::size_t i = k +1; i < lenght; i++ ){
+                midpoint = (mPoints[k] + mPoints[i]) * 0.5;
+                res[k].push_back(midpoint);
+                res[i].push_back(midpoint);
             }
-
-            subElements.emplace_back(subPoints);
         }
 
-        return subElements;
+        std::vector<Element<DIM>> subElems(lenght);
+        for (std::size_t k = 0; k < lenght; k++){
+            subElems[k] = res[k];
+        }
+
+        return subElems;
     }
 
     /**
@@ -177,7 +152,7 @@ public:
 private:
 
     /// Vertices defining the element (2^DIM points).
-    std::vector<Point<DIM>> mPoints;
+    std::vector<Point<DIM>> mPoints{};
 };
 
 #endif // __ELEMENT__HH__
