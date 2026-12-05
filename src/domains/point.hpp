@@ -4,14 +4,17 @@
 
 #include <array>
 #include <cstddef>
-#include <algorithm>
-#include <functional>
 
 /**
  * @brief Represents a point in a DIM-dimensional space.
  *
  * The coordinates of the point are stored in a fixed-size array
- * of doubles.
+ * of doubles, so a Point lives entirely on the stack (no dynamic
+ * allocation) and is cheap to copy for small DIM.
+ *
+ * The class only stores and exposes the coordinates. The arithmetic
+ * operators are non-member functions (see below), which keeps the
+ * class minimal and makes the operators symmetric (2.0 * p and p * 2.0).
  *
  * @tparam DIM Dimension of the space.
  */
@@ -29,15 +32,13 @@ public:
     /**
      * @brief Constructs a point from an array of coordinates.
      *
+     * The constructor is explicit, so an std::array is never converted
+     * into a Point silently.
+     *
      * @param coordinates Array containing the point coordinates.
      */
-    Point(const std::array<double, DIM>& coordinates)
+    explicit Point(const std::array<double, DIM>& coordinates)
         : mCoordinates(coordinates) {}
-
-    /**
-     * @brief Default destructor.
-     */
-    ~Point() = default;
 
     /**
      * @brief Returns the coordinates of the point.
@@ -68,42 +69,82 @@ public:
         return mCoordinates[i];
     }
 
-    /**
-     * @brief Adds two points component-wise.
-     *
-     * @param other Point to be added.
-     * @return A new point containing the sum of the coordinates.
-     */
-    Point<DIM> operator+(const Point<DIM>& other) const {
-        std::array<double, DIM> result{};
-
-        for (std::size_t i = 0; i < DIM; ++i) {
-            result[i] = mCoordinates[i] + other[i];
-        }
-
-        return Point<DIM>(result);
-    }
-
-    /**
-     * @brief Multiplies the point by a scalar.
-     *
-     * @param scalar Scalar multiplier.
-     * @return A new point with all coordinates multiplied by scalar.
-     */
-    Point<DIM> operator*(double scalar) const {
-        std::array<double, DIM> result{};
-
-        for (std::size_t i = 0; i < DIM; ++i) {
-            result[i] = scalar * mCoordinates[i];
-        }
-
-        return Point<DIM>(result);
-    }
-
 private:
 
     /// Coordinates of the point.
     std::array<double, DIM> mCoordinates{};
 };
+
+/**
+ * @brief Adds two points component-wise.
+ *
+ * @param lhs First point.
+ * @param rhs Second point.
+ * @return A new point containing lhs + rhs.
+ */
+template <std::size_t DIM>
+Point<DIM> operator+(const Point<DIM>& lhs, const Point<DIM>& rhs) {
+    Point<DIM> result;
+    for (std::size_t i = 0; i < DIM; ++i) {
+        result[i] = lhs[i] + rhs[i];
+    }
+    return result;
+}
+
+/**
+ * @brief Subtracts two points component-wise.
+ *
+ * @param lhs First point.
+ * @param rhs Second point.
+ * @return A new point containing lhs - rhs.
+ */
+template <std::size_t DIM>
+Point<DIM> operator-(const Point<DIM>& lhs, const Point<DIM>& rhs) {
+    Point<DIM> result;
+    for (std::size_t i = 0; i < DIM; ++i) {
+        result[i] = lhs[i] - rhs[i];
+    }
+    return result;
+}
+
+/**
+ * @brief Multiplies a point by a scalar.
+ *
+ * @param point Point to be scaled.
+ * @param scalar Scalar multiplier.
+ * @return A new point with every coordinate multiplied by scalar.
+ */
+template <std::size_t DIM>
+Point<DIM> operator*(const Point<DIM>& point, double scalar) {
+    Point<DIM> result;
+    for (std::size_t i = 0; i < DIM; ++i) {
+        result[i] = scalar * point[i];
+    }
+    return result;
+}
+
+/**
+ * @brief Multiplies a scalar by a point (same as point * scalar).
+ *
+ * @param scalar Scalar multiplier.
+ * @param point Point to be scaled.
+ * @return A new point with every coordinate multiplied by scalar.
+ */
+template <std::size_t DIM>
+Point<DIM> operator*(double scalar, const Point<DIM>& point) {
+    return point * scalar;
+}
+
+/**
+ * @brief Divides a point by a scalar.
+ *
+ * @param point Point to be divided.
+ * @param scalar Scalar divisor (must be non-zero).
+ * @return A new point with every coordinate divided by scalar.
+ */
+template <std::size_t DIM>
+Point<DIM> operator/(const Point<DIM>& point, double scalar) {
+    return point * (1.0 / scalar);
+}
 
 #endif // __POINT__HH__

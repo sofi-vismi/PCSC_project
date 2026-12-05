@@ -133,14 +133,14 @@ private:
                 std::size_t idx = (k / divisors[i]) % sizes[i];
 
                 // Set the coordinate along the current axis.
-                unit[k][i] = points[idx];
+                unit[k].point[i] = points[idx];
 
                 // Multiply the corresponding one-dimensional weight.
                 weight *= weights[idx];
             }
 
             // Assign the multidimensional weight.
-            unit[k].setWeight(weight);
+            unit[k].weight = weight;
         }
 
         return unit;

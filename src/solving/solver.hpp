@@ -47,8 +47,7 @@ public:
 
         for (const auto& point : mProblem.getEvalPoints()) {
 
-            sum += mFun.Evaluate(point)
-                   * point.getWeight()
+            sum += mFun.evaluate(point.point.getCoordinates()) * point.weight;
         }
 
         return sum;

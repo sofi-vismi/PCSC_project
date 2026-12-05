@@ -2,64 +2,38 @@
 #ifndef __EVALPOINT__HH__
 #define __EVALPOINT__HH__
 
-#include <array>
 #include <cstddef>
+
 #include "point.hpp"
 
 /**
- * @brief Represents a quadrature point with an associated weight.
+ * @brief A quadrature point: a location in space and its weight.
  *
- * EvalPoint extends Point by associating a weight with its coordinates.
+ * EvalPoint uses composition instead of inheritance: an evaluation
+ * point *has* a Point and a weight, it is not itself a Point.
+ * This way the Point arithmetic (which returns a Point) never has to be
+ * converted into an EvalPoint, and no object slicing can happen.
+ *
+ * It is a plain aggregate (a struct with public members and no
+ * invariant to protect), so it can be built with brace initialization:
+ * @code
+ * EvalPoint<2> p{Point<2>({0.5, 0.5}), 0.25};
+ * @endcode
+ *
+ * In memory it is simply DIM doubles followed by one double,
+ * stored contiguously, so a std::vector<EvalPoint<DIM>> is one
+ * contiguous block with no extra indirection.
  *
  * @tparam DIM Dimension of the space.
  */
 template <std::size_t DIM>
-class EvalPoint : public Point<DIM> {
-public:
+struct EvalPoint {
 
-    /**
-     * @brief Default constructor.
-     *
-     * Initializes the coordinates to zero and the weight to 1.0.
-     */
-    EvalPoint() = default;
+    /// Location of the evaluation point.
+    Point<DIM> point{};
 
-    /**
-     * @brief Constructs an evaluation point from coordinates and a weight.
-     *
-     * @param coordinates Array containing the point coordinates.
-     * @param weight Weight associated with the point.
-     */
-    EvalPoint(const std::array<double, DIM>& coordinates, double weight)
-        : Point<DIM>(coordinates), mWeight(weight) {}
-
-    /**
-     * @brief Default destructor.
-     */
-    ~EvalPoint() = default;
-
-    /**
-     * @brief Returns the weight associated with the point.
-     *
-     * @return Weight of the evaluation point.
-     */
-    double getWeight() const {
-        return mWeight;
-    }
-
-    /**
-     * @brief Updates the weight associated with the point.
-     *
-     * @param weight New weight.
-     */
-    void setWeight(double weight) {
-        mWeight = weight;
-    }
-
-private:
-
-    /// Weight associated with the evaluation point.
-    double mWeight = 1.0;
+    /// Quadrature weight associated with the point.
+    double weight = 1.0;
 };
 
 #endif // __EVALPOINT__HH__

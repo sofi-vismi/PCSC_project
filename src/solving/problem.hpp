@@ -5,7 +5,6 @@
 #include <vector>
 #include <array>
 #include <cstddef>
-#include <algorithm>
 
 #include "element.hpp"
 #include "evalPoint.hpp"
@@ -84,48 +83,49 @@ private:
      * @param elem Physical element.
      * @return Evaluation points mapped to the physical element.
      */
-    std::vector<EvalPoint<DIM>> unit2My( const Element<DIM>& elem) const {
+    std::vector<EvalPoint<DIM>> unit2My(const Element<DIM>& elem) const {
 
         const Point<DIM> a = elem.getMin();
         const Point<DIM> b = elem.getMax();
 
+        // Affine map from [-1, 1]^DIM to [a, b]: x = center + halfSize * u.
+        const Point<DIM> halfSize = (b - a) / 2.0;
+        const Point<DIM> center = (b + a) / 2.0;
+
+        // Determinant of the affine map, constant over the element.
+        double scaling = 1.0;
+        for (std::size_t i = 0; i < DIM; ++i) {
+            scaling *= halfSize[i];
+        }
+
         const auto& unitPoints = mQuadM.getUnit();
 
-        std::vector<EvalPoint<DIM>> res(mUnit.size()); 
+        // Allocate once, with the final size, then fill in place.
+        std::vector<EvalPoint<DIM>> res(unitPoints.size());
 
-        auto it_res = res.begin();
-        auto it_mUnit = unitPoints.begin();
-
-
-        while (it_res != res.end() && it_mUnit != mUnit.end()) {
-            *it_res = ((*it_mUnit) * (b - a) + (b + a))/2;
-
-            double scaling = 1;
-
-            for( sts::size_t i = 0; i<DIM; i++){
-              scaling *= ((b-a)/2)[i];
+        for (std::size_t k = 0; k < unitPoints.size(); ++k) {
+            const EvalPoint<DIM>& u = unitPoints[k];
+            for (std::size_t i = 0; i < DIM; ++i) {
+                res[k].point[i] = center[i] + halfSize[i] * u.point[i];
             }
-            (*it_res).setWeight(scaling * (*it_mUnit).getWeight());
-
-            ++it_res;
-            ++it_mUnit;
+            res[k].weight = scaling * u.weight;
         }
+
         return res;
-      }
+    }
 
     /**
      * @brief Maps my eval point from my given domain to they're space 
      *
      * The quadrature weights are scaled by the corresponding Jacobian.
      *
-     * @param elem evaluation points.
-     * @return Evaluation points mapped to mapped domain.
+     * @param points Evaluation points, mapped and re-weighted in place.
      */
-    void mapMyPoints(std::vector<EvalPoint<DIM>>& points){
-        for (auto p : points){
-            mMap.mapPoint(p)
-                * mMap.jacobianDeterminant(point.getCoordinates());
-
+    void mapMyPoints(std::vector<EvalPoint<DIM>>& points) const {
+        for (auto& p : points) {
+            // The Jacobian is evaluated at the point before mapping it.
+            p.weight *= mMap.jacobianDeterminant(p.point.getCoordinates());
+            p.point = mMap.mapPoint(p.point.getCoordinates());
         }
     }
 
