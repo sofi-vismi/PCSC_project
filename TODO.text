@@ -1,9 +1,9 @@
 monomorphisation 
 -> LOOK INTO IT 
 
-
 --> Domain isItInside implementation
+--> Parser implementation in general
 
---> improve access to points and evalPoints
 --> refinement over empty elements (but first ask Ta about general refinment)
 
+--> test, but let's finish first
