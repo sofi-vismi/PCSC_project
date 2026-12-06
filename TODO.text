@@ -1,8 +1,9 @@
 monomorphisation 
 -> LOOK INTO IT 
 
---> Domain isItInside implementation
---> Parser implementation in general
+--> Domain isItInside implementation (think that I got it already done in the expression parser)
+--> Parser implementation in general (ok, should be reviewed)
+--> Wiring everything
 
 --> refinement over empty elements (but first ask Ta about general refinment)
 
