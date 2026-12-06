@@ -8,6 +8,8 @@
 
 #include "element.hpp"
 
+using namespace mp;
+
 /**
  * @brief Represents a computational domain in a DIM-dimensional space.
  *
@@ -63,7 +65,11 @@ public:
      * @param domainExpression String describing the computational domain.
      */
     void parseFromString(const std::string& domainExpression){
-        
+        mp::ExpressionParser<DIM> parser;
+        constraints = parser.parse<mp::Inequalities>(domainExpression)
+        /*currently when the parser parses inequalities, it returns a boolean function 
+        telling if the point lies inside the domain.
+        */       
     };
 
     /**
@@ -75,6 +81,7 @@ protected:
 
     /// Collection of elements defining the domain.
     std::vector<Element<DIM>> mDomain;
+    std::function<bool(const Point<DIM>&) constraints; /*same comment than under parseFromString*/
 
 };
 
