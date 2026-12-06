@@ -1,0 +1,7 @@
+<map id="Cavalieri::Cavalieri" name="Cavalieri::Cavalieri">
+<area shape="rect" id="Node000001" title="Constructor." alt="" coords="5,32,151,60"/>
+<area shape="rect" id="Node000002" href="$classCavalieri.html#acc9b025fd5ae72d0d88d558c720fce73" title="Computes the quadrature points." alt="" coords="205,5,395,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="151,34,192,32,187,33,152,40"/>
+<area shape="rect" id="Node000003" href="$classCavalieri.html#a3eca998c47862976ef24db53f1d8a5d5" title="Computes the quadrature weights." alt="" coords="199,57,401,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="151,51,186,58,181,58,151,57"/>
+</map>

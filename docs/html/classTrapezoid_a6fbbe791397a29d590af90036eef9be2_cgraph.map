@@ -1,0 +1,7 @@
+<map id="Trapezoid::Trapezoid" name="Trapezoid::Trapezoid">
+<area shape="rect" id="Node000001" title="Constructor." alt="" coords="5,32,159,60"/>
+<area shape="rect" id="Node000002" href="$classTrapezoid.html#a11ce7fb081b48a0a4311658ffb853924" title="Computes the trapezoidal quadrature points." alt="" coords="213,5,407,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="158,34,200,32,195,33,159,40"/>
+<area shape="rect" id="Node000003" href="$classTrapezoid.html#a893404cf0e72d468c40d5bf30ae249a3" title="Computes the trapezoidal quadrature weights." alt="" coords="207,57,413,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="159,52,194,58,189,58,159,57"/>
+</map>
