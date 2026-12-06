@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Site BuildName="Linux-g++"
+	BuildStamp="20261206-1239-Experimental"
+	Name="HP-SOFIA"
+	Generator="ctest-4.2.3"
+	CompilerName="/usr/bin/g++"
+	CompilerVersion="15.2.0"
+	OSName="Linux"
+	Hostname="HP-SOFIA"
+	OSRelease="6.18.33.2-microsoft-standard-WSL2"
+	OSVersion="#1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026"
+	OSPlatform="x86_64"
+	Is64Bits="1"
+	VendorString="GenuineIntel"
+	VendorID="Intel Corporation"
+	FamilyID="6"
+	ModelID="126"
+	ModelName="Intel(R) Core(TM) i7-1065G7 CPU @ 1.30GHz"
+	ProcessorCacheSize="8192"
+	NumberOfLogicalCPU="8"
+	NumberOfPhysicalCPU="4"
+	TotalVirtualMemory="1024"
+	TotalPhysicalMemory="3805"
+	LogicalProcessorsPerPhysical="2"
+	ProcessorClockFrequency="1497.6"
+	>
+	<Testing>
+		<StartDateTime>Dec 06 14:16 CET</StartDateTime>
+		<StartTestTime>1796563017</StartTestTime>
+		<TestList/>
+		<EndDateTime>Dec 06 14:16 CET</EndDateTime>
+		<EndTestTime>1796563017</EndTestTime>
+		<ElapsedMinutes>0</ElapsedMinutes>
+	</Testing>
+</Site>

@@ -74,7 +74,7 @@ public:
     void setRecursiveDepth(std::size_t depth) {
         // Check whether the depth is resonable
         if (depth > 25)
-            throw std::invalid_argument;
+            throw std::invalid_argument("Recursive depth too large.");
         mLastLevel = depth;
 
         // Assemble the geometry

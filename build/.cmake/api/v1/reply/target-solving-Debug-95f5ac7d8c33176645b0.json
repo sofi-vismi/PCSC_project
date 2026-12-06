@@ -1,0 +1,78 @@
+{
+	"abstract" : true,
+	"backtrace" : 1,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"target_link_libraries"
+		],
+		"files" : 
+		[
+			"src/solving/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 1,
+				"parent" : 0
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 5,
+				"parent" : 0
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 9
+	},
+	"id" : "solving::@30671cb860d1898167f7",
+	"interfaceCompileDependencies" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "domains::@5ab01e9842f180838d52"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "functions::@f909a0e6888ab0f2076c"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "quad::@55f9d3453574079a0bd8"
+		}
+	],
+	"interfaceLinkLibraries" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "domains::@5ab01e9842f180838d52"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "functions::@f909a0e6888ab0f2076c"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "quad::@55f9d3453574079a0bd8"
+		}
+	],
+	"name" : "solving",
+	"paths" : 
+	{
+		"build" : "src/solving",
+		"source" : "src/solving"
+	},
+	"sources" : [],
+	"type" : "INTERFACE_LIBRARY"
+}

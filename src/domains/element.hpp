@@ -48,7 +48,7 @@ public:
         : mPoints(points) {
 
             if (points.size() != (1 << DIM))
-                throw std::invalid_argument;
+                throw std::invalid_argument("Element must have 2^DIM points.");
         }
 
     /**

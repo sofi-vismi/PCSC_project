@@ -35,7 +35,7 @@ public:
      */
     Solver(
         const Function<DIM>& fun,
-        const Problem& problem
+        const Problem<DIM>& problem
     )
     : mFun(fun),
       mProblem(problem){}
@@ -56,7 +56,7 @@ public:
 
         // Check integral convergengence
         if (!std::isfinite(sum))
-            throw std::runtime_error;
+            throw std::runtime_error("Integral does not converge.");
 
         return sum;
     }
@@ -67,7 +67,7 @@ private:
     const Function<DIM>& mFun; 
 
     /// Problem containing the geometry and quadrature points.
-    Problem<DIM>& mProblem;
+    const Problem<DIM>& mProblem;
 
 
 };

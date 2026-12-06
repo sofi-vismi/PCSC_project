@@ -43,7 +43,7 @@ public:
 
         // Check if we have no valid elements
         if (mEvalPoints.size() == 0)
-            throw std::runtime_error;
+            throw std::runtime_error("No valid evaluation points have been found.");
     }
 
     /**

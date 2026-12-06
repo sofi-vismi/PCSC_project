@@ -1,0 +1,1 @@
+/usr/bin/g++ -g -Wl,--dependency-file=CMakeFiles/unit_tests.dir/link.d CMakeFiles/unit_tests.dir/test_point.cpp.o CMakeFiles/unit_tests.dir/test_element.cpp.o CMakeFiles/unit_tests.dir/test_quad.cpp.o CMakeFiles/unit_tests.dir/test_quad_method.cpp.o -o unit_tests  ../lib/libgtest_main.a ../lib/libgtest.a
