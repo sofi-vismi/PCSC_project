@@ -1,31 +1,51 @@
-#ifndef __FUNCTION__HH__
-#define __FUNCTION__HH__
+#ifndef FUNCTION_HH
+#define FUNCTION_HH
 
-#include <array>
 #include <cstddef>
+#include <functional>
 #include <string>
+#include <type_traits>
+#include <utility>
+
+#include <ExpressionParser.hh>
 
 /**
  * @brief Represents a mathematical function in DIM dimensions.
  */
 template <std::size_t DIM>
 class Function {
-public:
+public:                     // assumption: Point is templated on DIM
+    using FuncType  = std::function<double(const Point<DIM>&)>;
 
     Function() = default;
+
+    explicit Function(const std::string& e)
+        : expression(e), mathFormula(parseFromString(e)) {}
 
     /**
      * @brief Parses a function from a string.
      */
-    void parseFromString(const std::string& expression);
+    static FuncType parseFromString(const std::string& expression) {
+        mp::ExpressionParser<DIM> parser;
+        auto f = parser.template parse<mp::Function>(expression);
+
+        static_assert(std::is_same_v<decltype(f), FuncType>,
+                      "Parser must return std::function<double(const Point&)>");
+        return f;
+    }
 
     /**
      * @brief Evaluates the function at a given point.
      */
-    double evaluate(const std::array<double, DIM>& x) const;
+    double operator()(const Point<DIM>& p) const {
+        return mathFormula(p);
+    }
+
+    double evaluate(const Point<DIM>e& p) const { return (*this)(p); }
 
 private:
-    // TODO: Store the parsed mathematical expression.
+    std::string expression;
+    FuncType    mathFormula;
 };
 
-#endif // __FUNCTION__HH__
+#endif // FUNCTION_HH
