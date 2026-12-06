@@ -3,7 +3,7 @@
 
 #include "point.hpp"
 
-/**  check a + b, a - b, 2.0 * a == a * 2.0, a / 2.0,
+/*  check a + b, a - b, 2.0 * a == a * 2.0, a / 2.0,
  */
 
 
