@@ -125,7 +125,7 @@ private:
     }
 
     /**
-     * @brief Maps my eval point from my given domain to they're space 
+     * @brief Maps my eval point from my given domain to their space 
      *
      * The quadrature weights are scaled by the corresponding Jacobian.
      *
