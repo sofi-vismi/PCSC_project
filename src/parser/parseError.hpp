@@ -21,4 +21,4 @@ class ParseError : public std::runtime_error {
 
 }
 
-#endif
+#endif //PARSE_ERROR_HH

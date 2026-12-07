@@ -7,8 +7,8 @@
  * copies can be evaluated from different threads at the same time.
  * A single object must still not be evaluated from several threads at once.
  */
-#ifndef EXPRESSION_HH
-#define EXPRESSION_HH
+#ifndef EXPRESSION_HPP
+#define EXPRESSION_HPP
 
 #include <array>
 #include <cctype>
@@ -221,4 +221,4 @@ class Expression {
     };
 
 } // namespace mp
-#endif
+#endif //EXPRESSION_HPP

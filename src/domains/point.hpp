@@ -1,6 +1,6 @@
 
-#ifndef __POINT__HH__
-#define __POINT__HH__
+#ifndef POINT_HPP
+#define POINT_HPP
 
 #include <array>
 #include <cstddef>
@@ -154,4 +154,4 @@ Point<DIM> operator/(const Point<DIM>& point, double scalar) {
 }
 
 
-#endif // __POINT__HH__
+#endif // POINT_HPP

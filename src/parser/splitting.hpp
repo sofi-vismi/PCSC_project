@@ -4,8 +4,8 @@
  *
  * No maths and no tinyexpr here: these functions only manipulate text.
  */
-#ifndef SPLITTING_HH
-#define SPLITTING_HH
+#ifndef SPLITTING_HPP
+#define SPLITTING_HPP
 
 #include <string>
 #include <vector>
@@ -153,4 +153,4 @@ inline bool EvaluateComparison(Comparator comparator, double a, double b) {
 }
 
 } // namespace mp
-#endif
+#endif //SPLITTING_HPP

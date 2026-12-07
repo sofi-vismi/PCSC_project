@@ -1,6 +1,6 @@
 
-#ifndef __DOMAIN__HH__
-#define __DOMAIN__HH__
+#ifndef DOMAIN_HPP
+#define DOMAIN_HPP
 
 #include <cstddef>
 #include <functionnal>
@@ -84,4 +84,4 @@ protected:
 
 };
 
-#endif // __DOMAIN__HH__
+#endif // DOMAIN_HPP

@@ -1,6 +1,6 @@
 
-#ifndef __EVALPOINT__HH__
-#define __EVALPOINT__HH__
+#ifndef EVAL_POINT_HPP
+#define EVAL_POINT_HPP
 
 #include <cstddef>
 
@@ -36,4 +36,4 @@ struct EvalPoint {
     double weight = 1.0;
 };
 
-#endif // __EVALPOINT__HH__
+#endif // EVAL_POINT_HPP

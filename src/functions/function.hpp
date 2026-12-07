@@ -1,5 +1,5 @@
-#ifndef FUNCTION_HH
-#define FUNCTION_HH
+#ifndef FUNCTION_HPP
+#define FUNCTION_HPP
 
 #include <cstddef>
 #include <functional>
@@ -62,4 +62,4 @@ private:
     std::function<double(const Point<DIM>&)> mMathFormula;
 };
 
-#endif // FUNCTION_HH
+#endif // FUNCTION_HPP

@@ -1,5 +1,5 @@
-#ifndef __MAPPING__HH__
-#define __MAPPING__HH__
+#ifndef MAPPING_HPP
+#define MAPPING_HPP
 
 #include <array>
 #include <cstddef>
@@ -84,4 +84,4 @@ private:
     Function<DIM> mJacobianDeterminant;
 };
 
-#endif // __MAPPING__HH__
+#endif // MAPPING_HPP

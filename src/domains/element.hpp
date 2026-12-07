@@ -1,6 +1,6 @@
 
-#ifndef __ELEMENT__HH__
-#define __ELEMENT__HH__
+#ifndef ELEMENT_HPP
+#define ELEMENT_HPP
 
 #include <vector>
 #include <array>
@@ -164,4 +164,4 @@ private:
     std::vector<Point<DIM>> mPoints{};
 };
 
-#endif // __ELEMENT__HH__
+#endif // ELEMENT_HPP

@@ -33,4 +33,4 @@ struct Constraint {
 };
 
 } // namespace mp
-#endif
+#endif // CONSTRAINT
