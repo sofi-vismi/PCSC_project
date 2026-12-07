@@ -28,14 +28,9 @@ int main(int argc, char** argv) {
     }
 
     // 2. Create and parse mathematical objects.
-    Function<DIM> function;
+    Function<DIM> function(config.function);
     Domain<DIM> domain(config.domain, config.box);
-    Mapping<DIM> mapping;
-
-    function.parseFromString(config.function);
-    domain.parseFromString(config.domain);
-    mapping.parseMappingFromString(config.mapping);
-    mapping.parseJacobianFromString(config.jacobian);
+    Mapping<DIM> mapping(config.mapping, config.jacobian);
 
     // 3. Create quadrature axes, and references to them.
     std::array<std::unique_ptr<QuadAxis>, DIM> axis_objects;
