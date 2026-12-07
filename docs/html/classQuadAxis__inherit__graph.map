@@ -1,9 +1,0 @@
-<map id="QuadAxis" name="QuadAxis">
-<area shape="rect" id="Node000001" title="Abstract base class for one&#45;dimensional quadrature rules." alt="" coords="181,5,333,212"/>
-<area shape="rect" id="Node000002" href="$classCavalieri.html" title="Implements Cavalieri&#45;Simpson quadrature rule." alt="" coords="5,260,157,399"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="174,213,138,262,134,258,171,217"/>
-<area shape="rect" id="Node000003" href="$classMidpoint.html" title="Implements the midpoint quadrature rule." alt="" coords="181,260,333,399"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="259,224,260,261,255,259,256,229"/>
-<area shape="rect" id="Node000004" href="$classTrapezoid.html" title="Implements the trapezoidal quadrature rule." alt="" coords="357,260,509,399"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="343,213,381,260,376,260,341,218"/>
-</map>

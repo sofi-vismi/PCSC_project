@@ -41,7 +41,7 @@ public:                     // assumption: Point is templated on DIM
         return mathFormula(p);
     }
 
-    double evaluate(const Point<DIM>e& p) const { return (*this)(p); }
+    double evaluate(const Point<DIM>& p) const { return (*this)(p); }
 
 private:
     std::string expression;

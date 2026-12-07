@@ -29,7 +29,7 @@ public:
      * @param x Coordinates of the point to be transformed.
      * @return A point in the mapped space.
      */
-    Point<DIM> mapPoint(const std::array<double, DIM>& x) const {
+    Point<DIM> mapPoint(const Point<DIM>& x) const {
         Point<DIM> res;
 
         for (std::size_t i = 0; i < DIM; i++)
@@ -45,7 +45,7 @@ public:
      * @param x Coordinates of the evaluation point.
      * @return The absolute value of the Jacobian determinant.
      */
-    double jacobianDeterminant(const std::array<double, DIM>& x) const {
+    double jacobianDeterminant(const Point<DIM>& x) const {
         return std::abs(mJacobianDeterminant.evaluate(x));
     }
 

@@ -1,7 +1,0 @@
-<map id="Problem::unit2My" name="Problem::unit2My">
-<area shape="rect" id="Node000001" title="Maps quadrature points from the reference element to a physical element." alt="" coords="5,32,142,60"/>
-<area shape="rect" id="Node000002" href="$classElement.html#a02c7bd6d385d197d4d98e6ba5f6c904e" title="Returns the maximum coordinate along each dimension." alt="" coords="190,5,322,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="142,33,177,30,172,32,143,38"/>
-<area shape="rect" id="Node000003" href="$classElement.html#a9d20f74ad477fd1bf689f4ec3323a789" title="Returns the minimum coordinate along each dimension." alt="" coords="192,57,320,85"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="142,53,179,60,174,60,142,58"/>
-</map>

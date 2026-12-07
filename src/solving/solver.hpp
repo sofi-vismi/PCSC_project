@@ -51,7 +51,7 @@ public:
 
         for (const auto& point : mProblem.getEvalPoints()) {
 
-            sum += mFun.evaluate(point.point.getCoordinates()) * point.weight;
+            sum += mFun.evaluate(point.point) * point.weight;
         }
 
         // Check integral convergengence
