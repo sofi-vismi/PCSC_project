@@ -4,48 +4,62 @@
 #include <cstddef>
 #include <functional>
 #include <string>
-#include <type_traits>
-#include <utility>
 
 #include "expressionParser.hpp"
+#include "point.hpp"
 
 /**
  * @brief Represents a mathematical function in DIM dimensions.
+ *
+ * The function is read from a text such as `x^2 + 4*x*y` and can then be
+ * evaluated at any point.
+ *
+ * @tparam DIM Dimension of the space.
  */
 template <std::size_t DIM>
 class Function {
-public:                     // assumption: Point is templated on DIM
-    using FuncType  = std::function<double(const Point<DIM>&)>;
-
-    Function() = default;
-
-    explicit Function(const std::string& e)
-        : expression(e), mathFormula(parseFromString(e)) {}
+public:
 
     /**
-     * @brief Parses a function from a string.
+     * @brief Builds an empty function.
+     *
+     * Needed to store functions in a std::array (see Mapping).
+     * Evaluating an empty function throws std::bad_function_call.
      */
-    static FuncType parseFromString(const std::string& expression) {
-        mp::ExpressionParser<DIM> parser;
-        auto f = parser.template parse<mp::FunctionKind>(expression);
+    Function() = default;
 
-        static_assert(std::is_same_v<decltype(f), FuncType>,
-                      "Parser must return std::function<double(const Point&)>");
-        return f;
-    }
+    /**
+     * @brief Builds the function from its formula.
+     *
+     * @param expression Formula in the variables x, y, z, e.g. `x*y`.
+     * @throws mp::ParseError If the formula is invalid.
+     */
+    explicit Function(const std::string& expression)
+        : mExpression(expression),
+          mMathFormula(mp::ExpressionParser<DIM>().template Parse<mp::FunctionKind>(expression)) {}
 
     /**
      * @brief Evaluates the function at a given point.
+     *
+     * @param p Evaluation point.
+     * @return Value of the function at @p p.
      */
     double operator()(const Point<DIM>& p) const {
-        return mathFormula(p);
+        return mMathFormula(p);
     }
 
+    /**
+     * @brief Evaluates the function at a given point, same as operator().
+     */
     double evaluate(const Point<DIM>& p) const { return (*this)(p); }
 
 private:
-    std::string expression;
-    FuncType    mathFormula;
+
+    /// Formula as given by the user, kept for display.
+    std::string mExpression;
+
+    /// Parsed formula.
+    std::function<double(const Point<DIM>&)> mMathFormula;
 };
 
 #endif // FUNCTION_HH
