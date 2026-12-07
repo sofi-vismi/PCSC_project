@@ -7,7 +7,7 @@
 #include <type_traits>
 #include <utility>
 
-#include "expression_parser.hh"
+#include "expressionParser.hpp"
 
 /**
  * @brief Represents a mathematical function in DIM dimensions.
@@ -27,7 +27,7 @@ public:                     // assumption: Point is templated on DIM
      */
     static FuncType parseFromString(const std::string& expression) {
         mp::ExpressionParser<DIM> parser;
-        auto f = parser.template parse<mp::Function>(expression);
+        auto f = parser.template parse<mp::FunctionKind>(expression);
 
         static_assert(std::is_same_v<decltype(f), FuncType>,
                       "Parser must return std::function<double(const Point&)>");

@@ -2,13 +2,13 @@
 #ifndef __DOMAIN__HH__
 #define __DOMAIN__HH__
 
-#include <vector>
 #include <cstddef>
+#include <functionnal>
 #include <string>
+#include <vector>
 
 #include "element.hpp"
-
-using namespace mp;
+#include "expressionParser.hpp"
 
 /**
  * @brief Represents a computational domain in a DIM-dimensional space.
@@ -55,8 +55,7 @@ public:
      * @return True if the point belongs to the domain, false otherwise.
      */
     bool isInside(const Point<DIM>& point) const {
-        // TODO: Implement point-in-domain test.
-        return false;
+        retrun mIsInside && mIsInside(point);
     }
 
     /**
@@ -66,7 +65,7 @@ public:
      */
     void parseFromString(const std::string& domainExpression){
         mp::ExpressionParser<DIM> parser;
-        constraints = parser.parse<mp::Inequalities>(domainExpression)
+        mIsInside = parser.template Parse<mp::InequalitiesKind>(domainExpression);
         /*currently when the parser parses inequalities, it returns a boolean function 
         telling if the point lies inside the domain.
         */       
@@ -81,7 +80,7 @@ protected:
 
     /// Collection of elements defining the domain.
     std::vector<Element<DIM>> mDomain;
-    std::function<bool(const Point<DIM>&) constraints; /*same comment than under parseFromString*/
+    std::function<bool(const Point<DIM>&) mIsInside; /*same comment than under parseFromString*/
 
 };
 
