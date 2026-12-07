@@ -53,7 +53,8 @@ int main(int argc, char** argv) {
 
     // 5. Perform integration and write output.
     const double result = solver.solve();
-    std::cout << "Integral = " << result << std::endl;
-
+    auto output_writer = createOutputWriter(config);
+    output_writer->giveResult(config, result);
+    
     return 0;
 }
