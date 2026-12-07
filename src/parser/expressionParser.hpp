@@ -22,6 +22,7 @@
 #include <string>
 #include <vector>
 
+#include "constraint.hpp"
 #include "expression.hpp"
 #include "splitting.hpp"
 
@@ -49,25 +50,6 @@ template <std::size_t Dim> struct ResultOf<FunctionKind, Dim> {
 /** @brief Parsed inequalities are a `std::function` returning a `bool`. */
 template <std::size_t Dim> struct ResultOf<InequalitiesKind, Dim> {
     using type = std::function<bool(const Point<Dim>&)>;
-};
-
-/**
- * @brief One elementary inequality `leftHandSide comparator rightHandSide`.
- * @tparam Dim Number of variables.
- */
-template <std::size_t Dim>
-struct Constraint {
-    Expression<Dim> leftHandSide, rightHandSide;    ///< Both sides of the inequality.
-    Comparator comparator;                          ///< Operator between the two sides.
-
-    /**
-     * @brief Checks the inequality at a point.
-     * @param p Point where both sides are evaluated.
-     * @return true if the inequality holds at @p p.
-     */
-    bool operator()(const Point<Dim>& p) const { 
-        return EvaluateComparison(comparator, leftHandSide(p), rightHandSide(p)); 
-    }
 };
 
 /**
