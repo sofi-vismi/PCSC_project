@@ -7,7 +7,7 @@
 #include <type_traits>
 #include <utility>
 
-#include <ExpressionParser.hh>
+#include "expression_parser.hh"
 
 /**
  * @brief Represents a mathematical function in DIM dimensions.
