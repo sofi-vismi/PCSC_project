@@ -1,0 +1,224 @@
+/**
+ * @file expression.hpp
+ * @brief One compiled arithmetic expression in x (,y (,z)), callable on a Point.
+ *
+ * Wraps tinyexpr, which must be compiled with `-DTE_POW_FROM_RIGHT -DTE_NAT_LOG`.
+ * Each copy owns its own compiled expression and coordinates, so different
+ * copies can be evaluated from different threads at the same time.
+ * A single object must still not be evaluated from several threads at once.
+ */
+#ifndef EXPRESSION_HH
+#define EXPRESSION_HH
+
+#include <array>
+#include <cctype>
+#include <cmath>
+#include <cstddef>
+#include <memory>
+#include <string>
+#include <utility>
+#include <vector>
+
+#include "parseError.hpp"
+#include "point.hpp"
+#include "tinyexpr.h"
+
+/** @brief Namespace of the expression-parsing library. */
+namespace mp {
+
+/** @brief Implementation details, not meant to be used directly. */
+namespace detail {
+    // Functions added to tinyexpr's built-ins. Add yours here.
+    /*
+    inline double ComputeSign(double a) { 
+        return std::isnan(a) ? a : double((a > 0) - (a < 0));
+    };
+
+    inline const std::vector<te_variable>& GetExtraFunctions() {
+        static const std::vector<te_variable> f = {
+            {"sign", reinterpret_cast<const void*>(&ComputeSign), TE_FUNCTION1 | TE_FLAG_PURE, nullptr},
+        };
+        return f;
+    }
+    */
+
+    /**
+     * @brief Rejects what tinyexpr would accept but this library does not want.
+     *
+     * Forbidden: comparison characters (`<`, `>`, `=`, `!`) and function names
+     * written without parentheses (`"sin x"`). The constant `pi` and
+     * single-letter variables are allowed.
+     *
+     * @param s Expression text to check.
+     * @throws ParseError If the text contains a comparison character or an
+     *         identifier that is not followed by an opening parenthesis.
+     */
+    inline void Validate(const std::string& s) {
+
+        if (s.find_first_of("<>=!") != std::string::npos) {
+            throw ParseError("comparison operators are not allowed here: '" + s + "'");
+        }; 
+
+        const std::size_t n = s.size();
+
+        for (std::size_t i = 0; i < n;) {
+
+            const auto belongs_to_word = [&](std::size_t k) {
+                const unsigned char c = static_cast<unsigned char>(s[k]);
+                return std::isalnum(c) || c == '_' || c == '.';
+            };
+
+            if (!belongs_to_word(i)) { 
+                ++i; 
+                continue; 
+            };
+
+            std::size_t j = i;
+            while (j < n && belongs_to_word(j)) {
+                ++j;           
+            };
+
+            const std::string word = s.substr(i, j - i);
+
+            if (std::isalpha(static_cast<unsigned char>(word[0])) && word.size() > 1 && word != "pi") {
+                std::size_t k = j;
+                while (k < n && std::isspace(static_cast<unsigned char>(s[k]))) {
+                    ++k;
+                };
+
+                if (k >= n || s[k] != '(')
+                    throw ParseError("unknown identifier '" + word + "' (functions need parentheses)");
+            }
+            i = j;
+        }
+    }
+} 
+
+/**
+ * @brief A compiled arithmetic expression in the variables x, y and z.
+ *
+ * Only the first Dim variables (x, then y, then z) are available. The
+ * expression is checked and compiled at construction, then evaluated at a
+ * Point with operator().
+ *
+ * @tparam Dim Number of variables (1 to 3).
+ */
+template <std::size_t Dim>
+class Expression {
+
+    private:
+
+        /**
+         * @brief Variable values and compiled tinyexpr expression.
+         *
+         * Heap-allocated: tinyexpr binds the addresses of coords at compile
+         * time, so this object must never move in memory. Not copyable.
+         */
+        struct Impl {
+            std::array<double, Dim> coords{};   ///< Current value of x, y, z, read by tinyexpr.
+            te_expr* pExpr = nullptr;           ///< Compiled expression, owned by this object.
+            Impl() = default;
+            Impl(const Impl&) = delete;
+            Impl& operator=(const Impl&) = delete;
+            ~Impl() { 
+                te_free(pExpr); 
+            }
+        };
+
+        /**
+         * @brief Validates and compiles an expression text.
+         * @param text Expression to compile.
+         * @return A new Impl holding the compiled expression.
+         * @throws ParseError If the text is rejected by detail::Validate() or
+         *         has a syntax error (the message gives the position).
+         */
+        static std::unique_ptr<Impl> Compile(const std::string& text) {
+
+            detail::Validate(text);
+
+            std::unique_ptr<Impl> p_impl(new Impl());
+
+            static const char* const coordinate_names[] = {"x", "y", "z"};
+            std::vector<te_variable> variables;
+
+            for (std::size_t i = 0; i < Dim; ++i) {
+                variables.push_back({coordinate_names[i], &p_impl->coords[i], TE_VARIABLE, nullptr});
+            };
+
+            /*
+            for (const auto& f : detail::GetExtraFunctions()) {
+                variables.push_back(f);
+            };
+            */
+
+            int error_position = 0;
+
+            p_impl->pExpr = te_compile(text.c_str(), variables.data(), static_cast<int>(variables.size()), &error_position);
+
+            if (!p_impl->pExpr) {
+                throw ParseError("syntax error in '" + text + "' near position " + std::to_string(error_position));
+            };
+
+            return p_impl;
+        }
+
+    public:
+
+        /**
+         * @brief Compiles an expression.
+         * @param text Arithmetic expression, for example `"x^2+4*x*y"`.
+         * @throws ParseError If the text is invalid (see Compile()).
+         */
+        Expression(const std::string& text) : mText(text), mpImpl(Compile(text)) {}
+
+        /**
+         * @brief Copy constructor: recompiles the stored text.
+         *
+         * The copy has its own coordinates, so it can be used in another
+         * thread independently of the original.
+         * @param other Expression to copy.
+         */
+        Expression(const Expression& other) : mText(other.mText), mpImpl(Compile(other.mText)) {}
+
+        /**
+         * @brief Copy assignment: recompiles the text of @p other.
+         * @param other Expression to copy.
+         * @return This object.
+         */
+        Expression& operator=(const Expression& other) {
+            if (this != &other) {
+                std::unique_ptr<Impl> p_new_impl = Compile(other.mText);
+                mpImpl = std::move(p_new_impl);
+                mText = other.mText;
+            };
+            return *this;
+        }
+
+        /** @brief Move constructor (cheap: the compiled data stays where it is). */
+        Expression(Expression&&) noexcept = default;
+
+        /** @brief Move assignment (cheap). */
+        Expression& operator=(Expression&&) noexcept = default;
+
+        /**
+         * @brief Evaluates the expression at a point.
+         * @param p Point whose coordinates replace x, y, z.
+         * @return The value of the expression at @p p.
+         */
+        double operator()(const Point<Dim>& p) const {
+
+            for (std::size_t i = 0; i < Dim; ++i) {
+                mpImpl->coords[i] = p[i];
+            };
+
+            return te_eval(mpImpl->pExpr);
+        }
+
+    private:
+
+        std::string mText;              ///< Source text, kept to recompile on copy.
+        std::unique_ptr<Impl> mpImpl;   ///< Compiled expression and its variables.
+    };
+
+} // namespace mp
+#endif
