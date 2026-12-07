@@ -8,12 +8,7 @@
 #include <string>
 #include "function.hpp"
 #include "domain.hpp"
-
-/** @brief Destination of the written result. */
-enum class OutputFormat {
-    CLI,    ///< Print on the standard output.
-    File    ///< Write into a file.
-};
+#include "config.hpp"
 
 /**
  * @brief Writes a computed result, either on the command line or in a file.

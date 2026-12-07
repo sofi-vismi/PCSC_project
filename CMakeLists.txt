@@ -11,7 +11,7 @@ FetchContent_MakeAvailable(argparse)
 
 add_subdirectory(src)
 add_executable(integrate main.cpp)
-target_link_libraries(integrate PRIVATE integration argparse)
+target_link_libraries(integrate PRIVATE integration)
 target_compile_options(integrate PRIVATE -Wall -Wextra -Wpedantic)
 
 include(CTest)
