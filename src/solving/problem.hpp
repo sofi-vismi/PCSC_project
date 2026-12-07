@@ -1,6 +1,6 @@
 
-#ifndef __PROBLEM__HH__
-#define __PROBLEM__HH__
+#ifndef PROBLEM_HPP
+#define PROBLEM_HPP
 
 #include <vector>
 #include <array>
@@ -26,10 +26,12 @@ class Problem {
 public:
 
     /**
-     * @brief Constructs a problem from a domain and quadrature rules.
+     * @brief Constructs a problem and assembles its evaluation points.
      *
-     * @param domain Initial computational domain.
-     * @param axes One-dimensional quadrature rules.
+     * @param geom Subdivided geometry whose elements are integrated.
+     * @param quadM Multidimensional quadrature rule on [-1, 1]^DIM.
+     * @param mapping Change of variables applied to every evaluation point.
+     * @throws std::runtime_error If no evaluation point is found.
      */
     Problem(
         const Geometry<DIM>& geom,
@@ -155,4 +157,4 @@ private:
     std::vector<EvalPoint<DIM>> mEvalPoints;
 };
 
-#endif // __PROBLEM__HH__
+#endif // PROBLEM_HPP
