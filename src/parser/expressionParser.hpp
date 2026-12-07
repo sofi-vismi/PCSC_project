@@ -38,25 +38,25 @@ struct InequalitiesKind {};
 /**
  * @brief Maps a parsing tag to the type returned by ExpressionParser::Parse().
  * @tparam Kind Parsing tag (FunctionKind or InequalitiesKind).
- * @tparam Dim Number of variables.
+ * @tparam DIM Number of variables.
  */
-template <class Kind, std::size_t Dim> struct ResultOf;
+template <class Kind, std::size_t DIM> struct ResultOf;
 
 /** @brief A parsed function is a `std::function` returning a `double`. */
-template <std::size_t Dim> struct ResultOf<FunctionKind, Dim> {
-    using type = std::function<double(const Point<Dim>&)>;
+template <std::size_t DIM> struct ResultOf<FunctionKind, DIM> {
+    using type = std::function<double(const Point<DIM>&)>;
 };
 
 /** @brief Parsed inequalities are a `std::function` returning a `bool`. */
-template <std::size_t Dim> struct ResultOf<InequalitiesKind, Dim> {
-    using type = std::function<bool(const Point<Dim>&)>;
+template <std::size_t DIM> struct ResultOf<InequalitiesKind, DIM> {
+    using type = std::function<bool(const Point<DIM>&)>;
 };
 
 /**
  * @brief Facade that parses text into functions or inequality systems.
- * @tparam Dim Number of variables (1 to 3).
+ * @tparam DIM Number of variables (1 to 3).
  */
-template <std::size_t Dim>
+template <std::size_t DIM>
 class ExpressionParser {
 
     public:
@@ -70,7 +70,7 @@ class ExpressionParser {
          * @throws ParseError If the text is invalid for the requested kind.
          */
         template <class Kind>
-        typename ResultOf<Kind, Dim>::type Parse(const std::string& s) const {
+        typename ResultOf<Kind, DIM>::type Parse(const std::string& s) const {
             return Build(Kind{}, s);
         };
 
@@ -83,11 +83,11 @@ class ExpressionParser {
          * @throws ParseError If @p s contains a top-level comma, has
          *         unbalanced parentheses or is invalid.
          */
-        typename ResultOf<FunctionKind, Dim>::type Build(FunctionKind, const std::string& s) const {
+        typename ResultOf<FunctionKind, DIM>::type Build(FunctionKind, const std::string& s) const {
             if (SplitTopLevelCommas(s).size() != 1) {  
                 throw ParseError("',' is not allowed in a function: '" + s + "'");
             };
-            return Expression<Dim>(s);
+            return Expression<DIM>(s);
         };
 
         /**
@@ -101,26 +101,26 @@ class ExpressionParser {
          * @throws ParseError If a piece has no comparison operator, if the
          *         parentheses are unbalanced or if a side is invalid.
          */
-        typename ResultOf<InequalitiesKind, Dim>::type Build(InequalitiesKind, const std::string& s) const {
+        typename ResultOf<InequalitiesKind, DIM>::type Build(InequalitiesKind, const std::string& s) const {
             
-            std::vector<Constraint<Dim>> constraints;
+            std::vector<Constraint<DIM>> constraints;
             
             for (const auto& piece : SplitTopLevelCommas(s)) {
                 const Chain chain = SplitComparisons(piece);
                 for (std::size_t i = 0; i < chain.comparators.size(); ++i) {  // "a<b<c" -> a<b and b<c
                     constraints.push_back({
-                        Expression<Dim>(chain.operands[i]),
-                        Expression<Dim>(chain.operands[i + 1]), 
+                        Expression<DIM>(chain.operands[i]),
+                        Expression<DIM>(chain.operands[i + 1]), 
                         chain.comparators[i]
                     });
                 };
             };
 
-            return [constraints](const Point<Dim>& p) {
+            return [constraints](const Point<DIM>& p) {
                 return std::all_of(
                     constraints.begin(), 
                     constraints.end(),
-                    [&p](const Constraint<Dim>& c) { 
+                    [&p](const Constraint<DIM>& c) { 
                         return c(p); 
                     }
                 );

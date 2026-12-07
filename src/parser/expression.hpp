@@ -97,13 +97,13 @@ namespace detail {
 /**
  * @brief A compiled arithmetic expression in the variables x, y and z.
  *
- * Only the first Dim variables (x, then y, then z) are available. The
+ * Only the first DIM variables (x, then y, then z) are available. The
  * expression is checked and compiled at construction, then evaluated at a
  * Point with operator().
  *
- * @tparam Dim Number of variables (1 to 3).
+ * @tparam DIM Number of variables (1 to 3).
  */
-template <std::size_t Dim>
+template <std::size_t DIM>
 class Expression {
 
     private:
@@ -115,7 +115,7 @@ class Expression {
          * time, so this object must never move in memory. Not copyable.
          */
         struct Impl {
-            std::array<double, Dim> coords{};   ///< Current value of x, y, z, read by tinyexpr.
+            std::array<double, DIM> coords{};   ///< Current value of x, y, z, read by tinyexpr.
             te_expr* pExpr = nullptr;           ///< Compiled expression, owned by this object.
             Impl() = default;
             Impl(const Impl&) = delete;
@@ -141,7 +141,7 @@ class Expression {
             static const char* const coordinate_names[] = {"x", "y", "z"};
             std::vector<te_variable> variables;
 
-            for (std::size_t i = 0; i < Dim; ++i) {
+            for (std::size_t i = 0; i < DIM; ++i) {
                 variables.push_back({coordinate_names[i], &p_impl->coords[i], TE_VARIABLE, nullptr});
             };
 
@@ -205,9 +205,9 @@ class Expression {
          * @param p Point whose coordinates replace x, y, z.
          * @return The value of the expression at @p p.
          */
-        double operator()(const Point<Dim>& p) const {
+        double operator()(const Point<DIM>& p) const {
 
-            for (std::size_t i = 0; i < Dim; ++i) {
+            for (std::size_t i = 0; i < DIM; ++i) {
                 mpImpl->coords[i] = p[i];
             };
 

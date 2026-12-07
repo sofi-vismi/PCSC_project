@@ -15,11 +15,11 @@ namespace mp {
 
 /**
  * @brief One elementary inequality `leftHandSide comparator rightHandSide`.
- * @tparam Dim Number of variables.
+ * @tparam DIM Number of variables.
  */
-template <std::size_t Dim>
+template <std::size_t DIM>
 struct Constraint {
-    Expression<Dim> leftHandSide, rightHandSide;    ///< Both sides of the inequality.
+    Expression<DIM> leftHandSide, rightHandSide;    ///< Both sides of the inequality.
     Comparator comparator;                          ///< Operator between the two sides.
 
     /**
@@ -27,7 +27,7 @@ struct Constraint {
      * @param p Point where both sides are evaluated.
      * @return true if the inequality holds at @p p.
      */
-    bool operator()(const Point<Dim>& p) const { 
+    bool operator()(const Point<DIM>& p) const { 
         return EvaluateComparison(comparator, leftHandSide(p), rightHandSide(p)); 
     }
 };
