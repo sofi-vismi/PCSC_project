@@ -29,7 +29,7 @@ int main(int argc, char** argv) {
 
     // 2. Create and parse mathematical objects.
     Function<DIM> function;
-    Domain<DIM> domain;
+    Domain<DIM> domain(config.domain, config.box);
     Mapping<DIM> mapping;
 
     function.parseFromString(config.function);

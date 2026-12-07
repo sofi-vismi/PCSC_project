@@ -1,23 +1,26 @@
-
 #ifndef __DOMAIN__HH__
 #define __DOMAIN__HH__
 
 #include <cstddef>
-#include <functionnal>
+#include <functional>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
 #include "element.hpp"
 #include "expressionParser.hpp"
+#include "point.hpp"
 
 /**
- * @brief Represents a computational domain in a DIM-dimensional space.
+ * @brief Integration domain in a DIM-dimensional space.
  *
- * A domain is defined as a collection of geometric elements.
- *
- * The class provides access to the elements and basic information
- * about the domain. It can also be extended with methods to determine
- * whether a point belongs to the domain.
+ * The domain is described by two things:
+ * - a system of inequalities, e.g. `x^2 + y^2 <= 1`, which tells whether a
+ *   point belongs to the domain;
+ * - a list of starting elements that together cover the whole domain.
+ *   Geometry starts its recursive subdivision from each of them.
+ *   Today the list holds one element, the bounding box; a domain made of
+ *   several elements only needs more elements in this list.
  *
  * @tparam DIM Dimension of the space.
  */
@@ -26,12 +29,21 @@ class Domain {
 public:
 
     /**
-     * @brief Default constructor.
+     * @brief Builds the domain from its inequalities and its bounding box.
+     *
+     * @param domainExpression Inequalities, e.g. `0 <= x <= 1, 0 <= y <= x`.
+     * @param box Bounding box `xmin xmax ymin ymax ...` (2*DIM numbers).
+     *
+     * @throws mp::ParseError If the inequalities are invalid.
+     * @throws std::invalid_argument If the box does not have 2*DIM numbers
+     *         or if a minimum is not smaller than its maximum.
      */
-    Domain() = default;
+    Domain(const std::string& domainExpression, const std::vector<double>& box)
+        : mIsInside(mp::ExpressionParser<DIM>().template Parse<mp::InequalitiesKind>(domainExpression)),
+          mDomain{buildBox(box)} {}
 
     /**
-     * @brief Returns the number of elements in the domain.
+     * @brief Returns the number of starting elements.
      *
      * @return Number of elements.
      */
@@ -40,7 +52,7 @@ public:
     }
 
     /**
-     * @brief Returns the collection of elements defining the domain.
+     * @brief Returns the starting elements, which cover the whole domain.
      *
      * @return Constant reference to the vector of elements.
      */
@@ -52,36 +64,52 @@ public:
      * @brief Checks whether a point belongs to the domain.
      *
      * @param point Point to be checked.
-     * @return True if the point belongs to the domain, false otherwise.
+     * @return True if every inequality holds at the point.
      */
     bool isInside(const Point<DIM>& point) const {
-        retrun mIsInside && mIsInside(point);
+        return mIsInside(point);
     }
 
+private:
+
     /**
-     * @brief Parses the domain definition from a string.
+     * @brief Builds the 2^DIM vertices of the bounding box.
      *
-     * @param domainExpression String describing the computational domain.
+     * Bit i of the vertex index chooses the minimum (0) or the maximum (1)
+     * along axis i.
+     *
+     * @param box Bounding box `xmin xmax ymin ymax ...`.
+     * @return The box as an Element.
      */
-    void parseFromString(const std::string& domainExpression){
-        mp::ExpressionParser<DIM> parser;
-        mIsInside = parser.template Parse<mp::InequalitiesKind>(domainExpression);
-        /*currently when the parser parses inequalities, it returns a boolean function 
-        telling if the point lies inside the domain.
-        */       
-    };
+    static Element<DIM> buildBox(const std::vector<double>& box) {
 
-    /**
-     * @brief Default destructor.
-     */
-    ~Domain() = default;
+        if (box.size() != 2 * DIM) {
+            throw std::invalid_argument("The bounding box needs " + std::to_string(2 * DIM) + " numbers.");
+        }
 
-protected:
+        for (std::size_t i = 0; i < DIM; ++i) {
+            if (!(box[2 * i] < box[2 * i + 1])) {
+                throw std::invalid_argument("Each minimum of the bounding box must be smaller than its maximum.");
+            }
+        }
 
-    /// Collection of elements defining the domain.
+        const std::size_t num_vertices = std::size_t{1} << DIM;
+        std::vector<Point<DIM>> vertices(num_vertices);
+
+        for (std::size_t k = 0; k < num_vertices; ++k) {
+            for (std::size_t i = 0; i < DIM; ++i) {
+                vertices[k][i] = box[2 * i + ((k >> i) & 1)];
+            }
+        }
+
+        return Element<DIM>(vertices);
+    }
+
+    /// True where every inequality of the domain holds.
+    std::function<bool(const Point<DIM>&)> mIsInside;
+
+    /// Starting elements covering the whole domain (today: the bounding box only).
     std::vector<Element<DIM>> mDomain;
-    std::function<bool(const Point<DIM>&) mIsInside; /*same comment than under parseFromString*/
-
 };
 
 #endif // __DOMAIN__HH__
