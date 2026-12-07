@@ -1,0 +1,298 @@
+/**
+ * @file configReader.hpp
+ * @brief Builds a Config from the command line and an optional config file.
+ *
+ * Config file format: one `key = value` per line, `#` starts a comment.
+ * @code
+ * # Integral of x^2 + y over the unit square
+ * function  = x^2 + y
+ * domain    = 0 <= x <= 1, 0 <= y <= 1
+ * method    = Cavalieri        # Midpoint | Trapezoid | Cavalieri
+ * @endcode
+ *
+ * A key may be given either in the file or on the command line, not both.
+ */
+#ifndef CONFIG_READER_HPP
+#define CONFIG_READER_HPP
+
+#include <argparse/argparse.hpp>
+
+#include <algorithm>
+#include <array>
+#include <cctype>
+#include <cstddef>
+#include <fstream>
+#include <istream>
+#include <map>
+#include <sstream>
+#include <stdexcept>
+#include <string>
+#include <utility>
+
+#include "config.hpp"
+
+#ifndef INTEGRATE_VERSION
+#define INTEGRATE_VERSION "unknown"
+#endif
+
+/**
+ * @brief Error raised for any invalid argument, config file or value.
+ *
+ * Carries a human-readable message, available through what().
+ */
+class ConfigError : public std::runtime_error {
+    public:
+        using std::runtime_error::runtime_error;
+};
+
+/**
+ * @brief Reads the parameters of a run from the command line and a config file.
+ *
+ * Values are first collected as raw `key -> value` strings, from the file
+ * (readFile) and from the command line, then merged (mergeValues) and
+ * converted into a Config (toConfig).
+ */
+class ConfigReader {
+public:
+
+    /// Raw values, by config file key.
+    using Values = std::map<std::string, std::string>;
+
+    /**
+     * @brief Reads the command line and, with `-c`, the config file.
+     *
+     * `-h/--help` and `-v/--version` print and exit the program.
+     *
+     * @param argc Argument count, as given to main.
+     * @param argv Arguments, as given to main.
+     * @param dim Dimension of the problem, used to check the box size.
+     * @return The checked configuration.
+     * @throw ConfigError If an argument, the file or a value is invalid;
+     *        the message ends with the usage text.
+     */
+    static Config read(int argc, char** argv, std::size_t dim) {
+
+        argparse::ArgumentParser program("integrate", INTEGRATE_VERSION);
+        addArguments(program);
+
+        try {
+            program.parse_args(argc, argv);
+
+            Values file_values;
+            const auto path = program.present<std::string>("--config");
+            if (path) {
+                file_values = readFile(*path);
+            }
+
+            Values cli_values;
+            for (const auto& [option, key] : kOptions) {
+                if (auto value = program.present<std::string>(option)) {
+                    cli_values[key] = *value;
+                }
+            }
+
+            Config config = toConfig(mergeValues(file_values, cli_values), dim);
+            config.input = path ? InputFormat::File : InputFormat::CLI;
+            return config;
+        }
+        catch (const std::exception& err) {
+            std::ostringstream message;
+            message << err.what() << "\n\n" << program;
+            throw ConfigError(message.str());
+        }
+    }
+
+    /**
+     * @brief Opens and reads a config file.
+     * @param path Path of the file.
+     * @throw ConfigError If the file cannot be opened or is invalid.
+     */
+    static Values readFile(const std::string& path) {
+        std::ifstream file(path);
+        if (!file.is_open()) {
+            throw ConfigError("Unable to open config file: " + path);
+        }
+        return readFile(file);
+    }
+
+    /**
+     * @brief Reads `key = value` lines; `#` starts a comment.
+     * @param in Stream to read.
+     * @throw ConfigError On a line without `=`, an unknown or a repeated key.
+     */
+    static Values readFile(std::istream& in) {
+        Values values;
+        std::string line;
+
+        for (std::size_t number = 1; std::getline(in, line); ++number) {
+            line = trim(line.substr(0, line.find('#')));
+            if (line.empty()) {
+                continue;
+            }
+
+            const std::string where = "Config file, line " + std::to_string(number) + ": ";
+            const std::size_t equal_pos = line.find('=');
+            if (equal_pos == std::string::npos) {
+                throw ConfigError(where + "missing '='.");
+            }
+
+            const std::string key = trim(line.substr(0, equal_pos));
+            if (!isKnownKey(key)) {
+                throw ConfigError(where + "unknown key '" + key + "'.");
+            }
+            if (!values.emplace(key, trim(line.substr(equal_pos + 1))).second) {
+                throw ConfigError(where + "key '" + key + "' is given twice.");
+            }
+        }
+        return values;
+    }
+
+    /**
+     * @brief Merges the file and command line values.
+     * @throw ConfigError If a key is given in both.
+     */
+    static Values mergeValues(const Values& fileValues, const Values& cliValues) {
+        Values merged = fileValues;
+        for (const auto& [key, value] : cliValues) {
+            if (!merged.emplace(key, value).second) {
+                throw ConfigError("'" + key + "' is given both in the config file and on the command line.");
+            }
+        }
+        return merged;
+    }
+
+    /**
+     * @brief Converts raw values into a Config, with defaults for missing keys.
+     * @param values Raw values, by key.
+     * @param dim Dimension of the problem: a box needs 2*dim numbers.
+     * @throw ConfigError If a required key is missing or a value is invalid.
+     */
+    static Config toConfig(const Values& values, std::size_t dim) {
+        Config config;
+
+        for (const char* key : {"function", "domain"}) {
+            if (!values.contains(key)) {
+                throw ConfigError(std::string("Missing required parameter '") + key + "'.");
+            }
+        }
+
+        for (const auto& [key, value] : values) {
+            if (key == "function")         config.function = value;
+            else if (key == "domain")      config.domain = value;
+            else if (key == "mapping")     config.mapping = value;
+            else if (key == "jacobian")    config.jacobian = value;
+            else if (key == "output_file") config.outputFile = value;
+            else if (key == "method")      config.method = parseMethod(value);
+            else if (key == "output")      config.output = parseOutputFormat(value);
+            else if (key == "depth")       config.depth = parseDepth(value);
+            else if (key == "box")         config.box = parseBox(value, dim);
+        }
+
+        if (config.output == OutputFormat::File && config.outputFile.empty()) {
+            throw ConfigError("'output = File' needs 'output_file'.");
+        }
+        return config;
+    }
+
+    /** @brief Parses a method name, case ignored. @throw ConfigError If unknown. */
+    static Method parseMethod(const std::string& text) {
+        const std::string name = toLower(text);
+        if (name == "midpoint")  return Method::Midpoint;
+        if (name == "trapezoid") return Method::Trapezoid;
+        if (name == "cavalieri") return Method::Cavalieri;
+        throw ConfigError("Unknown method '" + text + "' (Midpoint | Trapezoid | Cavalieri).");
+    }
+
+    /** @brief Parses an output format, case ignored. @throw ConfigError If unknown. */
+    static OutputFormat parseOutputFormat(const std::string& text) {
+        const std::string name = toLower(text);
+        if (name == "cli")  return OutputFormat::CLI;
+        if (name == "file") return OutputFormat::File;
+        throw ConfigError("Unknown output '" + text + "' (CLI | File).");
+    }
+
+private:
+
+    /// Command line option and config file key of each parameter.
+    static constexpr std::array<std::pair<const char*, const char*>, 9> kOptions{{
+        {"--function", "function"},
+        {"--domain", "domain"},
+        {"--box", "box"},
+        {"--mapping", "mapping"},
+        {"--jacobian", "jacobian"},
+        {"--method", "method"},
+        {"--depth", "depth"},
+        {"--output", "output"},
+        {"--output-file", "output_file"},
+    }};
+
+    /** @brief Declares all the command line options. */
+    static void addArguments(argparse::ArgumentParser& program) {
+        program.add_argument("-c", "--config")
+            .help("Config file with one 'key = value' per line.");
+        program.add_argument("-f", "--function")
+            .help("Input function as a formula, e.g. x^2+2x.");
+        program.add_argument("-d", "--domain")
+            .help("Input domain in the form of intervals or inequalities.");
+        program.add_argument("-b", "--box")
+            .help("Bounding box 'xmin xmax ymin ymax', e.g. \"0 1 0 1\".");
+        program.add_argument("-t", "--mapping")
+            .help("Input the mapping components, separated by commas, e.g. x, y. Default: x, y.");
+        program.add_argument("-j", "--jacobian")
+            .help("Input the determinant of the Jacobian of the mapping, e.g. 1 or 6*x*y. Default: 1.");
+        program.add_argument("-m", "--method")
+            .help("Numerical integration method: Midpoint | Trapezoid | Cavalieri. Default: Midpoint.");
+        program.add_argument("--depth")
+            .help("Maximum refinement depth. Default: 5.");
+        program.add_argument("-o", "--output")
+            .help("Where to write the result: CLI | File. Default: CLI.");
+        program.add_argument("--output-file")
+            .help("Output file name, required with --output File.");
+    }
+
+    /** @brief True if `key` is a config file key. */
+    static bool isKnownKey(const std::string& key) {
+        return std::any_of(kOptions.begin(), kOptions.end(),
+                           [&](const auto& option) { return key == option.second; });
+    }
+
+    /** @brief Parses a non-negative integer. @throw ConfigError Otherwise. */
+    static std::size_t parseDepth(const std::string& text) {
+        if (text.empty() || !std::all_of(text.begin(), text.end(),
+                                         [](unsigned char c) { return std::isdigit(c); })) {
+            throw ConfigError("Invalid depth '" + text + "': expected a non-negative integer.");
+        }
+        return std::stoul(text);
+    }
+
+    /** @brief Parses `2*dim` numbers separated by spaces. @throw ConfigError Otherwise. */
+    static std::vector<double> parseBox(const std::string& text, std::size_t dim) {
+        std::istringstream stream(text);
+        std::vector<double> box;
+        for (double value; stream >> value;) {
+            box.push_back(value);
+        }
+        if (!stream.eof() || box.size() != 2 * dim) {
+            throw ConfigError("Invalid box '" + text + "': expected " + std::to_string(2 * dim) + " numbers.");
+        }
+        return box;
+    }
+
+    /** @brief Removes spaces, tabs and carriage returns at both ends. */
+    static std::string trim(const std::string& text) {
+        const std::size_t first = text.find_first_not_of(" \t\r");
+        if (first == std::string::npos) {
+            return "";
+        }
+        return text.substr(first, text.find_last_not_of(" \t\r") - first + 1);
+    }
+
+    /** @brief Returns `text` in lower case. */
+    static std::string toLower(std::string text) {
+        std::transform(text.begin(), text.end(), text.begin(),
+                       [](unsigned char c) { return std::tolower(c); });
+        return text;
+    }
+};
+
+#endif // CONFIG_READER_HPP
