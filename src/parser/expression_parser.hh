@@ -6,8 +6,8 @@
 #include <string>
 #include <vector>
 
-#include "Expression.hh"
-#include "Splitting.hh"
+#include "expression.hh"
+#include "splitting.hh"
 
 namespace mp {
 

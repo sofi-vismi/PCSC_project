@@ -6,7 +6,7 @@
 #include <string>
 #include <vector>
 
-#include "ParseError.hh"
+#include "parseError.hh"
 
 namespace mp {
 
@@ -59,7 +59,7 @@ inline Chain splitComparisons(const std::string& s) {
             chain.comparators.push_back(c == '<' ? (isStrictInequality ? Comparator::LessThan : Comparator::LessOrEqual) : (isStrictInequality ? Comparator::GreaterThan : Comparator::GreaterOrEqual));
             chain.operands.push_back(currentPart);
             currentPart.clear();
-            if !(isStrictInequality) ++i;
+            if (!isStrictInequality) ++i;
         } else {
             currentPart += c;
         }
@@ -68,16 +68,16 @@ inline Chain splitComparisons(const std::string& s) {
     chain.operands.push_back(currentPart);
 
     if (chain.comparators.empty()) {
-        throw ParseError("no comparison operator in '" + s + "'")
+        throw ParseError("no comparison operator in '" + s + "'");
     };
 
     return chain;
 
 }
 
-inline bool holds(Comparator operator, double a, double b) {   
+inline bool holds(Comparator comparator, double a, double b) {   
 
-    switch (operator) {
+    switch (comparator) {
         case Comparator::LessThan: return a < b;
         case Comparator::LessOrEqual: return a <= b;
         case Comparator::GreaterThan: return a > b;

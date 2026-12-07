@@ -13,8 +13,8 @@
 #include <string>
 #include <vector>
 
-#include "ParseError.hh"
-#include "Point.hh"
+#include "parseError.hh"
+#include "point.hh"
 #include "tinyexpr.h"
 
 namespace mp {
