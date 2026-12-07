@@ -1,6 +1,6 @@
 
-#ifndef __SOLVER__HH__
-#define __SOLVER__HH__
+#ifndef SOLVER_HPP
+#define SOLVER_HPP
 
 #include <array>
 #include <functional>
@@ -72,4 +72,4 @@ private:
 
 };
 
-#endif // __SOLVER__HH__
+#endif // SOLVER_HPP

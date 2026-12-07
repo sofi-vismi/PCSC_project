@@ -1,6 +1,6 @@
 
-#ifndef __QUAD__HH__
-#define __QUAD__HH__
+#ifndef QUAD_AXIS_HPP
+#define QUAD_AXIS_HPP
 
 #include <vector>
 
@@ -71,4 +71,4 @@ protected:
     std::vector<double> mWeights;
 };
 
-#endif // __QUAD__HH__
+#endif // QUAD_AXIS_HPP

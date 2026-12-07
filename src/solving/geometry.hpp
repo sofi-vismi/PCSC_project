@@ -1,6 +1,6 @@
 
-#ifndef __GEOMETRY__HH__
-#define __GEOMETRY__HH__
+#ifndef GEOMETRY_HPP
+#define GEOMETRY_HPP
 
 #include <vector>
 #include <cstddef>
@@ -146,4 +146,4 @@ private:
     std::vector<Element<DIM>> mGeom{};
 };
 
-#endif // __GEOMETRY__HH__
+#endif // GEOMETRY_HPP

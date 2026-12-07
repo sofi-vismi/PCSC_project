@@ -1,6 +1,6 @@
 
-#ifndef __MIDPOINT__HH__
-#define __MIDPOINT__HH__
+#ifndef MIDPOINT_HPP
+#define MIDPOINT_HPP
 
 #include <vector>
 #include "quadAxis.hpp"
@@ -50,4 +50,4 @@ protected:
     }
 };
 
-#endif // __MIDPOINT__HH__
+#endif // MIDPOINT_HPP

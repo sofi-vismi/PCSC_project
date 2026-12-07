@@ -1,6 +1,6 @@
 
-#ifndef __QUADMETHOD__HH__
-#define __QUADMETHOD__HH__
+#ifndef QUAD_METHOD_HPP
+#define QUAD_METHOD_HPP
 
 #include <vector>
 #include <array>
@@ -153,4 +153,4 @@ private:
     std::vector<EvalPoint<DIM>> mUnit;
 };
 
-#endif // __QUADMETHOD__HH__
+#endif // QUAD_METHOD_HPP

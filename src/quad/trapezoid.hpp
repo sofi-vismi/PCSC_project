@@ -1,6 +1,6 @@
 
-#ifndef __TRAPEZOID__HH__
-#define __TRAPEZOID__HH__
+#ifndef TRAPEZOID_HPP
+#define TRAPEZOID_HPP
 
 #include <vector>
 #include "quadAxis.hpp"
@@ -51,4 +51,4 @@ protected:
     }
 };
 
-#endif // __TRAPEZOID__HH__
+#endif // TRAPEZOID_HPP

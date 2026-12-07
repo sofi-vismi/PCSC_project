@@ -1,6 +1,6 @@
 
-#ifndef __CAVALIERI__HH__
-#define __CAVALIERI__HH__
+#ifndef CAVIALIERI_HPP
+#define CAVIALIERI_HPP
 
 #include <vector>
 #include "quadAxis.hpp"
@@ -55,4 +55,4 @@ protected:
     }
 };
 
-#endif // __CAVALIERI__HH__
+#endif // CAVIALIERI_HPP
