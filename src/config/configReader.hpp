@@ -55,6 +55,9 @@ class ConfigError : public std::runtime_error {
 class ConfigReader {
 public:
 
+    /// Largest accepted depth: the run time roughly doubles with each level.
+    static constexpr std::size_t kMaxDepth = 20;
+
     /// Raw values, by config file key.
     using Values = std::map<std::string, std::string>;
 
@@ -256,13 +259,17 @@ private:
                            [&](const auto& option) { return key == option.second; });
     }
 
-    /** @brief Parses a non-negative integer. @throw ConfigError Otherwise. */
+    /** @brief Parses an integer between 0 and kMaxDepth. @throw ConfigError Otherwise. */
     static std::size_t parseDepth(const std::string& text) {
-        if (text.empty() || !std::all_of(text.begin(), text.end(),
+        if (text.empty() || text.size() > 9 || !std::all_of(text.begin(), text.end(),
                                          [](unsigned char c) { return std::isdigit(c); })) {
             throw ConfigError("Invalid depth '" + text + "': expected a non-negative integer.");
         }
-        return std::stoul(text);
+        const std::size_t depth = std::stoul(text);
+        if (depth > kMaxDepth) {
+            throw ConfigError("Depth " + text + " is too large: the maximum is " + std::to_string(kMaxDepth) + ".");
+        }
+        return depth;
     }
 
     /** @brief Parses `2*dim` numbers separated by spaces. @throw ConfigError Otherwise. */
