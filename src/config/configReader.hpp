@@ -172,6 +172,7 @@ public:
      */
     static Config toConfig(const Values& values, std::size_t dim) {
         Config config;
+        config.cells.assign(dim, 1);
 
         for (const char* key : {"function", "domain"}) {
             if (!values.contains(key)) {
@@ -189,6 +190,7 @@ public:
             else if (key == "output")      config.output = parseOutputFormat(value);
             else if (key == "depth")       config.depth = parseDepth(value);
             else if (key == "box")         config.box = parseBox(value, dim);
+            else if (key == "cells")       config.cells = parseCells(value, dim);
         }
 
         if (config.output == OutputFormat::File && config.outputFile.empty()) {
@@ -217,10 +219,11 @@ public:
 private:
 
     /// Command line option and config file key of each parameter.
-    static constexpr std::array<std::pair<const char*, const char*>, 9> kOptions{{
+    static constexpr std::array<std::pair<const char*, const char*>, 10> kOptions{{
         {"--function", "function"},
         {"--domain", "domain"},
         {"--box", "box"},
+        {"--cells", "cells"},
         {"--mapping", "mapping"},
         {"--jacobian", "jacobian"},
         {"--method", "method"},
@@ -239,6 +242,8 @@ private:
             .help("Input domain in the form of intervals or inequalities.");
         program.add_argument("-b", "--box")
             .help("Bounding box 'xmin xmax ymin ymax', e.g. \"0 1 0 1\".");
+        program.add_argument("--cells")
+            .help("Grid cells per direction: one number for all, or one per direction, e.g. \"4 8\". Default: 1.");
         program.add_argument("-t", "--mapping")
             .help("Input the mapping components, separated by commas, e.g. x, y. Default: x, y.");
         program.add_argument("-j", "--jacobian")
@@ -283,6 +288,31 @@ private:
             throw ConfigError("Invalid box '" + text + "': expected " + std::to_string(2 * dim) + " numbers.");
         }
         return box;
+    }
+
+    /**
+     * @brief Parses the grid cells: one positive integer for all directions, or `dim` of them.
+     * @throw ConfigError If a value is not a positive integer or the count is wrong.
+     */
+    static std::vector<std::size_t> parseCells(const std::string& text, std::size_t dim) {
+        std::istringstream stream(text);
+        std::vector<std::size_t> cells;
+        for (std::string word; stream >> word;) {
+            if (word.size() > 6 || !std::all_of(word.begin(), word.end(),
+                                     [](unsigned char c) { return std::isdigit(c); })
+                || std::stoul(word) == 0) {
+                throw ConfigError("Invalid cells '" + text + "': expected positive integers.");
+            }
+            cells.push_back(std::stoul(word));
+        }
+        if (cells.size() == 1) {
+            const std::size_t n = cells[0];
+            cells.assign(dim, n);
+        }
+        if (cells.size() != dim) {
+            throw ConfigError("Invalid cells '" + text + "': expected 1 or " + std::to_string(dim) + " numbers.");
+        }
+        return cells;
     }
 
     /** @brief Removes spaces, tabs and carriage returns at both ends. */

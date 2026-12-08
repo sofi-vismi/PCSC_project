@@ -39,6 +39,7 @@ struct Config {
     std::string function;                   ///< Integrand, e.g. `x^2 + y`.
     std::string domain;                     ///< Domain as inequalities, e.g. `0 <= x <= 1, 0 <= y <= 1`.
     std::vector<double> box;                ///< Bounding box `xmin xmax ymin ymax ...`; empty if not given.
+    std::vector<std::size_t> cells;         ///< Grid cells per direction (dim values); 1 per direction if not given.
     std::string mapping = "x, y";           ///< Mapping components, separated by commas.
     std::string jacobian = "1";             ///< Determinant of the Jacobian of the mapping.
     Method method = Method::Midpoint;       ///< Quadrature rule.
