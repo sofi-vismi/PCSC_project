@@ -41,8 +41,7 @@ int main(int argc, char** argv) {
     auto axes = makeAxisReferences(axis_objects, std::make_index_sequence<DIM>{});
 
     // 4. Create Geometry, QuadMethod, Problem and Solver.
-    Geometry<DIM> geometry(domain);
-    geometry.setRecursiveDepth(config.depth);
+    Geometry<DIM> geometry(domain, config.depth);
     QuadMethod quad_method(axes);
     Problem<DIM> problem(geometry, quad_method, mapping);
     Solver<DIM> solver(function, problem);

@@ -5,8 +5,10 @@
 #include <vector>
 #include <cstddef>
 #include <stdexcept>
+#include <string>
 #include <cassert>
 
+#include "config.hpp"
 #include "domain.hpp"
 #include "element.hpp"
 
@@ -31,12 +33,19 @@ class Geometry {
 public:
 
     /**
-     * @brief Constructs the geometry from an initial domain.
+     * @brief Builds the geometry of a domain, refining its boundary elements.
      *
-     * @param domain Initial computational domain.
+     * @param domain Domain to be discretised (copied).
+     * @param depth Maximum number of subdivisions of a boundary element.
+     *
+     * @throws std::invalid_argument If depth is larger than Config::kMaxDepth.
      */
-    Geometry(const Domain<DIM>& domain)
-        : mDomain(domain) {
+    explicit Geometry(const Domain<DIM>& domain, std::size_t depth = Config::kDefaultDepth)
+        : mDomain(domain), mLastLevel(depth) {
+        if (depth > Config::kMaxDepth) {
+            throw std::invalid_argument("Recursive depth too large: the maximum is "
+                                        + std::to_string(Config::kMaxDepth) + ".");
+        }
         assembleGeom();
     }
 
@@ -49,39 +58,18 @@ public:
         return mGeom;
     }
 
+private:
     /**
      * @brief Builds the geometry through recursive subdivision.
      *
-     * Clears the previous geometry and starts the recursive
-     * construction from the elements of the initial domain.
+     * Starts the recursive construction from the elements of the initial domain.
      */
     void assembleGeom() {
-
-        mGeom.clear();
 
         for (const auto& elem : mDomain.getDomain()) {
             geomRecursive(0, elem);
         }
     }
-
-    /**
-     * @brief Sets the maximum recursion depth.
-     *
-     * The geometry is automatically rebuilt using the new depth.
-     *
-     * @param depth Maximum recursion depth.
-     */
-    void setRecursiveDepth(std::size_t depth) {
-        // Check whether the depth is resonable
-        if (depth > 25)
-            throw std::invalid_argument("Recursive depth too large.");
-        mLastLevel = depth;
-
-        // Assemble the geometry
-        assembleGeom();
-    }
-
-private:
 
     /**
      * @brief Recursively classifies and subdivides an element.
@@ -140,7 +128,7 @@ private:
     Domain<DIM> mDomain;
 
     /// Maximum recursion depth.
-    std::size_t mLastLevel = 5;
+    std::size_t mLastLevel;
 
     /// Collection of accepted elements defining the geometry.
     std::vector<Element<DIM>> mGeom{};

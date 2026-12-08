@@ -55,8 +55,8 @@ class ConfigError : public std::runtime_error {
 class ConfigReader {
 public:
 
-    /// Largest accepted depth: the run time roughly doubles with each level.
-    static constexpr std::size_t kMaxDepth = 20;
+    /// Largest accepted depth (defined once in Config): the run time roughly doubles with each level.
+    static constexpr std::size_t kMaxDepth = Config::kMaxDepth;
 
     /// Raw values, by config file key.
     using Values = std::map<std::string, std::string>;

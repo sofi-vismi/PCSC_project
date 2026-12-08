@@ -35,6 +35,11 @@ enum class OutputFormat {
  * Members without a default are required.
  */
 struct Config {
+    /// Default maximum refinement depth.
+    static constexpr std::size_t kDefaultDepth = 5;
+    /// Largest accepted depth: the number of elements can grow by 2^DIM per level.
+    static constexpr std::size_t kMaxDepth = 20;
+
     InputFormat input = InputFormat::CLI;   ///< Where the parameters were read.
     std::string function;                   ///< Integrand, e.g. `x^2 + y`.
     std::string domain;                     ///< Domain as inequalities, e.g. `0 <= x <= 1, 0 <= y <= 1`.
@@ -43,7 +48,7 @@ struct Config {
     std::string mapping = "x, y";           ///< Mapping components, separated by commas.
     std::string jacobian = "1";             ///< Determinant of the Jacobian of the mapping.
     Method method = Method::Midpoint;       ///< Quadrature rule.
-    std::size_t depth = 5;                  ///< Maximum refinement depth of the geometry.
+    std::size_t depth = kDefaultDepth;      ///< Maximum refinement depth of the geometry.
     OutputFormat output = OutputFormat::CLI;///< Where to write the result.
     std::string outputFile;                 ///< File name, required when output is OutputFormat::File.
 };
