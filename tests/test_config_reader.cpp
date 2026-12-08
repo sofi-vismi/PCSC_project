@@ -115,7 +115,7 @@ TEST(ConfigReaderTest, ParsesEnumsIgnoringCase) {
     EXPECT_THROW(ConfigReader::parseOutputFormat("Screen"), ConfigError);
 }
 
-// Required keys, depth, box and output file are checked.
+// Required keys, depth (at most kMaxDepth), box and output file are checked.
 TEST(ConfigReaderTest, RejectsInvalidValues) {
     const ConfigReader::Values base{{"function", "x"}, {"domain", "0<x<1"}};
     auto with = [&](const std::string& key, const std::string& value) {
@@ -127,6 +127,9 @@ TEST(ConfigReaderTest, RejectsInvalidValues) {
     EXPECT_THROW(ConfigReader::toConfig({{"function", "x"}}, 2), ConfigError);
     EXPECT_THROW(ConfigReader::toConfig(with("depth", "-1"), 2), ConfigError);
     EXPECT_THROW(ConfigReader::toConfig(with("depth", "six"), 2), ConfigError);
+    EXPECT_THROW(ConfigReader::toConfig(with("depth", "21"), 2), ConfigError);
+    EXPECT_THROW(ConfigReader::toConfig(with("depth", "99999999999999999999"), 2), ConfigError);
+    EXPECT_EQ(ConfigReader::toConfig(with("depth", "20"), 2).depth, ConfigReader::kMaxDepth);
     EXPECT_THROW(ConfigReader::toConfig(with("box", "0 1 0"), 2), ConfigError);
     EXPECT_THROW(ConfigReader::toConfig(with("box", "0 1 0 a"), 2), ConfigError);
     EXPECT_THROW(ConfigReader::toConfig(with("output", "File"), 2), ConfigError);
