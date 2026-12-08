@@ -30,8 +30,7 @@ int main(int argc, char** argv) {
 
     // 2. Create and parse mathematical objects.
     Function<DIM> function(config.function);
-    Domain<DIM> domain;
-    domain.parseFromString(config.domain);
+    Domain<DIM> domain(config.domain, config.box);
     Mapping<DIM> mapping(config.mapping, config.jacobian);
 
     // 3. Create quadrature axes, and references to them.
