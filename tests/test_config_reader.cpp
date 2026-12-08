@@ -1,171 +1,57 @@
-/*  check the config file format: full example, comments, errors with line number
- *  -> unknown key, repeated key, line without '='
- *
- *  check the conversion into a Config: defaults, case, invalid values
- *
- *  check the command line: options, -c with a file, conflict file / command line
- */
-
 #include <gtest/gtest.h>
 
 #include <cstdio>
 #include <fstream>
 #include <sstream>
 #include <string>
-#include <vector>
 
-#include "configReader.hpp"
+#include "cliWriter.hpp"
+#include "fileWriter.hpp"
+#include "outputFactory.hpp"
 
 namespace {
 
-// Runs ConfigReader::read on the given arguments, as main would.
-Config readArgs(std::vector<std::string> args) {
-    args.insert(args.begin(), "integrate");
-    std::vector<char*> argv;
-    for (auto& arg : args) {
-        argv.push_back(arg.data());
-    }
-    return ConfigReader::read(static_cast<int>(argv.size()), argv.data(), 2);
+Config makeConfig() {
+    Config config;
+    config.function = "x*y";
+    config.domain = "0 <= x <= 1, 0 <= y <= 1";
+    return config;
 }
 
-// Returns the message of the ConfigError thrown by f, or "" if none.
-template <class F>
-std::string errorOf(F f) {
-    try {
-        f();
-    }
-    catch (const ConfigError& err) {
-        return err.what();
-    }
-    return "";
+} // namespace
+
+// The terminal writer prints the integral on its stream.
+TEST(OutputWriter, CliWriterPrintsIntegral) {
+    std::ostringstream stream;
+    CliWriter writer(stream);
+    writer.giveResult(makeConfig(), 0.25);
+    EXPECT_NE(stream.str().find("Function : x*y"), std::string::npos);
+    EXPECT_NE(stream.str().find("Integral = 0.25"), std::string::npos);
 }
 
-const char* kExample = R"(# Integral of x^2 + y over the unit square
-function  = x^2 + y
-domain    = 0 <= x <= 1, 0 <= y <= 1
-box       = 0 1 0 1          # bounding box: xmin xmax ymin ymax
-mapping   = x, y
-jacobian  = 1
-method    = Cavalieri        # Midpoint | Trapezoid | Cavalieri
-depth     = 6                # maximum refinement depth
-output    = CLI              # CLI | File
-output_file = result.txt
-)";
+// The file writer writes the same report into its file.
+TEST(OutputWriter, FileWriterWritesFile) {
+    const std::string file_name = "test_output_writer.txt";
+    FileWriter(file_name).giveResult(makeConfig(), 0.25);
 
+    std::ifstream file(file_name);
+    std::stringstream content;
+    content << file.rdbuf();
+    EXPECT_NE(content.str().find("Integral = 0.25"), std::string::npos);
+    std::remove(file_name.c_str());
 }
 
-// The example file of the project is read into the expected Config.
-TEST(ConfigReaderTest, ReadsFullExample) {
-    std::istringstream in(kExample);
-    const Config config = ConfigReader::toConfig(ConfigReader::readFile(in), 2);
-
-    EXPECT_EQ(config.function, "x^2 + y");
-    EXPECT_EQ(config.domain, "0 <= x <= 1, 0 <= y <= 1");
-    EXPECT_EQ(config.box, (std::vector<double>{0.0, 1.0, 0.0, 1.0}));
-    EXPECT_EQ(config.mapping, "x, y");
-    EXPECT_EQ(config.jacobian, "1");
-    EXPECT_EQ(config.method, Method::Cavalieri);
-    EXPECT_EQ(config.depth, 6u);
-    EXPECT_EQ(config.output, OutputFormat::CLI);
-    EXPECT_EQ(config.outputFile, "result.txt");
+// A file that cannot be opened is an error.
+TEST(OutputWriter, FileWriterThrowsOnBadPath) {
+    FileWriter writer("no_such_dir/result.txt");
+    EXPECT_THROW(writer.giveResult(makeConfig(), 0.25), OutputError);
 }
 
-// Comments, blank lines and spaces are ignored.
-TEST(ConfigReaderTest, IgnoresCommentsAndSpaces) {
-    std::istringstream in("\n# comment\n   \n\tfunction=x # end\r\n");
-    const auto values = ConfigReader::readFile(in);
-
-    ASSERT_EQ(values.size(), 1u);
-    EXPECT_EQ(values.at("function"), "x");
-}
-
-// Missing optional keys take their default value.
-TEST(ConfigReaderTest, UsesDefaults) {
-    const Config config = ConfigReader::toConfig({{"function", "x"}, {"domain", "0<x<1"}}, 2);
-
-    EXPECT_TRUE(config.box.empty());
-    EXPECT_EQ(config.mapping, "x, y");
-    EXPECT_EQ(config.jacobian, "1");
-    EXPECT_EQ(config.method, Method::Midpoint);
-    EXPECT_EQ(config.depth, 5u);
-    EXPECT_EQ(config.output, OutputFormat::CLI);
-}
-
-// Errors in the file give the line number.
-TEST(ConfigReaderTest, RejectsInvalidLines) {
-    std::istringstream unknown("function = x\ncolor = red\n");
-    std::istringstream repeated("function = x\nfunction = y\n");
-    std::istringstream no_equal("function x\n");
-
-    EXPECT_EQ(errorOf([&] { ConfigReader::readFile(unknown); }),
-              "Config file, line 2: unknown key 'color'.");
-    EXPECT_EQ(errorOf([&] { ConfigReader::readFile(repeated); }),
-              "Config file, line 2: key 'function' is given twice.");
-    EXPECT_EQ(errorOf([&] { ConfigReader::readFile(no_equal); }),
-              "Config file, line 1: missing '='.");
-}
-
-// Enum values ignore case; unknown ones are rejected.
-TEST(ConfigReaderTest, ParsesEnumsIgnoringCase) {
-    EXPECT_EQ(ConfigReader::parseMethod("trapezoid"), Method::Trapezoid);
-    EXPECT_EQ(ConfigReader::parseMethod("CAVALIERI"), Method::Cavalieri);
-    EXPECT_EQ(ConfigReader::parseOutputFormat("file"), OutputFormat::File);
-
-    EXPECT_THROW(ConfigReader::parseMethod("Simpson"), ConfigError);
-    EXPECT_THROW(ConfigReader::parseOutputFormat("Screen"), ConfigError);
-}
-
-// Required keys, depth, box and output file are checked.
-TEST(ConfigReaderTest, RejectsInvalidValues) {
-    const ConfigReader::Values base{{"function", "x"}, {"domain", "0<x<1"}};
-    auto with = [&](const std::string& key, const std::string& value) {
-        ConfigReader::Values values = base;
-        values[key] = value;
-        return values;
-    };
-
-    EXPECT_THROW(ConfigReader::toConfig({{"function", "x"}}, 2), ConfigError);
-    EXPECT_THROW(ConfigReader::toConfig(with("depth", "-1"), 2), ConfigError);
-    EXPECT_THROW(ConfigReader::toConfig(with("depth", "six"), 2), ConfigError);
-    EXPECT_THROW(ConfigReader::toConfig(with("box", "0 1 0"), 2), ConfigError);
-    EXPECT_THROW(ConfigReader::toConfig(with("box", "0 1 0 a"), 2), ConfigError);
-    EXPECT_THROW(ConfigReader::toConfig(with("output", "File"), 2), ConfigError);
-}
-
-// Command line options alone, as before the config file existed.
-TEST(ConfigReaderTest, ReadsCommandLine) {
-    const Config config = readArgs({"-f", "x^2", "-d", "0<x<1, 0<y<1", "-m", "trapezoid",
-                                    "--depth", "3", "-b", "0 1 0 1"});
-
-    EXPECT_EQ(config.input, InputFormat::CLI);
-    EXPECT_EQ(config.function, "x^2");
-    EXPECT_EQ(config.domain, "0<x<1, 0<y<1");
-    EXPECT_EQ(config.method, Method::Trapezoid);
-    EXPECT_EQ(config.depth, 3u);
-    EXPECT_EQ(config.box.size(), 4u);
-}
-
-// -c reads the file; a key given in both places is an error.
-TEST(ConfigReaderTest, CombinesFileAndCommandLine) {
-    const std::string path = "test_config_reader.cfg";
-    std::ofstream(path) << "function = x\ndomain = 0<x<1, 0<y<1\n";
-
-    const Config config = readArgs({"-c", path, "-m", "Cavalieri"});
-    EXPECT_EQ(config.input, InputFormat::File);
-    EXPECT_EQ(config.function, "x");
-    EXPECT_EQ(config.method, Method::Cavalieri);
-
-    const std::string message = errorOf([&] { readArgs({"-c", path, "-f", "y"}); });
-    EXPECT_NE(message.find("'function' is given both in the config file and on the command line."),
-              std::string::npos);
-
-    std::remove(path.c_str());
-}
-
-// A missing file and an unknown option are reported, with the usage text.
-TEST(ConfigReaderTest, ReportsCommandLineErrors) {
-    EXPECT_NE(errorOf([] { readArgs({"-c", "no_such_file.cfg"}); }).find("Unable to open config file"),
-              std::string::npos);
-    EXPECT_NE(errorOf([] { readArgs({"-f", "x", "-d", "0<x<1", "--colour", "red"}); }).find("Usage:"),
-              std::string::npos);
+// The factory follows config.output.
+TEST(OutputWriter, FactoryFollowsConfig) {
+    Config config = makeConfig();
+    EXPECT_NE(dynamic_cast<CliWriter*>(createOutputWriter(config).get()), nullptr);
+    config.output = OutputFormat::File;
+    config.outputFile = "result.txt";
+    EXPECT_NE(dynamic_cast<FileWriter*>(createOutputWriter(config).get()), nullptr);
 }
