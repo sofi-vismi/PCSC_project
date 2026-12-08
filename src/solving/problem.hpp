@@ -139,8 +139,8 @@ private:
             p.point = mMap.mapPoint(p.point.getCoordinates());
             */
             
-+           p.weight *= mMap.jacobianDeterminant(p.point);
-+           p.point = mMap.mapPoint(p.point);
+            p.weight *= mMap.jacobianDeterminant(p.point);
+            p.point = mMap.mapPoint(p.point);
         }
     }
 

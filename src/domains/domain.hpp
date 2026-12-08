@@ -3,7 +3,7 @@
 #define DOMAIN_HPP
 
 #include <cstddef>
-#include <functionnal>
+#include <functional>
 #include <string>
 #include <vector>
 
@@ -55,7 +55,7 @@ public:
      * @return True if the point belongs to the domain, false otherwise.
      */
     bool isInside(const Point<DIM>& point) const {
-        retrun mIsInside && mIsInside(point);
+        return mIsInside && mIsInside(point);
     }
 
     /**
@@ -80,7 +80,7 @@ protected:
 
     /// Collection of elements defining the domain.
     std::vector<Element<DIM>> mDomain;
-    std::function<bool(const Point<DIM>&) mIsInside; /*same comment than under parseFromString*/
+    std::function<bool(const Point<DIM>&)> mIsInside; /*same comment than under parseFromString*/
 
 };
 
