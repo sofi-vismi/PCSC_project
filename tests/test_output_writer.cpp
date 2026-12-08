@@ -3,6 +3,7 @@
 #include <cstdio>
 #include <fstream>
 #include <sstream>
+#include <stdexcept>
 #include <string>
 
 #include "cliWriter.hpp"
@@ -44,7 +45,7 @@ TEST(OutputWriter, FileWriterWritesFile) {
 // A file that cannot be opened is an error.
 TEST(OutputWriter, FileWriterThrowsOnBadPath) {
     FileWriter writer("no_such_dir/result.txt");
-    EXPECT_THROW(writer.giveResult(makeConfig(), 0.25), OutputError);
+    EXPECT_THROW(writer.giveResult(makeConfig(), 0.25), std::runtime_error);
 }
 
 // The factory follows config.output.
