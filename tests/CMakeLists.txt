@@ -9,7 +9,8 @@ add_executable(unit_tests test_point.cpp test_element.cpp
                           test_constraint.cpp test_expression_parser.cpp
                           test_config_reader.cpp test_output_writer.cpp
                           test_domain.cpp test_solver.cpp 
-                          test_function.cpp test_mapping.cpp                          
+                          test_function.cpp test_mapping.cpp 
+                          test_geometry.cpp                         
                           )
 target_link_libraries(unit_tests PRIVATE integration GTest::gtest_main)
 gtest_discover_tests(unit_tests)

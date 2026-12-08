@@ -34,3 +34,4 @@ TEST(DomainTest, RejectsInvalidBox) {
     EXPECT_THROW(Domain<2>("x < 1", {0.0, 1.0, 0.0}), std::invalid_argument);
     EXPECT_THROW(Domain<2>("x < 1", {1.0, 0.0, 0.0, 1.0}), std::invalid_argument);
 }
+
