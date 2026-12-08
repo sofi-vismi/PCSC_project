@@ -2,8 +2,8 @@
  * @file parseError.hpp
  * @brief Exception type thrown when an expression cannot be parsed.
  */
-#ifndef PARSE_ERROR_HH
-#define PARSE_ERROR_HH
+#ifndef PARSE_ERROR_HPP
+#define PARSE_ERROR_HPP
 
 #include <stdexcept>
 
@@ -21,4 +21,4 @@ class ParseError : public std::runtime_error {
 
 }
 
-#endif //PARSE_ERROR_HH
+#endif //PARSE_ERROR_HPP
