@@ -5,7 +5,7 @@
 #ifndef PARSE_ERROR_HH
 #define PARSE_ERROR_HH
 
-#include <stdexcept>
+#include "integrationError.hpp"
 
 namespace mp {
 
@@ -14,11 +14,11 @@ namespace mp {
  *
  * Carries a human-readable message, available through what().
  */
-class ParseError : public std::runtime_error {
+class ParseError : public IntegrationError {
     public:
-        using std::runtime_error::runtime_error;
+        using IntegrationError::IntegrationError;
 };
 
 }
 
-#endif //PARSE_ERROR_HH
+#endif
