@@ -12,6 +12,18 @@
 #include "quadMethod.hpp"
 #include "geometry.hpp"
 #include "mapping.hpp"
+#include "integrationError.hpp"
+
+/**
+ * @brief Error raised when the integral cannot be computed: no evaluation
+ *        point inside the domain, or a result that is not finite.
+ *
+ * Carries a human-readable message, available through what().
+ */
+class SolverError : public IntegrationError {
+    public:
+        using IntegrationError::IntegrationError;
+};
 
 /**
  * @brief Represents a quadrature problem on a given geometry.
@@ -31,7 +43,7 @@ public:
      * @param geom Subdivided geometry whose elements are integrated.
      * @param quadM Multidimensional quadrature rule on [-1, 1]^DIM.
      * @param mapping Change of variables applied to every evaluation point.
-     * @throws std::runtime_error If no evaluation point is found.
+     * @throws SolverError If no evaluation point is found.
      */
     Problem(
         const Geometry<DIM>& geom,
@@ -45,7 +57,7 @@ public:
 
         // Check if we have no valid elements
         if (mEvalPoints.size() == 0)
-            throw std::runtime_error("No valid evaluation points have been found.");
+            throw SolverError("No valid evaluation points have been found.");
     }
 
     /**

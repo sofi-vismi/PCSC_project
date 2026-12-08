@@ -44,6 +44,7 @@ public:
      * @brief Computes the integral using the assembled quadrature points.
      *
      * @return Approximation of the integral.
+     * @throws SolverError If the result is not finite.
      */
     double solve() const {
 
@@ -54,9 +55,9 @@ public:
             sum += mFun.evaluate(point.point) * point.weight;
         }
 
-        // Check integral convergengence
+        // Check that the integral is finite
         if (!std::isfinite(sum))
-            throw std::runtime_error("Integral does not converge.");
+            throw SolverError("Integral is not finite: the function may be undefined or infinite on the domain.");
 
         return sum;
     }
