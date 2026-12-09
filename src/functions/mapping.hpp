@@ -38,7 +38,7 @@ public:
     Mapping(const std::string& mappingExpression, const std::string& jacobianExpression)
         : mJacobianDeterminant(jacobianExpression) {
 
-        const std::vector<std::string> components = mp::splitTopLevelCommas(mappingExpression);
+        const std::vector<std::string> components = mp::SplitTopLevelCommas(mappingExpression);
 
         if (components.size() != DIM) {
             throw std::invalid_argument("The mapping needs " + std::to_string(DIM) + " components separated by commas.");

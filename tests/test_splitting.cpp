@@ -1,11 +1,11 @@
-/*  check checkParentheses accepts balanced text and throws otherwise
+/*  check CheckParentheses accepts balanced text and throws otherwise
  *
- *  check splitTopLevelCommas only cuts at commas outside parentheses
+ *  check SplitTopLevelCommas only cuts at commas outside parentheses
  *
  *  check SplitComparisons gives the right operands and comparators
  *  -> strict and non-strict, chained, inside parentheses
  *
- *  check evaluateComparison for the 4 comparators, on and off the boundary
+ *  check EvaluateComparison for the 4 comparators, on and off the boundary
  */
 
 #include <string>
@@ -22,25 +22,25 @@ using mp::ParseError;
 
 // Balanced parentheses, nested or not, are accepted.
 TEST(SplittingTest, CheckParenthesesAcceptsBalancedText) {
-    EXPECT_NO_THROW(mp::checkParentheses(""));
-    EXPECT_NO_THROW(mp::checkParentheses("x + 1"));
-    EXPECT_NO_THROW(mp::checkParentheses("(x + (y*2)) - f(a, b)"));
+    EXPECT_NO_THROW(mp::CheckParentheses(""));
+    EXPECT_NO_THROW(mp::CheckParentheses("x + 1"));
+    EXPECT_NO_THROW(mp::CheckParentheses("(x + (y*2)) - f(a, b)"));
 }
 
 // A ')' without matching '(' is refused.
 TEST(SplittingTest, CheckParenthesesThrowsOnExtraClosing) {
-    EXPECT_THROW(mp::checkParentheses("x + 1)"), ParseError);
-    EXPECT_THROW(mp::checkParentheses(")x("), ParseError);
+    EXPECT_THROW(mp::CheckParentheses("x + 1)"), ParseError);
+    EXPECT_THROW(mp::CheckParentheses(")x("), ParseError);
 }
 
 // A '(' that is never closed is refused.
 TEST(SplittingTest, CheckParenthesesThrowsOnMissingClosing) {
-    EXPECT_THROW(mp::checkParentheses("(x + 1"), ParseError);
+    EXPECT_THROW(mp::CheckParentheses("(x + 1"), ParseError);
 }
 
 // A text without comma gives one piece, equal to the text.
 TEST(SplittingTest, SplitTopLevelCommasWithoutCommaGivesOnePiece) {
-    const std::vector<std::string> pieces = mp::splitTopLevelCommas("x < 1");
+    const std::vector<std::string> pieces = mp::SplitTopLevelCommas("x < 1");
 
     ASSERT_EQ(pieces.size(), 1u);
     EXPECT_EQ(pieces[0], "x < 1");
@@ -48,7 +48,7 @@ TEST(SplittingTest, SplitTopLevelCommasWithoutCommaGivesOnePiece) {
 
 // Top-level commas cut the text, the spaces are kept.
 TEST(SplittingTest, SplitTopLevelCommasCutsAtCommas) {
-    const std::vector<std::string> pieces = mp::splitTopLevelCommas("a<b, c>d,e<f");
+    const std::vector<std::string> pieces = mp::SplitTopLevelCommas("a<b, c>d,e<f");
 
     ASSERT_EQ(pieces.size(), 3u);
     EXPECT_EQ(pieces[0], "a<b");
@@ -58,7 +58,7 @@ TEST(SplittingTest, SplitTopLevelCommasCutsAtCommas) {
 
 // A comma inside parentheses does not cut.
 TEST(SplittingTest, SplitTopLevelCommasIgnoresCommasInParentheses) {
-    const std::vector<std::string> pieces = mp::splitTopLevelCommas("atan2(x,1) > 0, x < 1");
+    const std::vector<std::string> pieces = mp::SplitTopLevelCommas("atan2(x,1) > 0, x < 1");
 
     ASSERT_EQ(pieces.size(), 2u);
     EXPECT_EQ(pieces[0], "atan2(x,1) > 0");
@@ -67,7 +67,7 @@ TEST(SplittingTest, SplitTopLevelCommasIgnoresCommasInParentheses) {
 
 // Two commas in a row give an empty piece.
 TEST(SplittingTest, SplitTopLevelCommasKeepsEmptyPieces) {
-    const std::vector<std::string> pieces = mp::splitTopLevelCommas("a,,b");
+    const std::vector<std::string> pieces = mp::SplitTopLevelCommas("a,,b");
 
     ASSERT_EQ(pieces.size(), 3u);
     EXPECT_EQ(pieces[1], "");
@@ -75,7 +75,7 @@ TEST(SplittingTest, SplitTopLevelCommasKeepsEmptyPieces) {
 
 // Unbalanced parentheses are refused.
 TEST(SplittingTest, SplitTopLevelCommasThrowsOnUnbalancedParentheses) {
-    EXPECT_THROW(mp::splitTopLevelCommas("(a, b"), ParseError);
+    EXPECT_THROW(mp::SplitTopLevelCommas("(a, b"), ParseError);
 }
 
 // Each of the 4 operators is recognised.
@@ -130,20 +130,20 @@ TEST(SplittingTest, SplitComparisonsThrowsOnUnbalancedParentheses) {
 
 // Strict operators are false on the boundary, non-strict ones are true.
 TEST(SplittingTest, EvaluateComparisonOnBoundary) {
-    EXPECT_FALSE(mp::evaluateComparison(Comparator::LessThan, 1.0, 1.0));
-    EXPECT_TRUE(mp::evaluateComparison(Comparator::LessOrEqual, 1.0, 1.0));
-    EXPECT_FALSE(mp::evaluateComparison(Comparator::GreaterThan, 1.0, 1.0));
-    EXPECT_TRUE(mp::evaluateComparison(Comparator::GreaterOrEqual, 1.0, 1.0));
+    EXPECT_FALSE(mp::EvaluateComparison(Comparator::LessThan, 1.0, 1.0));
+    EXPECT_TRUE(mp::EvaluateComparison(Comparator::LessOrEqual, 1.0, 1.0));
+    EXPECT_FALSE(mp::EvaluateComparison(Comparator::GreaterThan, 1.0, 1.0));
+    EXPECT_TRUE(mp::EvaluateComparison(Comparator::GreaterOrEqual, 1.0, 1.0));
 }
 
 // Off the boundary, each operator gives the expected answer.
 TEST(SplittingTest, EvaluateComparisonOffBoundary) {
-    EXPECT_TRUE(mp::evaluateComparison(Comparator::LessThan, 0.0, 1.0));
-    EXPECT_FALSE(mp::evaluateComparison(Comparator::LessThan, 2.0, 1.0));
-    EXPECT_TRUE(mp::evaluateComparison(Comparator::LessOrEqual, 0.0, 1.0));
-    EXPECT_FALSE(mp::evaluateComparison(Comparator::LessOrEqual, 2.0, 1.0));
-    EXPECT_TRUE(mp::evaluateComparison(Comparator::GreaterThan, 2.0, 1.0));
-    EXPECT_FALSE(mp::evaluateComparison(Comparator::GreaterThan, 0.0, 1.0));
-    EXPECT_TRUE(mp::evaluateComparison(Comparator::GreaterOrEqual, 2.0, 1.0));
-    EXPECT_FALSE(mp::evaluateComparison(Comparator::GreaterOrEqual, 0.0, 1.0));
+    EXPECT_TRUE(mp::EvaluateComparison(Comparator::LessThan, 0.0, 1.0));
+    EXPECT_FALSE(mp::EvaluateComparison(Comparator::LessThan, 2.0, 1.0));
+    EXPECT_TRUE(mp::EvaluateComparison(Comparator::LessOrEqual, 0.0, 1.0));
+    EXPECT_FALSE(mp::EvaluateComparison(Comparator::LessOrEqual, 2.0, 1.0));
+    EXPECT_TRUE(mp::EvaluateComparison(Comparator::GreaterThan, 2.0, 1.0));
+    EXPECT_FALSE(mp::EvaluateComparison(Comparator::GreaterThan, 0.0, 1.0));
+    EXPECT_TRUE(mp::EvaluateComparison(Comparator::GreaterOrEqual, 2.0, 1.0));
+    EXPECT_FALSE(mp::EvaluateComparison(Comparator::GreaterOrEqual, 0.0, 1.0));
 }

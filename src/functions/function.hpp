@@ -36,7 +36,7 @@ public:
      */
     explicit Function(const std::string& expression)
         : mExpression(expression),
-          mMathFormula(mp::ExpressionParser<DIM>().template parse<mp::FunctionKind>(expression)) {}
+          mMathFormula(mp::ExpressionParser<DIM>().template Parse<mp::FunctionKind>(expression)) {}
 
     /**
      * @brief Evaluates the function at a given point.

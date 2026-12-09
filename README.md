@@ -87,7 +87,7 @@ method   = Cavalieri
 1. **Read.** `ConfigReader::read` merges the command line and the config file, checks
    every value and returns a `Config`. Any error throws a `ConfigError`, whose message
    ends with the usage text.
-2. **parse.** `Function`, `Domain` and `Mapping` are built from the strings of the
+2. **Parse.** `Function`, `Domain` and `Mapping` are built from the strings of the
    `Config` through `ExpressionParser`. `Domain` splits the box into a uniform grid.
 3. **Quadrature rule.** `createAxis` builds one `QuadAxis` per direction;
    `QuadMethod` takes their tensor product on the reference element $[-1,1]^{DIM}$.

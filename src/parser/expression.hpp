@@ -30,13 +30,13 @@ namespace mp {
 namespace detail {
     // Functions added to tinyexpr's built-ins. Add yours here.
     /*
-    inline double computeSign(double a) { 
+    inline double ComputeSign(double a) { 
         return std::isnan(a) ? a : double((a > 0) - (a < 0));
     };
 
-    inline const std::vector<te_variable>& getExtraFunctions() {
+    inline const std::vector<te_variable>& GetExtraFunctions() {
         static const std::vector<te_variable> f = {
-            {"sign", reinterpret_cast<const void*>(&computeSign), TE_FUNCTION1 | TE_FLAG_PURE, nullptr},
+            {"sign", reinterpret_cast<const void*>(&ComputeSign), TE_FUNCTION1 | TE_FLAG_PURE, nullptr},
         };
         return f;
     }
@@ -53,7 +53,7 @@ namespace detail {
      * @throws ParseError If the text contains a comparison character or an
      *         identifier that is not followed by an opening parenthesis.
      */
-    inline void validate(const std::string& s) {
+    inline void Validate(const std::string& s) {
 
         if (s.find_first_of("<>=!") != std::string::npos) {
             throw ParseError("comparison operators are not allowed here: '" + s + "'");
@@ -129,12 +129,12 @@ class Expression {
          * @brief Validates and compiles an expression text.
          * @param text Expression to compile.
          * @return A new Impl holding the compiled expression.
-         * @throws ParseError If the text is rejected by detail::validate() or
+         * @throws ParseError If the text is rejected by detail::Validate() or
          *         has a syntax error (the message gives the position).
          */
-        static std::unique_ptr<Impl> compile(const std::string& text) {
+        static std::unique_ptr<Impl> Compile(const std::string& text) {
 
-            detail::validate(text);
+            detail::Validate(text);
 
             std::unique_ptr<Impl> p_impl(new Impl());
 
@@ -146,7 +146,7 @@ class Expression {
             };
 
             /*
-            for (const auto& f : detail::getExtraFunctions()) {
+            for (const auto& f : detail::GetExtraFunctions()) {
                 variables.push_back(f);
             };
             */
@@ -167,9 +167,9 @@ class Expression {
         /**
          * @brief Compiles an expression.
          * @param text Arithmetic expression, for example `"x^2+4*x*y"`.
-         * @throws ParseError If the text is invalid (see compile()).
+         * @throws ParseError If the text is invalid (see Compile()).
          */
-        Expression(const std::string& text) : mText(text), mpImpl(compile(text)) {}
+        Expression(const std::string& text) : mText(text), mpImpl(Compile(text)) {}
 
         /**
          * @brief Copy constructor: recompiles the stored text.
@@ -178,7 +178,7 @@ class Expression {
          * thread independently of the original.
          * @param other Expression to copy.
          */
-        Expression(const Expression& other) : mText(other.mText), mpImpl(compile(other.mText)) {}
+        Expression(const Expression& other) : mText(other.mText), mpImpl(Compile(other.mText)) {}
 
         /**
          * @brief Copy assignment: recompiles the text of @p other.
@@ -187,7 +187,7 @@ class Expression {
          */
         Expression& operator=(const Expression& other) {
             if (this != &other) {
-                std::unique_ptr<Impl> p_new_impl = compile(other.mText);
+                std::unique_ptr<Impl> p_new_impl = Compile(other.mText);
                 mpImpl = std::move(p_new_impl);
                 mText = other.mText;
             };

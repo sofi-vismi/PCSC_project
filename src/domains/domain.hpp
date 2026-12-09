@@ -44,7 +44,7 @@ public:
     Domain(const std::string& domainExpression,
            const std::vector<double>& box,
            const std::vector<std::size_t>& cells = std::vector<std::size_t>(DIM, 1))
-        : mIsInside(mp::ExpressionParser<DIM>().template parse<mp::InequalitiesKind>(domainExpression)),
+        : mIsInside(mp::ExpressionParser<DIM>().template Parse<mp::InequalitiesKind>(domainExpression)),
           mDomain(buildGrid(box, cells)) {}
 
     /**
