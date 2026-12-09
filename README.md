@@ -132,9 +132,33 @@ Design choices:
 
 <!-- TODO : Mermaid class diagram goes here. -->
 
-```mermaid
-%% paste the class diagram here
-```
+
+### Ownership and lifetimes
+
+Large objects are not copied: several classes keep a non-owning reference to an
+object built before them.
+
+| Class | Refers to | Stored as |
+|---|---|---|
+| `Geometry` | `Domain` | `const Domain<DIM>&` |
+| `Problem` | `Geometry` | `const Geometry<DIM>&` |
+| `Solver` | `Function`, `Problem` | `const Function<DIM>&`, `const Problem<DIM>&` |
+| `QuadMethod` | the `DIM` `QuadAxis` objects | `std::reference_wrapper<const QuadAxis>` |
+
+The `QuadAxis` objects are owned by `std::unique_ptr`s in `main`. `Problem` keeps
+copies of the small objects, `QuadMethod` and `Mapping`.
+
+Each referenced object must outlive the object that refers to it. When changing the code, never pass a
+temporary to these constructors or return these objects from a function: the
+reference would dangle.
+
+
+### Naming conventions
+
+We follow Pitt-Francis & Whiteley (sec. 6.6): classes in `PascalCase`, local variables
+in `snake_case`, private and protected members prefixed with `m` (`mDomain`), pointers
+with `p`. Methods are in `lowerCamelCase` and start with a verb (`getMin`,
+`subdivideElement`).
 
 ## 5. Tests
 
@@ -182,7 +206,8 @@ GoogleTest, one executable, 15 files:
 - **New 1D rules.** A new rule, e.g. Gauss-Legendre, only needs a new subclass of
   `QuadAxis` that fills its points and weights on [-1, 1], plus one case in
   `createAxis`. No other class changes.
-- **Other dimensions.** The classes are templated on `DIM`, || ADD STUFF || note that an element has 2^DIM vertices, so the cost grows quickly.
+- **Other dimensions.** The classes are templated on `DIM`, || ADD STUFF || note that 
+  an element has 2^DIM vertices, so the cost grows quickly.
 - **Other integrands.** `Function` stores a `std::function<double(const Point&)>`:
   the solver only needs to evaluate f at a point. An integrand given by data, e.g.
   an interpolation of measured values, only needs a new way to build that callable.

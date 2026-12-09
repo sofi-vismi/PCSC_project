@@ -28,7 +28,7 @@ public:
     /**
      * @brief Constructs a problem and assembles its evaluation points.
      *
-     * @param geom Subdivided geometry whose elements are integrated.
+     * @param geom Subdivided geometry whose elements are integrated (referenced, must outlive the Problem).
      * @param quadM Multidimensional quadrature rule on [-1, 1]^DIM.
      * @param mapping Change of variables applied to every evaluation point.
      * @throws std::runtime_error If no evaluation point is found.
@@ -148,7 +148,7 @@ private:
     QuadMethod<DIM> mQuadM;
 
     /// Computational geometry.
-    Geometry<DIM> mGeom;
+    const Geometry<DIM>& mGeom;
 
     /// Mapping over different space
     Mapping<DIM> mMap;

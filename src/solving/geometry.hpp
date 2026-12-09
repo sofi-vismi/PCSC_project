@@ -35,7 +35,7 @@ public:
     /**
      * @brief Builds the geometry of a domain, refining its boundary elements.
      *
-     * @param domain Domain to be discretised (copied).
+     * @param domain Domain to be discretised (referenced, must outlive the Geometry).
      * @param depth Maximum number of subdivisions of a boundary element.
      *
      * @throws std::invalid_argument If depth is larger than Config::kMaxDepth.
@@ -125,7 +125,7 @@ private:
     }
 
     /// Initial domain used to construct the geometry.
-    Domain<DIM> mDomain;
+    const Domain<DIM>& mDomain;
 
     /// Maximum recursion depth.
     std::size_t mLastLevel;
