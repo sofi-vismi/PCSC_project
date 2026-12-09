@@ -2,12 +2,10 @@
 
 A C++20 program that computes
 
-```
-I = ∫_T(Ω) f(y) dy = ∫_Ω f(T(x)) |det J_T(x)| dx
-```
+$$I = \int_{T(\Omega)} f(\mathbf{y})\, d\mathbf{y} = \int_{\Omega} f(T(\mathbf{x}))\, |\det J_T(\mathbf{x})|\, d\mathbf{x}$$
 
-where the domain Ω ⊂ ℝ^DIM is given as a set of inequalities,
-T is an optional mapping with Jacobian determinant det J_T, and f is a formula.
+where the domain $\Omega \subset \mathbb{R}^{DIM}$ is given as a set of inequalities,
+$T$ is an optional mapping with Jacobian determinant $\det J_T$, and $f$ is a formula.
 
 The domain is covered by a uniform grid on its bounding box; the elements cut by the
 boundary are refined by recursive bisection. On each element a tensor product of a
@@ -43,12 +41,12 @@ A key may appear in only one of the two.
 | Option | File key | Meaning | Default |
 |---|---|---|---|
 | `-c, --config` | | Config file, one `key = value` per line, `#` for comments | |
-| `-f, --function` | `function` | Integrand f | required |
+| `-f, --function` | `function` | Integrand $f$ | required |
 | `-d, --domain` | `domain` | Inequalities separated by commas | required |
 | `-b, --box` | `box` | Bounding box `xmin xmax ymin ymax` | required |
 | `--cells` | `cells` | Grid cells: one number, or one per direction | `1` |
-| `-t, --mapping` | `mapping` | Components of T, separated by commas | `x, y` |
-| `-j, --jacobian` | `jacobian` | det J_T | `1` |
+| `-t, --mapping` | `mapping` | Components of $T$, separated by commas | `x, y` |
+| `-j, --jacobian` | `jacobian` | $\det J_T$ | `1` |
 | `-m, --method` | `method` | `Midpoint`, `Trapezoid` or `Cavalieri` | `Midpoint` |
 | `--depth` | `depth` | Maximum refinement depth (0 to 20) | `5` |
 | `-o, --output` | `output` | `CLI` or `File` | `CLI` |
@@ -57,14 +55,14 @@ A key may appear in only one of the two.
 `-h` prints the help, `-v` the version. Method and output names ignore case.
 Formulas use `x, y, z` as variables and the tinyexpr syntax: write `2*x`, not `2x`.
 
-**Example 1, command line.** Integral of xy on the unit square (exact value 0.25):
+**Example 1, command line.** Integral of $xy$ on the unit square (exact value 0.25):
 
 ```bash
 ./build/integrate -f "x*y" -d "0 <= x <= 1, 0 <= y <= 1" -b "0 1 0 1" -m Cavalieri
 ```
 
 **Example 2, config file with a mapping.** Area of the unit disk in polar
-coordinates, T(r, θ) = (r cos θ, r sin θ), det J_T = r (exact value π):
+coordinates, $T(r,\theta) = (r\cos\theta,\ r\sin\theta)$, $\det J_T = r$ (exact value $\pi$):
 
 ```ini
 # disk.cfg
@@ -92,10 +90,10 @@ method   = Cavalieri
 2. **Parse.** `Function`, `Domain` and `Mapping` are built from the strings of the
    `Config` through `ExpressionParser`. `Domain` splits the box into a uniform grid.
 3. **Quadrature rule.** `createAxis` builds one `QuadAxis` per direction;
-   `QuadMethod` takes their tensor product on the reference element [-1, 1]^DIM.
+   `QuadMethod` takes their tensor product on the reference element $[-1,1]^{DIM}$.
 4. **Assemble and solve.** `Geometry` keeps the grid elements inside the domain and
    refines the boundary ones. `Problem` maps the reference quadrature points onto each
-   element and then through T. `Solver` returns Σ_k w_k f(y_k).
+   element and then through $T$. `Solver` returns $\sum_k w_k\, f(\mathbf{y}_k)$.
 5. **Write.** `createOutputWriter` returns a `CliWriter` or a `FileWriter`, which
    writes the result.
 
@@ -116,7 +114,7 @@ The full interface is in the Doxygen documentation.
 | `parser/` | `ExpressionParser`, `Expression`, `Constraint`, splitting helpers, `ParseError` | Text → callable functions and inequality systems |
 | `domains/` | `Point`, `EvalPoint`, `Element`, `Domain` | Geometry: points, hyper-rectangles, domain |
 | `functions/` | `Function`, `Mapping` | Integrand, change of variables and Jacobian |
-| `quad/` | `QuadAxis` ◄ `Midpoint`, `Trapezoid`, `Cavalieri`; `createAxis` | 1D rules on [-1, 1] |
+| `quad/` | `QuadAxis` ◄ `Midpoint`, `Trapezoid`, `Cavalieri`; `createAxis` | 1D rules on $[-1,1]$ |
 | `solving/` | `QuadMethod`, `Geometry`, `Problem`, `Solver` | Tensor product, refinement, assembly, sum |
 | `output/` | `OutputWriter` ◄ `CliWriter`, `FileWriter`; `createOutputWriter` | Where the result goes |
 
@@ -126,7 +124,7 @@ Design choices:
   output are chosen by the user, so `QuadAxis` and `OutputWriter` are abstract classes
   created by a factory and owned through `std::unique_ptr`.
 - **Templates where the choice is known at compile time.** The dimension fixes the size
-  of `Point` (`std::array<double, DIM>`) and the 2^DIM vertices of an `Element`.
+  of `Point` (`std::array<double, DIM>`) and the $2^{DIM}$ vertices of an `Element`.
 - **Composition over inheritance.** `EvalPoint` holds a `Point` and a weight: a weighted
   point is not a special kind of point.
 - **Point arithmetic as free operators**, so that `a * p` and `p * a` are symmetric.
@@ -149,13 +147,13 @@ GoogleTest, one executable, 15 files:
 | Area | What is checked |
 |---|---|
 | `Point` | `+`, `-`, scalar `*` and `/` in 1D and 3D; `a*p == p*a` |
-| `Element` | min/max corners, subdivision into 2^DIM half-sized children, wrong vertex count |
-| 1D rules | weights sum to the interval length; Midpoint exact on linear functions; Trapezoid not exact on x²; Cavalieri exact on cubics, not on quartics |
-| `QuadMethod` | N^DIM points and weights summing to 2^DIM in 1D, 2D, 3D; Cavalieri exact on x²y² |
+| `Element` | min/max corners, subdivision into $2^{DIM}$ half-sized children, wrong vertex count |
+| 1D rules | weights sum to the interval length; Midpoint exact on linear functions; Trapezoid not exact on $x^2$; Cavalieri exact on cubics, not on quartics |
+| `QuadMethod` | $N^{DIM}$ points and weights summing to $2^{DIM}$ in 1D, 2D, 3D; Cavalieri exact on $x^2y^2$ |
 | Parser | formula evaluation, operator precedence, constants, invalid input, chained and strict/non-strict inequalities |
 | `Domain`, `Geometry` | grid on the box, membership, invalid box, depth too large |
 | `Function`, `Mapping` | evaluation, identity mapping, wrong number of components |
-| `Solver` | ∫_[0,1]² xy = 0.25 (to 1e-10); area of the unit disk in polar coordinates = π (to 1e-3) |
+| `Solver` | $\int_{[0,1]^2} xy = 0.25$ (to $10^{-10}$); area of the unit disk in polar coordinates $= \pi$ (to $10^{-3}$) |
 | `ConfigReader` | file and command line, defaults, comments, repeated or unknown keys, invalid values |
 | `OutputWriter` | CLI and file writers, bad path, factory |
 
@@ -168,12 +166,11 @@ GoogleTest, one executable, 15 files:
 - **Small features can be lost.** An element with no vertex inside is dropped without
   refinement, so parts of the domain smaller than a grid cell may be missed. Use more
   `cells` to refine the initial grid more.
-- **Cost.** Each level can multiply the boundary elements by 2^DIM; the depth is
+- **Cost.** Each level can multiply the boundary elements by $2^{DIM}$; the depth is
   limited to 20.
 - **Fixed dimension.** `DIM = 2` is a compile-time constant in `main.cpp`.
 - **No check on the mapping.** The program does not check that `jacobian` is the
-  determinant of the Jacobian of `mapping`, nor that T is injective. This checkes are left to the user.
-  
+  determinant of the Jacobian of `mapping`, nor that $T$ is injective. This checkes are left to the user.
 - **Errors outside the reader.** Only `ConfigError` is caught in `main`; an invalid
   formula or box stops the program with an uncaught exception.
 
