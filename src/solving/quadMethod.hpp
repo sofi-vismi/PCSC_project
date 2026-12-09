@@ -117,7 +117,7 @@ private:
         // Initialize the multidimensional evaluation points.
         std::vector<EvalPoint<DIM>> unit(totalPoints);
 
-        // Build the Cartesian product.
+        // bu the Cartesian product.
         for (std::size_t k = 0; k < totalPoints; ++k) {
 
             double weight = 1.0;

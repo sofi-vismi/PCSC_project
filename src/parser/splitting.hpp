@@ -40,7 +40,7 @@ struct Chain {
  * @param s Text to check.
  * @throws ParseError If a `)` has no matching `(`, or a `(` is never closed.
  */
-inline void CheckParentheses(const std::string& s) {
+inline void checkParentheses(const std::string& s) {
 
     int depth = 0;
 
@@ -67,9 +67,9 @@ inline void CheckParentheses(const std::string& s) {
  * @return The pieces, in order. A string without top-level comma gives one piece.
  * @throws ParseError If the parentheses of @p s are not balanced.
  */
-inline std::vector<std::string> SplitTopLevelCommas(const std::string& s) {
+inline std::vector<std::string> splitTopLevelCommas(const std::string& s) {
 
-    CheckParentheses(s);
+    checkParentheses(s);
 
     std::vector<std::string> output;
     std::string current_part;
@@ -100,7 +100,7 @@ inline std::vector<std::string> SplitTopLevelCommas(const std::string& s) {
  */
 inline Chain SplitComparisons(const std::string& s) {
 
-    CheckParentheses(s);
+    checkParentheses(s);
 
     Chain chain;
     std::string current_part;
@@ -140,7 +140,7 @@ inline Chain SplitComparisons(const std::string& s) {
  * @param b Right-hand value.
  * @return The truth value of `a <comparator> b`.
  */
-inline bool EvaluateComparison(Comparator comparator, double a, double b) {   
+inline bool evaluateComparison(Comparator comparator, double a, double b) {   
 
     switch (comparator) {
         case Comparator::LessThan: return a < b;

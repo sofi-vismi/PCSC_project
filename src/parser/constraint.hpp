@@ -28,7 +28,7 @@ struct Constraint {
      * @return true if the inequality holds at @p p.
      */
     bool operator()(const Point<DIM>& p) const { 
-        return EvaluateComparison(comparator, leftHandSide(p), rightHandSide(p)); 
+        return evaluateComparison(comparator, leftHandSide(p), rightHandSide(p)); 
     }
 };
 
