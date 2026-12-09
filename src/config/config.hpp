@@ -40,6 +40,7 @@ struct Config {
     /// Largest accepted depth: the number of elements can grow by 2^DIM per level.
     static constexpr std::size_t kMaxDepth = 20;
 
+    std::size_t dim = 2;                    ///< Dimension of the problem: 1, 2 or 3.
     InputFormat input = InputFormat::CLI;   ///< Where the parameters were read.
     std::string function;                   ///< Integrand, e.g. `x^2 + y`.
     std::string domain;                     ///< Domain as inequalities, e.g. `0 <= x <= 1, 0 <= y <= 1`.

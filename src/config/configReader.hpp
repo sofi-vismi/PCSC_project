@@ -68,12 +68,12 @@ public:
      *
      * @param argc Argument count, as given to main.
      * @param argv Arguments, as given to main.
-     * @param dim Dimension of the problem, used to check the box size.
+     * @param defaultDim Dimension used when dim is not given.
      * @return The checked configuration.
      * @throw ConfigError If an argument, the file or a value is invalid;
      *        the message ends with the usage text.
      */
-    static Config read(int argc, char** argv, std::size_t dim) {
+    static Config read(int argc, char** argv, std::size_t defaultDim = 2) {
 
         argparse::ArgumentParser program("integrate", INTEGRATE_VERSION);
         addArguments(program);
@@ -94,7 +94,7 @@ public:
                 }
             }
 
-            Config config = toConfig(mergeValues(file_values, cli_values), dim);
+            Config config = toConfig(mergeValues(file_values, cli_values), defaultDim);
             config.input = path ? InputFormat::File : InputFormat::CLI;
             return config;
         }
@@ -167,12 +167,20 @@ public:
     /**
      * @brief Converts raw values into a Config, with defaults for missing keys.
      * @param values Raw values, by key.
-     * @param dim Dimension of the problem: a box needs 2*dim numbers.
+     * 
+     * The key `dim` is read first, because box, cells and the default
+     * mapping depend on it.
+     *
+     * @param defaultDim Dimension used when `dim` is not given.
      * @throw ConfigError If a required key is missing or a value is invalid.
      */
-    static Config toConfig(const Values& values, std::size_t dim) {
+    static Config toConfig(const Values& values, std::size_t defaultDim = 2) {
         Config config;
+        const auto dim_entry = values.find("dim");
+        config.dim = (dim_entry != values.end()) ? parseDim(dim_entry->second) : defaultDim;
+        const std::size_t dim = config.dim;
         config.cells.assign(dim, 1);
+        config.mapping = identityMapping(dim);
 
         for (const char* key : {"function", "domain"}) {
             if (!values.contains(key)) {
@@ -219,7 +227,8 @@ public:
 private:
 
     /// Command line option and config file key of each parameter.
-    static constexpr std::array<std::pair<const char*, const char*>, 10> kOptions{{
+    static constexpr std::array<std::pair<const char*, const char*>, 11> kOptions{{
+        {"--dim", "dim"},
         {"--function", "function"},
         {"--domain", "domain"},
         {"--box", "box"},
@@ -236,6 +245,8 @@ private:
     static void addArguments(argparse::ArgumentParser& program) {
         program.add_argument("-c", "--config")
             .help("Config file with one 'key = value' per line.");
+        program.add_argument("--dim")
+            .help("Dimension of the problem: 1, 2 or 3. Default: 2.");
         program.add_argument("-f", "--function")
             .help("Input function as a formula, e.g. x^2+2x.");
         program.add_argument("-d", "--domain")
@@ -245,7 +256,7 @@ private:
         program.add_argument("--cells")
             .help("Grid cells per direction: one number for all, or one per direction, e.g. \"4 8\". Default: 1.");
         program.add_argument("-t", "--mapping")
-            .help("Input the mapping components, separated by commas, e.g. x, y. Default: x, y.");
+            .help("Input the mapping components, separated by commas, e.g. x, y. Default: identity (x | x, y | x, y, z)");
         program.add_argument("-j", "--jacobian")
             .help("Input the determinant of the Jacobian of the mapping, e.g. 1 or 6*x*y. Default: 1.");
         program.add_argument("-m", "--method")
@@ -277,6 +288,22 @@ private:
         return depth;
     }
 
+    
+    /** @brief Parses the dimension, 1, 2 or 3. @throw ConfigError Otherwise. */
+    static std::size_t parseDim(const std::string& text) {
+        if (text == "1") return 1;
+        if (text == "2") return 2;
+        if (text == "3") return 3;
+        throw ConfigError("Invalid dim '" + text + "': expected 1, 2 or 3.");
+    }
+
+    /** @brief Identity mapping in the variables x, y, z. */
+    static std::string identityMapping(std::size_t dim) {
+        if (dim == 1) return "x";
+        if (dim == 2) return "x, y";
+        return "x, y, z";
+    }
+    
     /** @brief Parses `2*dim` numbers separated by spaces. @throw ConfigError Otherwise. */
     static std::vector<double> parseBox(const std::string& text, std::size_t dim) {
         std::istringstream stream(text);
