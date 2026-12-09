@@ -172,3 +172,41 @@ TEST(ConfigReaderTest, ReportsCommandLineErrors) {
     EXPECT_NE(errorOf([] { readArgs({"-f", "x", "-d", "0<x<1", "--colour", "red"}); }).find("Usage:"),
               std::string::npos);
 }
+
+// cells: one number for all directions, or one per direction; 1 by default.
+TEST(ConfigReaderTest, ParsesCells) {
+    const ConfigReader::Values base{{"function", "x"}, {"domain", "0<x<1"}};
+    auto with = [&](const std::string& key, const std::string& value) {
+        ConfigReader::Values values = base;
+        values[key] = value;
+        return values;
+    };
+    EXPECT_EQ(ConfigReader::toConfig(with("cells", "4"), 2).cells, (std::vector<std::size_t>{4, 4}));
+    EXPECT_EQ(ConfigReader::toConfig(with("cells", "4 8"), 2).cells, (std::vector<std::size_t>{4, 8}));
+    EXPECT_EQ(ConfigReader::toConfig(base, 2).cells, (std::vector<std::size_t>{1, 1}));
+    EXPECT_THROW(ConfigReader::toConfig(with("cells", "0"), 2), ConfigError);
+    EXPECT_THROW(ConfigReader::toConfig(with("cells", "-1"), 2), ConfigError);
+    EXPECT_THROW(ConfigReader::toConfig(with("cells", "four"), 2), ConfigError);
+    EXPECT_THROW(ConfigReader::toConfig(with("cells", "1 2 3"), 2), ConfigError);
+}
+
+
+// dim: 1, 2 or 3, read before box and cells; the default mapping follows it.
+TEST(ConfigReaderTest, ParsesDimension) {
+    const ConfigReader::Values base{{"function", "x"}, {"domain", "0<x<1"}};
+    auto with = [&](const std::string& key, const std::string& value) {
+        ConfigReader::Values values = base;
+        values[key] = value;
+        return values;
+    };
+    EXPECT_EQ(ConfigReader::toConfig(base).dim, 2u);
+    ConfigReader::Values values_3d = with("dim", "3");
+    values_3d["box"] = "0 1 0 1 0 1";
+    const Config config_3d = ConfigReader::toConfig(values_3d);
+    EXPECT_EQ(config_3d.dim, 3u);                                   // dim letto
+    EXPECT_EQ(config_3d.box.size(), 6u);                            // box accettata con 2·3 numeri
+    EXPECT_EQ(config_3d.cells, (std::vector<std::size_t>{1, 1, 1})); // default delle celle in 3D
+    EXPECT_EQ(config_3d.mapping, "x, y, z");                        // mapping identità in 3D1, 1, 1}));
+    EXPECT_THROW(ConfigReader::toConfig(with("dim", "4")), ConfigError);
+    EXPECT_THROW(ConfigReader::toConfig(with("dim", "x")), ConfigError);
+}
