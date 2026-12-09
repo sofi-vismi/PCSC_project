@@ -148,10 +148,7 @@ object built before them.
 The `QuadAxis` objects are owned by `std::unique_ptr`s in `main`. `Problem` keeps
 copies of the small objects, `QuadMethod` and `Mapping`.
 
-Each referenced object must outlive the object that refers to it. When changing the code, never pass a
-temporary to these constructors or return these objects from a function: the
-reference would dangle.
-
+Each referenced object must outlive the object that refers to it. 
 
 ### Naming conventions
 
@@ -215,3 +212,20 @@ GoogleTest, one executable, 15 files:
   the test "is this point inside?", stored as a `std::function<bool(const Point&)>`.
   Any inside-test fits, e.g. a level set or a point-in-polygon test on a closed
   boundary mesh.
+
+  ## 8. Use of AI assistance
+## 8. Use of AI assistance
+
+During the project we used LLM assistants, ChatGPT (OpenAI) and Claude (Anthropic),
+as tools under our control and aligned with the goals of the course.
+
+| Part | How the LLMs were used |
+|---|---|
+| `README.md` | First draft generated from our code, then edited by us |
+| `tests/` | Suggested test cases; some code was generated, then reviewed and adapted by us |
+| Code design and architecture | Discussed our proposal of class structures, interfaces and design choices; suggestions were critically evaluated by us |
+| Implementation support | Assisted with individual C++ implementations and code modifications, which were reviewed and integrated by us |
+| Small code changes | Renaming, uniform conventions |
+| Doxygen documentation | Formatted our comments |
+
+More generally, we used LLMs as supplementary tools throughout development to discuss implementation choices, clarify numerical and programming concepts, identify potential bugs, check naming consistency, find typos and improve code readability. All generated suggestions and code were reviewed, tested and adapted by us, and the final implementation and design decisions remained our responsibility.
