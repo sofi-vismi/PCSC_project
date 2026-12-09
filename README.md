@@ -61,24 +61,40 @@ Formulas use `x, y, z` as variables and the tinyexpr syntax: write `2*x`, not `2
 ./build/integrate -f "x*y" -d "0 <= x <= 1, 0 <= y <= 1" -b "0 1 0 1" -m Cavalieri
 ```
 
+```bash
+Function : x*y
+Domain   : 0 <= x <= 1, 0 <= y <= 1
+Mapping  : x, y
+Depth    : 5
+Integral = 0.25
+```
+
 **Example 2, config file with a mapping.** Area of the unit disk in polar
 coordinates, $T(r,\theta) = (r\cos\theta,\ r\sin\theta)$, $\det J_T = r$ (exact value $\pi$):
 
 ```ini
-# disk.cfg
+# examples/polar.cfg
 function = 1
 domain   = 0 <= x <= 1, 0 <= y <= 2*pi
 box      = 0 1 0 6.2832
+cells    = 
+depth    = 0
 mapping  = x*cos(y), x*sin(y)
 jacobian = x
 method   = Cavalieri
 ```
 
 ```bash
-./build/integrate -c disk.cfg --cells 8 --depth 6
+./build/integrate -c examples/polar.cfg
 ```
 
-<!-- TODO: let's put the example files in examples/ and paste the real output here -->
+```bash
+Function : 1
+Domain   : 0 <= x <= 1, 0 <= y <= 2*pi
+Mapping  : x*cos(y), x*sin(y)
+Depth    : 0
+Integral = 3.14159
+```
 
 ## 3. Program flow
 
@@ -213,7 +229,6 @@ GoogleTest, one executable, 15 files:
   Any inside-test fits, e.g. a level set or a point-in-polygon test on a closed
   boundary mesh.
 
-  ## 8. Use of AI assistance
 ## 8. Use of AI assistance
 
 During the project we used LLM assistants, ChatGPT (OpenAI) and Claude (Anthropic),
