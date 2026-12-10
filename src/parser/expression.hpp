@@ -72,7 +72,7 @@ class Expression {
                 std::unique_ptr<Impl> p_new_impl = compile(other.mText);
                 mpImpl = std::move(p_new_impl);
                 mText = other.mText;
-            };
+            }
             return *this;
         }
 
@@ -91,7 +91,7 @@ class Expression {
 
             for (std::size_t i = 0; i < DIM; ++i) {
                 mpImpl->coords[i] = p[i];
-            };
+            }
 
             return te_eval(mpImpl->pExpr);
         }
@@ -133,13 +133,7 @@ class Expression {
 
             for (std::size_t i = 0; i < DIM; ++i) {
                 variables.push_back({coordinate_names[i], &p_impl->coords[i], TE_VARIABLE, nullptr});
-            };
-
-            /*
-            for (const auto& f : GetExtraFunctions()) {
-                variables.push_back(f);
-            };
-            */
+            }
 
             int error_position = 0;
 
@@ -147,7 +141,7 @@ class Expression {
 
             if (!p_impl->pExpr) {
                 throw ParseError("syntax error in '" + text + "' near position " + std::to_string(error_position));
-            };
+            }
 
             return p_impl;
         }
@@ -167,7 +161,7 @@ class Expression {
 
             if (s.find_first_of("<>=!") != std::string::npos) {
                 throw ParseError("comparison operators are not allowed here: '" + s + "'");
-            }; 
+            } 
 
             const std::size_t n = s.size();
 
@@ -181,12 +175,12 @@ class Expression {
                 if (!belongs_to_word(i)) { 
                     ++i; 
                     continue; 
-                };
+                }
 
                 std::size_t j = i;
                 while (j < n && belongs_to_word(j)) {
                     ++j;           
-                };
+                }
 
                 const std::string word = s.substr(i, j - i);
 
@@ -194,7 +188,7 @@ class Expression {
                     std::size_t k = j;
                     while (k < n && std::isspace(static_cast<unsigned char>(s[k]))) {
                         ++k;
-                    };
+                    }
 
                     if (k >= n || s[k] != '(')
                         throw ParseError("unknown identifier '" + word + "' (functions need parentheses)");
@@ -202,20 +196,6 @@ class Expression {
                 i = j;
             }
         }
-
-        // Functions added to tinyexpr's built-ins. Add yours here.
-        /*
-        static double ComputeSign(double a) { 
-            return std::isnan(a) ? a : double((a > 0) - (a < 0));
-        };
-
-        static const std::vector<te_variable>& GetExtraFunctions() {
-            static const std::vector<te_variable> f = {
-                {"sign", reinterpret_cast<const void*>(&ComputeSign), TE_FUNCTION1 | TE_FLAG_PURE, nullptr},
-            };
-            return f;
-        }
-        */
 
         std::string mText;              ///< Source text, kept to recompile on copy.
         std::unique_ptr<Impl> mpImpl;   ///< Compiled expression and its variables.

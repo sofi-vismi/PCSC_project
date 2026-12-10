@@ -86,7 +86,7 @@ class ExpressionParser {
         typename ResultOf<FunctionKind, DIM>::type build(FunctionKind, const std::string& s) const {
             if (splitTopLevelCommas(s).size() != 1) {  
                 throw ParseError("',' is not allowed in a function: '" + s + "'");
-            };
+            }
             return Expression<DIM>(s);
         }
 
@@ -113,8 +113,8 @@ class ExpressionParser {
                         Expression<DIM>(chain.operands[i + 1]), 
                         chain.comparators[i]
                     });
-                };
-            };
+                }
+            }
 
             return [constraints](const Point<DIM>& p) {
                 return std::all_of(

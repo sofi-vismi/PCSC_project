@@ -186,7 +186,7 @@ GoogleTest, one executable, 16 files:
 | `Point` | `+`, `-`, scalar `*` and `/` in 1D and 3D; `a*p == p*a` |
 | `Element` | min/max corners, subdivision into $2^{DIM}$ half-sized children, wrong vertex count |
 | 1D rules | weights sum to the interval length; Midpoint exact on linear functions; Trapezoid not exact on $x^2$; Cavalieri exact on cubics, not on quartics |
-| `QuadMethod` | $N^{DIM}$ points and weights summing to $2^{DIM}$ in 1D, 2D, 3D; Cavalieri exact on $x^2y^2$ |
+| `QuadMethod` | number of points; weights summing to $2^{DIM}$ in 1D, 2D, 3D; Cavalieri exact on $x^2y^2$ |
 | Parser | formula evaluation, operator precedence, constants, invalid input, chained and strict/non-strict inequalities |
 | `Domain`, `Geometry` | grid on the box, membership, invalid box, depth too large |
 | `Function`, `Mapping` | evaluation, identity mapping, wrong number of components |
@@ -194,8 +194,8 @@ GoogleTest, one executable, 16 files:
 | `ConfigReader` | file and command line, defaults, comments, repeated or unknown keys, invalid values |
 | `OutputWriter` | CLI and file writers, bad path, factory |
 
-**Convergence** (`tests/test_convergence.cpp`):
-
+**Convergence** 
+(`tests/test_convergence.cpp`):
 The convergence rate has been checked explicitly for all three rules on a smooth integrand: order 2 for Midpoint 
 and Trapezoid, order 4 for Cavalieri. Inside the domain the rule keeps its order; the curved or slanted boundary 
 limits the total error to first order.
@@ -204,7 +204,8 @@ limits the total error to first order.
 
 - **First-order error at curved boundaries.** At maximum depth a boundary element is
   kept whole if at least half of its vertices are inside, and dropped otherwise. This is a heuristic choice, not
-   one dictated by theoretical results.
+   one dictated by theoretical results, and it limits the
+  convergence to first order, whatever the order of the quadrature rule.
 - **Small features can be lost.** An element with no vertex inside is dropped without
   refinement, so parts of the domain smaller than a grid cell may be missed. Use more
   `cells` to refine the initial grid more.

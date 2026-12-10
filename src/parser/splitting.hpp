@@ -49,12 +49,12 @@ inline void CheckParentheses(const std::string& s) {
         if (c == ')') --depth;
         if (depth < 0) {
             throw ParseError("unbalanced parentheses in '" + s + "': ')' without matching '('");
-        };
+        }
     }
 
     if (depth != 0) {
         throw ParseError("unbalanced parentheses in '" + s + "': missing ')'");
-    };
+    }
 }
 
 /**
@@ -126,7 +126,7 @@ inline Chain splitComparisons(const std::string& s) {
 
     if (chain.comparators.empty()) {
         throw ParseError("no comparison operator in '" + s + "'");
-    };
+    }
 
     return chain;
 

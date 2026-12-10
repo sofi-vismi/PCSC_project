@@ -1,12 +1,8 @@
 
+/*  check a + b, a - b, 2.0 * a == a * 2.0, a / 2.0, */
+
 #include <gtest/gtest.h>
-
 #include "point.hpp"
-
-/*  check a + b, a - b, 2.0 * a == a * 2.0, a / 2.0,
- */
-
-
 
 // Addition sums the points coordinate by coordinate.
 TEST(PointTest, AdditionDim1) {

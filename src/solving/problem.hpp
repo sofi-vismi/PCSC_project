@@ -145,12 +145,8 @@ private:
      */
     void mapMyPoints(std::vector<EvalPoint<DIM>>& points) const {
         for (auto& p : points) {
-            // The Jacobian is evaluated at the point before mapping it.
-            /*
-            p.weight *= mMap.jacobianDeterminant(p.point.getCoordinates());
-            p.point = mMap.mapPoint(p.point.getCoordinates());
-            */
             
+            // The Jacobian is evaluated at the point before mapping it.
             p.weight *= mMap.jacobianDeterminant(p.point);
             p.point = mMap.mapPoint(p.point);
         }
