@@ -4,10 +4,12 @@
 #include <fstream>
 #include <sstream>
 #include <string>
+#include <vector>
 
 #include "cliWriter.hpp"
 #include "fileWriter.hpp"
 #include "outputFactory.hpp"
+#include "configReader.hpp"
 
 namespace {
 
