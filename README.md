@@ -129,11 +129,11 @@ The full interface is in the Doxygen documentation.
 | Folder | Classes | Role |
 |---|---|---|
 | `config/` | `Config`, `ConfigReader`, `ConfigError` | Parameters of one run, read and checked |
-| `parser/` | `ExpressionParser`, `Expression`, `Constraint`, splitting helpers, `ParseError` | Text → callable functions and inequality systems |
-| `domains/` | `Point`, `EvalPoint`, `Element`, `Domain` | Geometry: points, hyper-rectangles, domain |
+| `parser/` | `ExpressionParser`, `Expression`, `Constraint`, splitting helpers, `ParseError` | Text to callable functions and inequality systems |
+| `domains/` | `Point`, `EvalPoint`, `Element`, `Domain` | Points, hyper-rectangles, domain |
 | `functions/` | `Function`, `Mapping` | Integrand, change of variables and Jacobian |
 | `quad/` | `QuadAxis` ◄ `Midpoint`, `Trapezoid`, `Cavalieri`; `createAxis` | 1D rules on $[-1,1]$ |
-| `solving/` | `QuadMethod`, `Geometry`, `Problem`, `Solver` | Tensor product, refinement, assembly, sum |
+| `solving/` | `QuadMethod`, `Geometry`, `Problem`, `Solver` | Tensor product, domain refinement, assembly, sum |
 | `output/` | `OutputWriter` ◄ `CliWriter`, `FileWriter`; `createOutputWriter` | Where the result goes |
 | `errors/` | `IntegrationError` | Base class of all errors caused by the user's input |
 Design choices:
@@ -147,7 +147,7 @@ Design choices:
   point is not a special kind of point.
 - **One executable.** The behaviour changes through the readers, without recompiling.
 
-![Class diagram](images/class_hierarchy.png){html: width=95%}
+![Class diagram](images/class_hierarchy.png){html: width=100%}
 
 ### Ownership and lifetimes
 
@@ -179,7 +179,7 @@ with `p`. Methods are in `lowerCamelCase` and start with a verb (`getMin`,
 ctest --test-dir build          # or ./build/tests/unit_tests
 ```
 
-GoogleTest, one executable, 15 files:
+GoogleTest, one executable, 16 files:
 
 | Area | What is checked |
 |---|---|
@@ -196,19 +196,15 @@ GoogleTest, one executable, 15 files:
 
 **Convergence** (`tests/test_convergence.cpp`):
 
-| Case | Error | Observed order |
-|---|---|---|
-| Midpoint, $\int_0^1 x^2$, 4 → 16 cells | 5.2e-3 → 3.3e-4 | 2 (ratio 16) |
-| Unit disk, 8×8 cells, depth 2/4/6/8 | 6.2e-2, 2.1e-2, 6.1e-3, 1.5e-3 | 1 in $h$ (÷4 every 2 levels) |
-| Triangle, depth 2/4/6/8 | 3.1e-2, 7.8e-3, 2.0e-3, 4.9e-4 | 1 in $h$ |
-
-Inside the domain the rule keeps its order; the curved or slanted boundary limits the
-total error to first order.
+The convergence rate has been checked explicitly for all three rules on a smooth integrand: order 2 for Midpoint 
+and Trapezoid, order 4 for Cavalieri. Inside the domain the rule keeps its order; the curved or slanted boundary 
+limits the total error to first order.
 
 ## 6. Limitations and known problems
 
 - **First-order error at curved boundaries.** At maximum depth a boundary element is
-  kept whole if at least half of its vertices are inside, and dropped otherwise. This is a heuristic choice, not one dictated by theoretical results.
+  kept whole if at least half of its vertices are inside, and dropped otherwise. This is a heuristic choice, not
+   one dictated by theoretical results.
 - **Small features can be lost.** An element with no vertex inside is dropped without
   refinement, so parts of the domain smaller than a grid cell may be missed. Use more
   `cells` to refine the initial grid more.

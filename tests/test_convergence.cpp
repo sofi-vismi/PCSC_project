@@ -51,6 +51,21 @@ TEST(ConvergenceTest, MidpointIsSecondOrderOnGrid) {
     const double error_16 = std::abs(integrate<2>("x^2", kSquare, {0, 1, 0, 1}, {16, 16}, 0, Method::Midpoint, "x, y") - exact);
     EXPECT_NEAR(error_4 / error_16, 16.0, 1e-6);
 }
+// Trapezoid is of order 2: 4 times more cells per direction, error divided by 16.
+TEST(ConvergenceTest, TrapezoidIsSecondOrderOnGrid) {
+    const double exact = 1.0 / 3.0;
+    const double error_4 = std::abs(integrate<2>("x^2", kSquare, {0, 1, 0, 1}, {4, 4}, 0, Method::Trapezoid, "x, y") - exact);
+    const double error_16 = std::abs(integrate<2>("x^2", kSquare, {0, 1, 0, 1}, {16, 16}, 0, Method::Trapezoid, "x, y") - exact);
+    EXPECT_NEAR(error_4 / error_16, 16.0, 1e-6);
+}
+
+// Cavalieri is of order 4: 4 times more cells per direction, error divided by 256.
+TEST(ConvergenceTest, CavalieriIsFourthOrderOnGrid) {
+    const double exact = 1.0 / 5.0;
+    const double error_4 = std::abs(integrate<2>("x^4", kSquare, {0, 1, 0, 1}, {4, 4}, 0, Method::Cavalieri, "x, y") - exact);
+    const double error_16 = std::abs(integrate<2>("x^4", kSquare, {0, 1, 0, 1}, {16, 16}, 0, Method::Cavalieri, "x, y") - exact);
+    EXPECT_NEAR(error_4 / error_16, 256.0, 1e-3);
+}
 
 // Curved boundary: the error decreases with depth and the area tends to pi.
 TEST(ConvergenceTest, DiskAreaConvergesWithDepth) {

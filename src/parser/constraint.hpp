@@ -19,7 +19,8 @@ namespace mp {
  */
 template <std::size_t DIM>
 struct Constraint {
-    Expression<DIM> leftHandSide, rightHandSide;    ///< Both sides of the inequality.
+    Expression<DIM> leftHandSide,                   ///< Left side of the inequality.
+                    rightHandSide;                  ///< Right side of the inequality.
     Comparator comparator;                          ///< Operator between the two sides.
 
     /**

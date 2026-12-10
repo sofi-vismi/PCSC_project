@@ -44,12 +44,12 @@ template <class Kind, std::size_t DIM> struct ResultOf;
 
 /** @brief A parsed function is a `std::function` returning a `double`. */
 template <std::size_t DIM> struct ResultOf<FunctionKind, DIM> {
-    using type = std::function<double(const Point<DIM>&)>;
+    using type = std::function<double(const Point<DIM>&)>;      ///< The parsed callable type.
 };
 
 /** @brief Parsed inequalities are a `std::function` returning a `bool`. */
 template <std::size_t DIM> struct ResultOf<InequalitiesKind, DIM> {
-    using type = std::function<bool(const Point<DIM>&)>;
+    using type = std::function<bool(const Point<DIM>&)>;        ///< The parsed callable type.
 };
 
 /**

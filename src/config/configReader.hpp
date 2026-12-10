@@ -33,7 +33,8 @@
 #include "integrationError.hpp"
 
 #ifndef INTEGRATE_VERSION
-#define INTEGRATE_VERSION "unknown"
+/** @brief Version string shown by --version; set by CMake, "unknown" otherwise. */
+#define INTEGRATE_VERSION "unknown" 
 #endif
 
 /**
