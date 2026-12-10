@@ -30,6 +30,7 @@
 #include <utility>
 
 #include "config.hpp"
+#include "integrationError.hpp"
 
 #ifndef INTEGRATE_VERSION
 #define INTEGRATE_VERSION "unknown"
@@ -40,9 +41,9 @@
  *
  * Carries a human-readable message, available through what().
  */
-class ConfigError : public std::runtime_error {
+class ConfigError : public IntegrationError {
     public:
-        using std::runtime_error::runtime_error;
+        using IntegrationError::IntegrationError;
 };
 
 /**

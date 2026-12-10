@@ -1,8 +1,6 @@
 /** Mapping: components, Jacobian, number of components. */
 #include <gtest/gtest.h>
 
-#include <stdexcept>
-
 #include "mapping.hpp"
 
 // The identity mapping leaves the point unchanged, with Jacobian 1.
@@ -27,6 +25,6 @@ TEST(MappingTest, EvaluatesComponentsAndJacobian) {
 
 // A 2D mapping needs exactly 2 components.
 TEST(MappingTest, RejectsWrongNumberOfComponents) {
-    EXPECT_THROW(Mapping<2>("x", "1"), std::invalid_argument);
-    EXPECT_THROW(Mapping<2>("x, y, x", "1"), std::invalid_argument);
+    EXPECT_THROW(Mapping<2>("x", "1"), mp::ParseError);
+    EXPECT_THROW(Mapping<2>("x, y, x", "1"), mp::ParseError);
 }

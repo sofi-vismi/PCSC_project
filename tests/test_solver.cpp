@@ -33,3 +33,13 @@ TEST(SolverTest, IntegratesWithPolarMapping) {
                                     "x*cos(y), x*sin(y)", "x");
     EXPECT_NEAR(result, M_PI, 1e-3);
 }
+
+// A domain outside the box leaves no evaluation point.
+TEST(SolverTest, RejectsEmptyDomain) {
+    EXPECT_THROW(integrate("x*y", "x > 5", {0.0, 1.0, 0.0, 1.0}, "x, y", "1"), SolverError);
+}
+
+// A function undefined on the domain gives a result that is not finite.
+TEST(SolverTest, RejectsNonFiniteIntegral) {
+    EXPECT_THROW(integrate("sqrt(x - 2)", "x < 2", {0.0, 1.0, 0.0, 1.0}, "x, y", "1"), SolverError);
+}

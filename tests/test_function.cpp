@@ -17,3 +17,8 @@ TEST(FunctionTest, EvaluatesFormula) {
 TEST(FunctionTest, RejectsInvalidFormula) {
     EXPECT_THROW(Function<2>("x*"), mp::ParseError);
 }
+
+// main catches every user error through the base class IntegrationError.
+TEST(FunctionTest, ParseErrorIsAnIntegrationError) {
+    EXPECT_THROW(Function<2>("x*"), IntegrationError);
+}
