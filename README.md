@@ -41,6 +41,7 @@ A key may appear in only one of the two.
 | Option | File key | Meaning | Default |
 |---|---|---|---|
 | `-c, --config` | | Config file, one `key = value` per line, `#` for comments | |
+| '--dim' | | Dimension of the problem: 1, 2 or 3 | 2 |
 | `-f, --function` | `function` | Integrand $f$ | required |
 | `-d, --domain` | `domain` | Inequalities separated by commas | required |
 | `-b, --box` | `box` | Bounding box `xmin xmax ymin ymax` | required |
@@ -77,7 +78,7 @@ coordinates, $T(r,\theta) = (r\cos\theta,\ r\sin\theta)$, $\det J_T = r$ (exact 
 function = 1
 domain   = 0 <= x <= 1, 0 <= y <= 2*pi
 box      = 0 1 0 6.2832
-cells    = 
+cells    = 8
 depth    = 0
 mapping  = x*cos(y), x*sin(y)
 jacobian = x
@@ -143,11 +144,9 @@ Design choices:
   of `Point` (`std::array<double, DIM>`) and the $2^{DIM}$ vertices of an `Element`.
 - **Composition over inheritance.** `EvalPoint` holds a `Point` and a weight: a weighted
   point is not a special kind of point.
-- **Point arithmetic as free operators**, so that `a * p` and `p * a` are symmetric.
 - **One executable.** The behaviour changes through the readers, without recompiling.
 
-<!-- TODO : Mermaid class diagram goes here. -->
-
+![Class diagram](images/class_hierarchy.png){html: width=85%}
 
 ### Ownership and lifetimes
 
@@ -205,7 +204,6 @@ GoogleTest, one executable, 15 files:
   `cells` to refine the initial grid more.
 - **Cost.** Each level can multiply the boundary elements by $2^{DIM}$; the depth is
   limited to 20.
-- **Fixed dimension.** `DIM = 2` is a compile-time constant in `main.cpp`.
 - **No check on the mapping.** The program does not check that `jacobian` is the
   determinant of the Jacobian of `mapping`, nor that $T$ is injective. This checkes are left to the user.
 - **Errors outside the reader.** Only `ConfigError` is caught in `main`; an invalid
@@ -219,7 +217,7 @@ GoogleTest, one executable, 15 files:
 - **New 1D rules.** A new rule, e.g. Gauss-Legendre, only needs a new subclass of
   `QuadAxis` that fills its points and weights on [-1, 1], plus one case in
   `createAxis`. No other class changes.
-- **Other dimensions.** The classes are templated on `DIM`, || ADD STUFF || note that 
+- **Other dimensions.** The classes are templated on `DIM`, integrals in any DIM finite dimensions should work. Note that 
   an element has 2^DIM vertices, so the cost grows quickly.
 - **Other integrands.** `Function` stores a `std::function<double(const Point&)>`:
   the solver only needs to evaluate f at a point. An integrand given by data, e.g.
