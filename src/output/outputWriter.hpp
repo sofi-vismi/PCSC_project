@@ -8,6 +8,17 @@
 #include <ostream>
 
 #include "config.hpp"
+#include "integrationError.hpp"
+
+/**
+ * @brief Error raised when the result cannot be written.
+ *
+ * Carries a human-readable message, available through what().
+ */
+class OutputError : public IntegrationError {
+    public:
+        using IntegrationError::IntegrationError;
+};
 
 /**
  * @brief Gives the result of one integration to the user.
@@ -25,7 +36,7 @@ public:
      * @brief Gives the result of one integration.
      * @param config Parameters of the run (function, domain, method...).
      * @param integral Computed value of the integral.
-     * @throw std::runtime_error If the result cannot be written.
+     * @throw OutputError If the result cannot be written.
      */
     virtual void giveResult(const Config& config, double integral) const = 0;
 

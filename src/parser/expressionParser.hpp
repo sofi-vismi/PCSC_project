@@ -84,7 +84,7 @@ class ExpressionParser {
          *         unbalanced parentheses or is invalid.
          */
         typename ResultOf<FunctionKind, DIM>::type build(FunctionKind, const std::string& s) const {
-            if (splitTopLevelCommas(s).size() != 1) {  
+            if (SplitTopLevelCommas(s).size() != 1) {  
                 throw ParseError("',' is not allowed in a function: '" + s + "'");
             };
             return Expression<DIM>(s);
@@ -105,8 +105,8 @@ class ExpressionParser {
             
             std::vector<Constraint<DIM>> constraints;
             
-            for (const auto& piece : splitTopLevelCommas(s)) {
-                const Chain chain = splitComparisons(piece);
+            for (const auto& piece : SplitTopLevelCommas(s)) {
+                const Chain chain = SplitComparisons(piece);
                 for (std::size_t i = 0; i < chain.comparators.size(); ++i) {  // "a<b<c" -> a<b and b<c
                     constraints.push_back({
                         Expression<DIM>(chain.operands[i]),

@@ -1,11 +1,3 @@
-/*  check the config file format: full example, comments, errors with line number
- *  -> unknown key, repeated key, line without '='
- *
- *  check the conversion into a Config: defaults, case, invalid values
- *
- *  check the command line: options, -c with a file, conflict file / command line
- */
-
 #include <gtest/gtest.h>
 
 #include <cstdio>
@@ -14,6 +6,9 @@
 #include <string>
 #include <vector>
 
+#include "cliWriter.hpp"
+#include "fileWriter.hpp"
+#include "outputFactory.hpp"
 #include "configReader.hpp"
 
 namespace {

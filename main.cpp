@@ -1,5 +1,6 @@
 #include <array>
 #include <cstddef>
+#include <exception>
 #include <iostream>
 #include <memory>
 #include <utility>
@@ -12,6 +13,7 @@
 #include "solver.hpp"
 #include "axisFactory.hpp"
 #include "outputFactory.hpp"
+#include "integrationError.hpp"
 
 // Monomorphisation.
 template <std::size_t DIM>
@@ -43,6 +45,8 @@ void run(const Config& config){
 }
 
 // Main.
+// Exit code: 0 on success, 1 for an error caused by the user's input
+// (IntegrationError), 2 for an internal error (a bug in the program).
 int main(int argc, char** argv) {
 
     // 1. Read configuration, from the command line and an optional config file.
@@ -57,13 +61,13 @@ int main(int argc, char** argv) {
         }
         return 0;
     }
-    catch (const ConfigError& err) {
+    catch (const IntegrationError& err) {
         std::cerr << err.what() << std::endl;
         return 1;
     }
     catch (const std::exception& err) { 
         std::cerr << "Error: " << err.what() << std::endl; 
-        return 1; 
+        return 2; 
     }
     
 }

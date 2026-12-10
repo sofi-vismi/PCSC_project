@@ -4,13 +4,23 @@
 #include <array>
 #include <cstddef>
 #include <functional>
-#include <stdexcept>
 #include <string>
 #include <vector>
 
 #include "element.hpp"
+#include "integrationError.hpp"
 #include "expressionParser.hpp"
 #include "point.hpp"
+
+/**
+ * @brief Error raised for an invalid bounding box.
+ *
+ * Carries a human-readable message, available through what().
+ */
+class DomainError : public IntegrationError {
+    public:
+        using IntegrationError::IntegrationError;
+};
 
 /**
  * @brief Integration domain in a DIM-dimensional space.
@@ -37,7 +47,7 @@ public:
      *        Default: one cell per direction, i.e. the whole box.
      *
      * @throws mp::ParseError If the inequalities are invalid.
-     * @throws std::invalid_argument If the box does not have 2*DIM numbers,
+     * @throws DomainError If the box does not have 2*DIM numbers,
      *         if a minimum is not smaller than its maximum, if cells does not
      *         have DIM values or if one of them is 0.
      */
@@ -49,6 +59,7 @@ public:
 
     /**
      * @brief Returns the number of starting elements.
+     * @brief Returns the number of starting elements.
      *
      * @return Number of elements.
      */
@@ -57,6 +68,7 @@ public:
     }
 
     /**
+     * @brief Returns the starting elements, which cover the whole domain.
      * @brief Returns the starting elements, which cover the whole domain.
      *
      * @return Constant reference to the vector of elements.
@@ -70,8 +82,10 @@ public:
      *
      * @param point Point to be checked.
      * @return True if every inequality holds at the point.
+     * @return True if every inequality holds at the point.
      */
     bool isInside(const Point<DIM>& point) const {
+        return mIsInside(point);
         return mIsInside(point);
     }
 
@@ -93,21 +107,21 @@ private:
                                                const std::vector<std::size_t>& cells) {
 
         if (box.size() != 2 * DIM) {
-            throw std::invalid_argument("The bounding box needs " + std::to_string(2 * DIM) + " numbers.");
+            throw DomainError("The bounding box needs " + std::to_string(2 * DIM) + " numbers.");
         }
         for (std::size_t i = 0; i < DIM; ++i) {
             if (!(box[2 * i] < box[2 * i + 1])) {
-                throw std::invalid_argument("Each minimum of the bounding box must be smaller than its maximum.");
+                throw DomainError("Each minimum of the bounding box must be smaller than its maximum.");
             }
         }
         if (cells.size() != DIM) {
-            throw std::invalid_argument("The grid needs " + std::to_string(DIM) + " numbers of cells.");
+            throw DomainError("The grid needs " + std::to_string(DIM) + " numbers of cells.");
         }
 
         std::size_t num_cells = 1;
         for (std::size_t i = 0; i < DIM; ++i) {
             if (cells[i] == 0) {
-                throw std::invalid_argument("The number of cells must be at least 1 along each direction.");
+                throw DomainError("The number of cells must be at least 1 along each direction.");
             }
             // Number of cells in total.
             num_cells *= cells[i];

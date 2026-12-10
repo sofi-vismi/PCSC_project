@@ -6,7 +6,6 @@
 #define FILE_WRITER_HPP
 
 #include <fstream>
-#include <stdexcept>
 #include <string>
 
 #include "outputWriter.hpp"
@@ -24,7 +23,7 @@ public:
     void giveResult(const Config& config, double integral) const override {
         std::ofstream file(mFileName);
         if (!file) {
-            throw std::runtime_error("Unable to open '" + mFileName + "'.");
+            throw OutputError("Unable to open '" + mFileName + "'.");
         }
         writeReport(file, config, integral);
     }

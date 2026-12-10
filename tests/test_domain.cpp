@@ -1,7 +1,6 @@
 /** Bounding box vertices, isInside on a disk, invalid boxes. */
 #include <gtest/gtest.h>
 
-#include <stdexcept>
 #include <vector>
 
 #include "domain.hpp"
@@ -33,8 +32,8 @@ TEST(DomainTest, BuildsGrid) {
 
 // Cells need DIM values, all at least 1.
 TEST(DomainTest, RejectsInvalidCells) {
-    EXPECT_THROW(Domain<2>("x <= 1", {0, 1, 0, 1}, {0, 3}), std::invalid_argument);
-    EXPECT_THROW(Domain<2>("x <= 1", {0, 1, 0, 1}, {2}), std::invalid_argument);
+    EXPECT_THROW(Domain<2>("x <= 1", {0, 1, 0, 1}, {0, 3}), DomainError);
+    EXPECT_THROW(Domain<2>("x <= 1", {0, 1, 0, 1}, {2}), DomainError);
 }
 
 // isInside follows the inequalities, not the box.
@@ -48,8 +47,8 @@ TEST(DomainTest, IsInsideUsesInequalities) {
 
 // A box needs 2*DIM numbers, each minimum below its maximum.
 TEST(DomainTest, RejectsInvalidBox) {
-    EXPECT_THROW(Domain<2>("x < 1", {}), std::invalid_argument);
-    EXPECT_THROW(Domain<2>("x < 1", {0.0, 1.0, 0.0}), std::invalid_argument);
-    EXPECT_THROW(Domain<2>("x < 1", {1.0, 0.0, 0.0, 1.0}), std::invalid_argument);
+    EXPECT_THROW(Domain<2>("x < 1", {}), DomainError);
+    EXPECT_THROW(Domain<2>("x < 1", {0.0, 1.0, 0.0}), DomainError);
+    EXPECT_THROW(Domain<2>("x < 1", {1.0, 0.0, 0.0, 1.0}), DomainError);
 }
 

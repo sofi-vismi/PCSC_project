@@ -4,7 +4,6 @@
 #include <array>
 #include <cstddef>
 #include <cmath>
-#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -31,7 +30,7 @@ public:
      * @param jacobianExpression Determinant of the Jacobian of the
      *                           mapping, e.g. `x`.
      *
-     * @throws std::invalid_argument If @p mappingExpression does not have
+     * @throws mp::ParseError If @p mappingExpression does not have
      *         exactly DIM components.
      * @throws mp::ParseError If a formula is invalid.
      */
@@ -41,7 +40,7 @@ public:
         const std::vector<std::string> components = mp::splitTopLevelCommas(mappingExpression);
 
         if (components.size() != DIM) {
-            throw std::invalid_argument("The mapping needs " + std::to_string(DIM) + " components separated by commas.");
+            throw mp::ParseError("The mapping needs " + std::to_string(DIM) + " components separated by commas.");
         }
 
         for (std::size_t i = 0; i < DIM; ++i) {

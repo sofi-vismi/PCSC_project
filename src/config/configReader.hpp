@@ -30,6 +30,7 @@
 #include <utility>
 
 #include "config.hpp"
+#include "integrationError.hpp"
 
 #ifndef INTEGRATE_VERSION
 #define INTEGRATE_VERSION "unknown"
@@ -40,9 +41,9 @@
  *
  * Carries a human-readable message, available through what().
  */
-class ConfigError : public std::runtime_error {
+class ConfigError : public IntegrationError {
     public:
-        using std::runtime_error::runtime_error;
+        using IntegrationError::IntegrationError;
 };
 
 /**
@@ -250,7 +251,7 @@ private:
         program.add_argument("-f", "--function")
             .help("Input function as a formula, e.g. x^2+2x.");
         program.add_argument("-d", "--domain")
-            .help("Input domain in the form of intervals or inequalities.");
+            .help("Input domain in the form of inequalities.");
         program.add_argument("-b", "--box")
             .help("Bounding box 'xmin xmax ymin ymax', e.g. \"0 1 0 1\".");
         program.add_argument("--cells")
