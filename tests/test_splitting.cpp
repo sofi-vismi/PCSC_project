@@ -1,8 +1,8 @@
 /*  check CheckParentheses accepts balanced text and throws otherwise
  *
- *  check SplitTopLevelCommas only cuts at commas outside parentheses
+ *  check splitTopLevelCommas only cuts at commas outside parentheses
  *
- *  check SplitComparisons gives the right operands and comparators
+ *  check splitComparisons gives the right operands and comparators
  *  -> strict and non-strict, chained, inside parentheses
  *
  *  check EvaluateComparison for the 4 comparators, on and off the boundary
@@ -40,7 +40,7 @@ TEST(SplittingTest, CheckParenthesesThrowsOnMissingClosing) {
 
 // A text without comma gives one piece, equal to the text.
 TEST(SplittingTest, SplitTopLevelCommasWithoutCommaGivesOnePiece) {
-    const std::vector<std::string> pieces = mp::SplitTopLevelCommas("x < 1");
+    const std::vector<std::string> pieces = mp::splitTopLevelCommas("x < 1");
 
     ASSERT_EQ(pieces.size(), 1u);
     EXPECT_EQ(pieces[0], "x < 1");
@@ -48,7 +48,7 @@ TEST(SplittingTest, SplitTopLevelCommasWithoutCommaGivesOnePiece) {
 
 // Top-level commas cut the text, the spaces are kept.
 TEST(SplittingTest, SplitTopLevelCommasCutsAtCommas) {
-    const std::vector<std::string> pieces = mp::SplitTopLevelCommas("a<b, c>d,e<f");
+    const std::vector<std::string> pieces = mp::splitTopLevelCommas("a<b, c>d,e<f");
 
     ASSERT_EQ(pieces.size(), 3u);
     EXPECT_EQ(pieces[0], "a<b");
@@ -58,7 +58,7 @@ TEST(SplittingTest, SplitTopLevelCommasCutsAtCommas) {
 
 // A comma inside parentheses does not cut.
 TEST(SplittingTest, SplitTopLevelCommasIgnoresCommasInParentheses) {
-    const std::vector<std::string> pieces = mp::SplitTopLevelCommas("atan2(x,1) > 0, x < 1");
+    const std::vector<std::string> pieces = mp::splitTopLevelCommas("atan2(x,1) > 0, x < 1");
 
     ASSERT_EQ(pieces.size(), 2u);
     EXPECT_EQ(pieces[0], "atan2(x,1) > 0");
@@ -67,7 +67,7 @@ TEST(SplittingTest, SplitTopLevelCommasIgnoresCommasInParentheses) {
 
 // Two commas in a row give an empty piece.
 TEST(SplittingTest, SplitTopLevelCommasKeepsEmptyPieces) {
-    const std::vector<std::string> pieces = mp::SplitTopLevelCommas("a,,b");
+    const std::vector<std::string> pieces = mp::splitTopLevelCommas("a,,b");
 
     ASSERT_EQ(pieces.size(), 3u);
     EXPECT_EQ(pieces[1], "");
@@ -75,20 +75,20 @@ TEST(SplittingTest, SplitTopLevelCommasKeepsEmptyPieces) {
 
 // Unbalanced parentheses are refused.
 TEST(SplittingTest, SplitTopLevelCommasThrowsOnUnbalancedParentheses) {
-    EXPECT_THROW(mp::SplitTopLevelCommas("(a, b"), ParseError);
+    EXPECT_THROW(mp::splitTopLevelCommas("(a, b"), ParseError);
 }
 
 // Each of the 4 operators is recognised.
 TEST(SplittingTest, SplitComparisonsRecognisesEachOperator) {
-    EXPECT_EQ(mp::SplitComparisons("x<1").comparators[0], Comparator::LessThan);
-    EXPECT_EQ(mp::SplitComparisons("x<=1").comparators[0], Comparator::LessOrEqual);
-    EXPECT_EQ(mp::SplitComparisons("x>1").comparators[0], Comparator::GreaterThan);
-    EXPECT_EQ(mp::SplitComparisons("x>=1").comparators[0], Comparator::GreaterOrEqual);
+    EXPECT_EQ(mp::splitComparisons("x<1").comparators[0], Comparator::LessThan);
+    EXPECT_EQ(mp::splitComparisons("x<=1").comparators[0], Comparator::LessOrEqual);
+    EXPECT_EQ(mp::splitComparisons("x>1").comparators[0], Comparator::GreaterThan);
+    EXPECT_EQ(mp::splitComparisons("x>=1").comparators[0], Comparator::GreaterOrEqual);
 }
 
 // A chain gives one more operand than comparators, in order, spaces kept.
 TEST(SplittingTest, SplitComparisonsCutsChain) {
-    const Chain chain = mp::SplitComparisons("0 < x <= 1");
+    const Chain chain = mp::splitComparisons("0 < x <= 1");
 
     ASSERT_EQ(chain.operands.size(), 3u);
     ASSERT_EQ(chain.comparators.size(), 2u);
@@ -101,7 +101,7 @@ TEST(SplittingTest, SplitComparisonsCutsChain) {
 
 // The '=' of a non-strict operator is not left in the next operand.
 TEST(SplittingTest, SplitComparisonsRemovesEqualSign) {
-    const Chain chain = mp::SplitComparisons("x>=2");
+    const Chain chain = mp::splitComparisons("x>=2");
 
     ASSERT_EQ(chain.operands.size(), 2u);
     EXPECT_EQ(chain.operands[0], "x");
@@ -110,7 +110,7 @@ TEST(SplittingTest, SplitComparisonsRemovesEqualSign) {
 
 // An operator inside parentheses does not cut.
 TEST(SplittingTest, SplitComparisonsIgnoresOperatorsInParentheses) {
-    const Chain chain = mp::SplitComparisons("f(a<b) < 1");
+    const Chain chain = mp::splitComparisons("f(a<b) < 1");
 
     ASSERT_EQ(chain.comparators.size(), 1u);
     EXPECT_EQ(chain.operands[0], "f(a<b) ");
@@ -119,13 +119,13 @@ TEST(SplittingTest, SplitComparisonsIgnoresOperatorsInParentheses) {
 
 // A text without comparison operator is refused.
 TEST(SplittingTest, SplitComparisonsThrowsWithoutOperator) {
-    EXPECT_THROW(mp::SplitComparisons("x + 1"), ParseError);
-    EXPECT_THROW(mp::SplitComparisons(""), ParseError);
+    EXPECT_THROW(mp::splitComparisons("x + 1"), ParseError);
+    EXPECT_THROW(mp::splitComparisons(""), ParseError);
 }
 
 // Unbalanced parentheses are refused.
 TEST(SplittingTest, SplitComparisonsThrowsOnUnbalancedParentheses) {
-    EXPECT_THROW(mp::SplitComparisons("x < 1)"), ParseError);
+    EXPECT_THROW(mp::splitComparisons("x < 1)"), ParseError);
 }
 
 // Strict operators are false on the boundary, non-strict ones are true.

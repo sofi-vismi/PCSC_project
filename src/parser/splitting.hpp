@@ -67,7 +67,7 @@ inline void CheckParentheses(const std::string& s) {
  * @return The pieces, in order. A string without top-level comma gives one piece.
  * @throws ParseError If the parentheses of @p s are not balanced.
  */
-inline std::vector<std::string> SplitTopLevelCommas(const std::string& s) {
+inline std::vector<std::string> splitTopLevelCommas(const std::string& s) {
 
     CheckParentheses(s);
 
@@ -98,7 +98,7 @@ inline std::vector<std::string> SplitTopLevelCommas(const std::string& s) {
  * @throws ParseError If @p s contains no comparison operator, or if its
  *         parentheses are not balanced.
  */
-inline Chain SplitComparisons(const std::string& s) {
+inline Chain splitComparisons(const std::string& s) {
 
     CheckParentheses(s);
 

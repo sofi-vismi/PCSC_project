@@ -10,8 +10,8 @@
  * Usage:
  * @code
  * mp::ExpressionParser<2> parser;
- * auto f = parser.Parse<mp::FunctionKind>("x^2+4*x*y");
- * auto inside = parser.Parse<mp::InequalitiesKind>("0<x<1, x/2<y<2");
+ * auto f = parser.parse<mp::FunctionKind>("x^2+4*x*y");
+ * auto inside = parser.parse<mp::InequalitiesKind>("0<x<1, x/2<y<2");
  * @endcode
  */
 #ifndef EXPRESSION_PARSER_HPP
@@ -72,7 +72,7 @@ class ExpressionParser {
         template <class Kind>
         typename ResultOf<Kind, DIM>::type parse(const std::string& s) const {
             return build(Kind{}, s);
-        };
+        }
 
     private:
 
@@ -88,7 +88,7 @@ class ExpressionParser {
                 throw ParseError("',' is not allowed in a function: '" + s + "'");
             };
             return Expression<DIM>(s);
-        };
+        }
 
         /**
          * @brief Builds a membership test from a system of inequalities.
