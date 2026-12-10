@@ -59,7 +59,6 @@ public:
 
     /**
      * @brief Returns the number of starting elements.
-     * @brief Returns the number of starting elements.
      *
      * @return Number of elements.
      */
@@ -69,8 +68,7 @@ public:
 
     /**
      * @brief Returns the starting elements, which cover the whole domain.
-     * @brief Returns the starting elements, which cover the whole domain.
-     *
+     * 
      * @return Constant reference to the vector of elements.
      */
     const std::vector<Element<DIM>>& getDomain() const {
@@ -82,10 +80,8 @@ public:
      *
      * @param point Point to be checked.
      * @return True if every inequality holds at the point.
-     * @return True if every inequality holds at the point.
      */
     bool isInside(const Point<DIM>& point) const {
-        return mIsInside(point);
         return mIsInside(point);
     }
 

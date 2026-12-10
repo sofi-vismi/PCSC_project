@@ -41,15 +41,15 @@ A key may appear in only one of the two.
 | Option | File key | Meaning | Default |
 |---|---|---|---|
 | `-c, --config` | | Config file, one `key = value` per line, `#` for comments | |
-| `--dim` | `dim` | Dimension of the problem: 1, 2 or 3 | `2` |
+| `-n, --dim` | `dim` | Dimension of the problem: 1, 2 or 3 | `2` |
 | `-f, --function` | `function` | Integrand $f$ | required |
 | `-d, --domain` | `domain` | Inequalities separated by commas | required |
 | `-b, --box` | `box` | Bounding box `xmin xmax ymin ymax` | required |
-| `--cells` | `cells` | Grid cells: one number, or one per direction | `1` |
+| `-g, --cells` | `cells` | Grid cells: one number, or one per direction | `1` |
 | `-t, --mapping` | `mapping` | Components of $T$, separated by commas | identity |
 | `-j, --jacobian` | `jacobian` | $\det J_T$ | `1` |
 | `-m, --method` | `method` | `Midpoint`, `Trapezoid` or `Cavalieri` | `Midpoint` |
-| `--depth` | `depth` | Maximum refinement depth (0 to 20) | `5` |
+| `-r, --depth` | `depth` | Maximum refinement depth (0 to 20) | `5` |
 | `-o, --output` | `output` | `CLI` or `File` | `CLI` |
 | `--output-file` | `output_file` | Output file, required with `File` | |
 
@@ -102,8 +102,9 @@ Integral = 3.14159
 `main.cpp` runs five steps:
 
 1. **Read.** `ConfigReader::read` merges the command line and the config file, checks
-   every value and returns a `Config`. Any error throws a `ConfigError`, whose message
-   ends with the usage text.
+   every value and returns a `Config`. "Invalid input throws a subclass of IntegrationError 
+   (ConfigError, ParseError, DomainError, SolverError, OutputError); main prints its 
+   message and returns 1. Any other exception is a bug and returns 2."
 2. **Parse.** `Function`, `Domain` and `Mapping` are built from the strings of the
    `Config` through `ExpressionParser`. `Domain` splits the box into a uniform grid.
 3. **Quadrature rule.** `createAxis` builds one `QuadAxis` per direction;
@@ -134,7 +135,7 @@ The full interface is in the Doxygen documentation.
 | `quad/` | `QuadAxis` ◄ `Midpoint`, `Trapezoid`, `Cavalieri`; `createAxis` | 1D rules on $[-1,1]$ |
 | `solving/` | `QuadMethod`, `Geometry`, `Problem`, `Solver` | Tensor product, refinement, assembly, sum |
 | `output/` | `OutputWriter` ◄ `CliWriter`, `FileWriter`; `createOutputWriter` | Where the result goes |
-
+| `errors/` | `IntegrationError` | Base class of all errors caused by the user's input |
 Design choices:
 
 - **Run-time polymorphism only where the choice is made at run time.** The rule and the

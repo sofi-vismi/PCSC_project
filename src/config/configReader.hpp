@@ -245,29 +245,29 @@ private:
     /** @brief Declares all the command line options. */
     static void addArguments(argparse::ArgumentParser& program) {
         program.add_argument("-c", "--config")
-            .help("Config file with one 'key = value' per line.");
-        program.add_argument("--dim")
-            .help("Dimension of the problem: 1, 2 or 3. Default: 2.");
+            .help("Config file with one 'key = value' per line, e.g. -c examples/polar.cfg");
+        program.add_argument("-n", "--dim")
+            .help("Dimension of the problem: 1, 2 or 3, e.g. -n 3. Default: 2.");
         program.add_argument("-f", "--function")
-            .help("Input function as a formula, e.g. x^2+2x.");
+            .help("Integrand, e.g. -f \"x^2 + 2*x*y\" (write every '*').");
         program.add_argument("-d", "--domain")
-            .help("Input domain in the form of inequalities.");
+            .help("Inequalities separated by commas, e.g. -d \"0 <= x <= 1, 0 <= y <= x\"");
         program.add_argument("-b", "--box")
-            .help("Bounding box 'xmin xmax ymin ymax', e.g. \"0 1 0 1\".");
-        program.add_argument("--cells")
-            .help("Grid cells per direction: one number for all, or one per direction, e.g. \"4 8\". Default: 1.");
+            .help("Bounding box 'xmin xmax ymin ymax', e.g. -b \"0 1 0 1\" (negative start: -b \" -1 1 -1 1\").");
+        program.add_argument("-g", "--cells")
+            .help("Grid cells per direction: one number for all, or one per direction, e.g. -g 8 or -g \"4 8\". Default: 1.");
         program.add_argument("-t", "--mapping")
-            .help("Input the mapping components, separated by commas, e.g. x, y. Default: identity (x | x, y | x, y, z)");
+            .help("Mapping components separated by commas, e.g. -t \"x*cos(y), x*sin(y)\". Default: identity.");
         program.add_argument("-j", "--jacobian")
-            .help("Input the determinant of the Jacobian of the mapping, e.g. 1 or 6*x*y. Default: 1.");
+            .help("Determinant of the Jacobian of the mapping, e.g. -j \"x\". Default: 1.");
         program.add_argument("-m", "--method")
-            .help("Numerical integration method: Midpoint | Trapezoid | Cavalieri. Default: Midpoint.");
-        program.add_argument("--depth")
-            .help("Maximum refinement depth. Default: 5.");
+            .help("Midpoint | Trapezoid | Cavalieri, e.g. -m Cavalieri. Default: Midpoint.");
+        program.add_argument("-r", "--depth")
+            .help("Maximum refinement depth, 0 to 20, e.g. -r 8. Default: 5.");
         program.add_argument("-o", "--output")
-            .help("Where to write the result: CLI | File. Default: CLI.");
+            .help("Where to write the result: CLI | File, e.g. -o File. Default: CLI.");
         program.add_argument("--output-file")
-            .help("Output file name, required with --output File.");
+            .help("Output file name, required with -o File, e.g. --output-file result.txt");
     }
 
     /** @brief True if `key` is a config file key. */
