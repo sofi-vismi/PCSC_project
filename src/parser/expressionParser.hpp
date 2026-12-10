@@ -70,8 +70,8 @@ class ExpressionParser {
          * @throws ParseError If the text is invalid for the requested kind.
          */
         template <class Kind>
-        typename ResultOf<Kind, DIM>::type Parse(const std::string& s) const {
-            return Build(Kind{}, s);
+        typename ResultOf<Kind, DIM>::type parse(const std::string& s) const {
+            return build(Kind{}, s);
         };
 
     private:
@@ -83,8 +83,8 @@ class ExpressionParser {
          * @throws ParseError If @p s contains a top-level comma, has
          *         unbalanced parentheses or is invalid.
          */
-        typename ResultOf<FunctionKind, DIM>::type Build(FunctionKind, const std::string& s) const {
-            if (SplitTopLevelCommas(s).size() != 1) {  
+        typename ResultOf<FunctionKind, DIM>::type build(FunctionKind, const std::string& s) const {
+            if (splitTopLevelCommas(s).size() != 1) {  
                 throw ParseError("',' is not allowed in a function: '" + s + "'");
             };
             return Expression<DIM>(s);
@@ -101,12 +101,12 @@ class ExpressionParser {
          * @throws ParseError If a piece has no comparison operator, if the
          *         parentheses are unbalanced or if a side is invalid.
          */
-        typename ResultOf<InequalitiesKind, DIM>::type Build(InequalitiesKind, const std::string& s) const {
+        typename ResultOf<InequalitiesKind, DIM>::type build(InequalitiesKind, const std::string& s) const {
             
             std::vector<Constraint<DIM>> constraints;
             
-            for (const auto& piece : SplitTopLevelCommas(s)) {
-                const Chain chain = SplitComparisons(piece);
+            for (const auto& piece : splitTopLevelCommas(s)) {
+                const Chain chain = splitComparisons(piece);
                 for (std::size_t i = 0; i < chain.comparators.size(); ++i) {  // "a<b<c" -> a<b and b<c
                     constraints.push_back({
                         Expression<DIM>(chain.operands[i]),
