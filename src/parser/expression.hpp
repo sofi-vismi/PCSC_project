@@ -21,7 +21,13 @@
 
 #include "parseError.hpp"
 #include "point.hpp"
+
+// tinyexpr is a C library: its header uses a flexible array member, which is
+// valid C but not ISO C++. Silence -Wpedantic for that header only.
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wpedantic"
 #include "tinyexpr.h"
+#pragma GCC diagnostic pop
 
 /** @brief Namespace of the expression-parsing library. */
 namespace mp {
