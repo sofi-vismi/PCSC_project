@@ -41,12 +41,12 @@ A key may appear in only one of the two.
 | Option | File key | Meaning | Default |
 |---|---|---|---|
 | `-c, --config` | | Config file, one `key = value` per line, `#` for comments | |
-| '--dim' | | Dimension of the problem: 1, 2 or 3 | 2 |
+| `--dim` | `dim` | Dimension of the problem: 1, 2 or 3 | `2` |
 | `-f, --function` | `function` | Integrand $f$ | required |
 | `-d, --domain` | `domain` | Inequalities separated by commas | required |
 | `-b, --box` | `box` | Bounding box `xmin xmax ymin ymax` | required |
 | `--cells` | `cells` | Grid cells: one number, or one per direction | `1` |
-| `-t, --mapping` | `mapping` | Components of $T$, separated by commas | `x, y` |
+| `-t, --mapping` | `mapping` | Components of $T$, separated by commas | identity |
 | `-j, --jacobian` | `jacobian` | $\det J_T$ | `1` |
 | `-m, --method` | `method` | `Midpoint`, `Trapezoid` or `Cavalieri` | `Midpoint` |
 | `--depth` | `depth` | Maximum refinement depth (0 to 20) | `5` |
@@ -193,7 +193,16 @@ GoogleTest, one executable, 15 files:
 | `ConfigReader` | file and command line, defaults, comments, repeated or unknown keys, invalid values |
 | `OutputWriter` | CLI and file writers, bad path, factory |
 
-<!-- TODO: convergence test (error vs depth / cells) -->
+**Convergence** (`tests/test_convergence.cpp`):
+
+| Case | Error | Observed order |
+|---|---|---|
+| Midpoint, $\int_0^1 x^2$, 4 → 16 cells | 5.2e-3 → 3.3e-4 | 2 (ratio 16) |
+| Unit disk, 8×8 cells, depth 2/4/6/8 | 6.2e-2, 2.1e-2, 6.1e-3, 1.5e-3 | 1 in $h$ (÷4 every 2 levels) |
+| Triangle, depth 2/4/6/8 | 3.1e-2, 7.8e-3, 2.0e-3, 4.9e-4 | 1 in $h$ |
+
+Inside the domain the rule keeps its order; the curved or slanted boundary limits the
+total error to first order.
 
 ## 6. Limitations and known problems
 
@@ -206,8 +215,9 @@ GoogleTest, one executable, 15 files:
   limited to 20.
 - **No check on the mapping.** The program does not check that `jacobian` is the
   determinant of the Jacobian of `mapping`, nor that $T$ is injective. This checkes are left to the user.
-- **Errors outside the reader.** Only `ConfigError` is caught in `main`; an invalid
-  formula or box stops the program with an uncaught exception.
+- **Negative values on the command line.** argparse reads a value starting with `-` as
+  an option, so `-b -1 1 -1 1` fails. Use a leading space (`-b " -1 1 -1 1"`) or a
+  config file.
 
 ## 7. Possible extensions
 
@@ -217,8 +227,10 @@ GoogleTest, one executable, 15 files:
 - **New 1D rules.** A new rule, e.g. Gauss-Legendre, only needs a new subclass of
   `QuadAxis` that fills its points and weights on [-1, 1], plus one case in
   `createAxis`. No other class changes.
-- **Other dimensions.** The classes are templated on `DIM`, integrals in any DIM finite dimensions should work. Note that 
-  an element has 2^DIM vertices, so the cost grows quickly.
+- **Other dimensions.** The classes are templated on `DIM`, but `main` only instantiates
+  `run<1>`, `run<2>` and `run<3>`, and the parser knows the variables `x, y, z`. A
+  higher dimension needs more variable names in the parser and one more `case` in the
+  switch. Note that an element has 2^DIM vertices, so the cost grows quickly.
 - **Other integrands.** `Function` stores a `std::function<double(const Point&)>`:
   the solver only needs to evaluate f at a point. An integrand given by data, e.g.
   an interpolation of measured values, only needs a new way to build that callable.
