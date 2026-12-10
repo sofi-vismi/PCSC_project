@@ -146,7 +146,7 @@ Design choices:
   point is not a special kind of point.
 - **One executable.** The behaviour changes through the readers, without recompiling.
 
-![Class diagram](images/class_hierarchy.png){html: width=85%}
+![Class diagram](images/class_hierarchy.png){html: width=95%}
 
 ### Ownership and lifetimes
 
@@ -238,6 +238,10 @@ total error to first order.
   the test "is this point inside?", stored as a `std::function<bool(const Point&)>`.
   Any inside-test fits, e.g. a level set or a point-in-polygon test on a closed
   boundary mesh.
+- **Vector-valued integrands.** Solver::solve only sums f(x) * w. Templating Function 
+  and Solver on the return type would give vector-valued integrals without changing Domain, 
+  Geometry, QuadMethod or Problem. Current implementetion requires the integral of each 
+  components of the function to be calculated on its own.
 
 ## 8. Use of AI assistance
 
