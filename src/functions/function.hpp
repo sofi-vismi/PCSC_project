@@ -50,6 +50,8 @@ public:
 
     /**
      * @brief Evaluates the function at a given point, same as operator().
+     * @param p Evaluation point.
+     * @return Value of the function at @p p.
      */
     double evaluate(const Point<DIM>& p) const { return (*this)(p); }
 

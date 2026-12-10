@@ -110,6 +110,7 @@ public:
     /**
      * @brief Opens and reads a config file.
      * @param path Path of the file.
+     * @return The raw values of the file, by key.
      * @throw ConfigError If the file cannot be opened or is invalid.
      */
     static Values readFile(const std::string& path) {
@@ -123,6 +124,7 @@ public:
     /**
      * @brief Reads `key = value` lines; `#` starts a comment.
      * @param in Stream to read.
+     * @return The raw values, by key.
      * @throw ConfigError On a line without `=`, an unknown or a repeated key.
      */
     static Values readFile(std::istream& in) {
@@ -154,6 +156,9 @@ public:
 
     /**
      * @brief Merges the file and command line values.
+     * @param fileValues Values read from the config file.
+     * @param cliValues Values given on the command line.
+     * @return All the values, by key.
      * @throw ConfigError If a key is given in both.
      */
     static Values mergeValues(const Values& fileValues, const Values& cliValues) {
@@ -168,12 +173,13 @@ public:
 
     /**
      * @brief Converts raw values into a Config, with defaults for missing keys.
-     * @param values Raw values, by key.
-     * 
+     *
      * The key `dim` is read first, because box, cells and the default
      * mapping depend on it.
      *
+     * @param values Raw values, by key.
      * @param defaultDim Dimension used when `dim` is not given.
+     * @return The parameters of the run.
      * @throw ConfigError If a required key is missing or a value is invalid.
      */
     static Config toConfig(const Values& values, std::size_t defaultDim = 2) {
@@ -209,7 +215,12 @@ public:
         return config;
     }
 
-    /** @brief Parses a method name, case ignored. @throw ConfigError If unknown. */
+    /**
+     * @brief Parses a method name, case ignored.
+     * @param text Name of the method, e.g. "Midpoint".
+     * @return The corresponding Method.
+     * @throw ConfigError If the name is unknown.
+     */
     static Method parseMethod(const std::string& text) {
         const std::string name = toLower(text);
         if (name == "midpoint")  return Method::Midpoint;
@@ -218,7 +229,12 @@ public:
         throw ConfigError("Unknown method '" + text + "' (Midpoint | Trapezoid | Cavalieri).");
     }
 
-    /** @brief Parses an output format, case ignored. @throw ConfigError If unknown. */
+    /**
+     * @brief Parses an output format, case ignored.
+     * @param text Name of the format, "CLI" or "File".
+     * @return The corresponding OutputFormat.
+     * @throw ConfigError If the name is unknown.
+     */
     static OutputFormat parseOutputFormat(const std::string& text) {
         const std::string name = toLower(text);
         if (name == "cli")  return OutputFormat::CLI;
@@ -243,7 +259,10 @@ private:
         {"--output-file", "output_file"},
     }};
 
-    /** @brief Declares all the command line options. */
+    /**
+     * @brief Declares all the command line options.
+     * @param program Parser to which the options are added to.
+     */
     static void addArguments(argparse::ArgumentParser& program) {
         program.add_argument("-c", "--config")
             .help("Config file with one 'key = value' per line, e.g. -c examples/polar.cfg");
@@ -271,13 +290,22 @@ private:
             .help("Output file name, required with -o File, e.g. --output-file result.txt");
     }
 
-    /** @brief True if `key` is a config file key. */
+    /**
+     * @brief Checks whether a key is a config file key.
+     * @param key Key to check.
+     * @return True if @p key is in kOptions.
+     */
     static bool isKnownKey(const std::string& key) {
         return std::any_of(kOptions.begin(), kOptions.end(),
                            [&](const auto& option) { return key == option.second; });
     }
 
-    /** @brief Parses an integer between 0 and kMaxDepth. @throw ConfigError Otherwise. */
+    /**
+     * @brief Parses the maximum refinement depth.
+     * @param text Value to parse.
+     * @return An integer between 0 and kMaxDepth.
+     * @throw ConfigError If @p text is not such an integer.
+     */
     static std::size_t parseDepth(const std::string& text) {
         if (text.empty() || text.size() > 9 || !std::all_of(text.begin(), text.end(),
                                          [](unsigned char c) { return std::isdigit(c); })) {
@@ -290,8 +318,12 @@ private:
         return depth;
     }
 
-    
-    /** @brief Parses the dimension, 1, 2 or 3. @throw ConfigError Otherwise. */
+    /**
+     * @brief Parses the dimension.
+     * @param text Value to parse.
+     * @return 1, 2 or 3.
+     * @throw ConfigError Otherwise.
+     */
     static std::size_t parseDim(const std::string& text) {
         if (text == "1") return 1;
         if (text == "2") return 2;
@@ -299,14 +331,24 @@ private:
         throw ConfigError("Invalid dim '" + text + "': expected 1, 2 or 3.");
     }
 
-    /** @brief Identity mapping in the variables x, y, z. */
+    /**
+     * @brief Identity mapping in the variables x, y, z.
+     * @param dim Dimension of the problem.
+     * @return "x", "x, y" or "x, y, z".
+     */
     static std::string identityMapping(std::size_t dim) {
         if (dim == 1) return "x";
         if (dim == 2) return "x, y";
         return "x, y, z";
     }
     
-    /** @brief Parses `2*dim` numbers separated by spaces. @throw ConfigError Otherwise. */
+    /**
+     * @brief Parses the bounding box.
+     * @param text `2*dim` numbers separated by spaces: xmin xmax ymin ymax ...
+     * @param dim Dimension of the problem.
+     * @return The `2*dim` numbers, in order.
+     * @throw ConfigError If there are not exactly `2*dim` numbers.
+     */
     static std::vector<double> parseBox(const std::string& text, std::size_t dim) {
         std::istringstream stream(text);
         std::vector<double> box;
@@ -321,6 +363,9 @@ private:
 
     /**
      * @brief Parses the grid cells: one positive integer for all directions, or `dim` of them.
+     * @param text Numbers separated by spaces.
+     * @param dim Dimension of the problem.
+     * @return The number of cells along each direction (`dim` values).
      * @throw ConfigError If a value is not a positive integer or the count is wrong.
      */
     static std::vector<std::size_t> parseCells(const std::string& text, std::size_t dim) {
@@ -344,7 +389,11 @@ private:
         return cells;
     }
 
-    /** @brief Removes spaces, tabs and carriage returns at both ends. */
+    /**
+     * @brief Removes spaces, tabs and carriage returns at both ends.
+     * @param text Text to trim.
+     * @return The trimmed text, empty if @p text has only blanks.
+     */
     static std::string trim(const std::string& text) {
         const std::size_t first = text.find_first_not_of(" \t\r");
         if (first == std::string::npos) {
@@ -353,7 +402,11 @@ private:
         return text.substr(first, text.find_last_not_of(" \t\r") - first + 1);
     }
 
-    /** @brief Returns `text` in lower case. */
+    /**
+     * @brief Converts a text to lower case.
+     * @param text Text to convert (taken by value, then modified).
+     * @return @p text in lower case.
+     */
     static std::string toLower(std::string text) {
         std::transform(text.begin(), text.end(), text.begin(),
                        [](unsigned char c) { return std::tolower(c); });

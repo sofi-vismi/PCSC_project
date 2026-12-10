@@ -16,6 +16,8 @@
 /**
  * @brief Creates the writer selected by config.output.
  * @param config Parameters of the run; config.outputFile is used for OutputFormat::File.
+ * @return The writer, owned by the caller.
+ * @throw std::invalid_argument If config.output is not a known value.
  */
 inline std::unique_ptr<OutputWriter> createOutputWriter(const Config& config) {
     switch (config.output) {
