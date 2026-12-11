@@ -102,9 +102,9 @@ Integral = 3.14159
 `main.cpp` runs five steps:
 
 1. **Read.** `ConfigReader::read` merges the command line and the config file, checks
-   every value and returns a `Config`. "Invalid input throws a subclass of IntegrationError 
+   every value and returns a `Config`. Invalid input throws a subclass of IntegrationError 
    (ConfigError, ParseError, DomainError, SolverError, OutputError); main prints its 
-   message and returns 1. Any other exception is a bug and returns 2."
+   message and returns 1. Any other exception is a bug and returns 2.
 2. **Parse.** `Function`, `Domain` and `Mapping` are built from the strings of the
    `Config` through `ExpressionParser`. `Domain` splits the box into a uniform grid.
 3. **Quadrature rule.** `createAxis` builds one `QuadAxis` per direction;
@@ -202,9 +202,8 @@ limits the total error to first order.
 
 ## 6. Limitations and known problems
 
-- **First-order error at curved boundaries.** At maximum depth a boundary element is
-  kept whole if at least half of its vertices are inside, and dropped otherwise. This is a heuristic choice, not
-   one dictated by theoretical results, and it limits the
+- **First-order error at curved boundaries.** At maximum depth boundary element is
+  kept whole if at least half of its vertices are inside, and dropped otherwise. This is a heuristic choice, not one dictated by theoretical results, and it limits the
   convergence to first order, whatever the order of the quadrature rule.
 - **Small features can be lost.** An element with no vertex inside is dropped without
   refinement, so parts of the domain smaller than a grid cell may be missed. Use more
@@ -212,7 +211,7 @@ limits the total error to first order.
 - **Cost.** Each level can multiply the boundary elements by $2^{DIM}$; the depth is
   limited to 20.
 - **No check on the mapping.** The program does not check that `jacobian` is the
-  determinant of the Jacobian of `mapping`, nor that $T$ is injective. This checkes are left to the user.
+  determinant of the Jacobian of `mapping`, nor that $T$ is injective. This checks are left to the user.
 - **Negative values on the command line.** argparse reads a value starting with `-` as
   an option, so `-b -1 1 -1 1` fails. Use a leading space (`-b " -1 1 -1 1"`) or a
   config file.
@@ -238,8 +237,8 @@ limits the total error to first order.
   boundary mesh.
 - **Vector-valued integrands.** Solver::solve only sums f(x) * w. Templating Function 
   and Solver on the return type would give vector-valued integrals without changing Domain, 
-  Geometry, QuadMethod or Problem. Current implementetion requires the integral of each 
-  components of the function to be calculated on its own.
+  Geometry, QuadMethod or Problem. Current implementation requires the integral of each 
+  component of the function to be calculated on its own.
 
 ## 8. Use of AI assistance
 

@@ -14,7 +14,8 @@ double integrate(const std::string& function, const std::string& domain, const s
                  const std::string& mapping, const std::string& jacobian) {
     const Midpoint axis;
     const Function<2> fun(function);
-    const Geometry<2> geometry(Domain<2>(domain, box));
+    const Domain<2> dom(domain, box);
+    const Geometry<2> geometry(dom);
     const QuadMethod<2> quad_method({std::cref(axis), std::cref(axis)});
     const Problem<2> problem(geometry, quad_method, Mapping<2>(mapping, jacobian));
     return Solver<2>(fun, problem).solve();
